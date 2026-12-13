@@ -34,7 +34,7 @@ wr(p, s); print("index.html: pickup film tag and chapters back")
 p = os.path.join(SITE, "style.css"); s = rd(p)
 assert s.count("html.scrub .film { height: 600vh; height: 600dvh; }") == 1
 wr(p, s.replace("html.scrub .film { height: 600vh; height: 600dvh; }", "html.scrub .film { height: 420vh; height: 420dvh; }")); print("style.css: 420vh")
-p = os.path.join(SITE, "README.txt"); s = rd(p)
+p = os.path.join(SITE, "NOTES.txt"); s = rd(p)
 i = s.index("Changed 11 December 2026, late: the opening film is now the work in progress.")
 j = re.compile(r"The reel under the summary\s+videos stays as it\s+was\.").search(s, i).end()
 para = ("Tried and undone on 11 December 2026, late: for an hour the opening film was the reel's build montage "
@@ -43,4 +43,4 @@ para = ("Tried and undone on 11 December 2026, late: for an hour the opening fil
         "it, ?v=7, chapters at 0, 0.3, 0.58 and 0.84, the film section 420vh), exactly as before. The build "
         "montage lives on in the reel under the summary videos. The merged film's builder stays in tools/reel "
         "(build_film.py land or port, capture_land.py, capture_code.py, code_land.html) in case it is wanted later.")
-s = s[:i] + "\r\n".join(textwrap.wrap(para, 95)) + s[j:]; wr(p, s); print("README: note")
+s = s[:i] + "\r\n".join(textwrap.wrap(para, 95)) + s[j:]; wr(p, s); print("NOTES: note")

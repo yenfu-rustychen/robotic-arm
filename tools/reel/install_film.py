@@ -1,5 +1,5 @@
 # Puts the merged opening film on index.html: the four chapters of copy, the video's label and version,
-# a longer scroll, a README paragraph. The four video files are copied from film/ into the site.
+# a longer scroll, a NOTES paragraph. The four video files are copied from film/ into the site.
 import io, os, re, shutil, textwrap
 SITE = r"C:\Users\marcc\servobot-site"
 def rd(p): return io.open(p, encoding="utf-8", newline="").read()
@@ -37,7 +37,7 @@ assert s.count('data-at="0.21"') == 1 and s.count('data-at="0.84"') == 1
 wr(p, s); print("index.html: film copy and video tag")
 p = os.path.join(SITE, "style.css"); s = rd(p)
 s = s.replace("html.scrub .film { height: 420vh; height: 420dvh; }", "html.scrub .film { height: 600vh; height: 600dvh; }"); wr(p, s); print("style.css: 600vh scroll")
-p = os.path.join(SITE, "README.txt"); s = rd(p)
+p = os.path.join(SITE, "NOTES.txt"); s = rd(p)
 if "work in progress" not in s:
     para = ("Changed 11 December 2026, late: the opening film is now the work in progress. The scroll-driven film "
             "at the top of index.html merges the build montage of the reel with the cut-out pickup film: the build "
@@ -52,4 +52,4 @@ if "work in progress" not in s:
             "same scroll as before. Built by tools/reel/build_film.py (land or port) from the photos folder, the "
             "cut-out films and headless shots of 4.2 and 4.3 (tools/reel/capture_land.py at two device pixels per "
             "CSS pixel for the landscape version). The reel under the summary videos stays as it was.")
-    s = s.rstrip() + "\r\n\r\n" + "\r\n".join(textwrap.wrap(para, 95)) + "\r\n"; wr(p, s); print("README: paragraph")
+    s = s.rstrip() + "\r\n\r\n" + "\r\n".join(textwrap.wrap(para, 95)) + "\r\n"; wr(p, s); print("NOTES: paragraph")

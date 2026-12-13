@@ -401,3 +401,41 @@ https://yenfu-rustychen.github.io/robotic-arm/ (GitHub Pages, from the main bran
 repository github.com/yenfu-rustychen/robotic-arm). Every push to main updates it within a minute or
 two. .nojekyll makes GitHub serve the files as they are. The link-preview image (og:image) now uses
 its full address on that site.
+
+Changed 12 December 2026, late: the opening film is an ordinary video now, not a scroll animation.
+It plays on its own, muted, on a loop (the last second fades into the first, so the arm does not
+jump), fills the first screen under the nav, and rests when it is scrolled away or the tab is
+hidden. The four scroll chapters became one title block with both buttons (See it work, Start with
+the parts); the Scroll hint and progress bar are gone. Files 18.9 s, ?v=13: arm-film.mp4 (1920x1080,
+3.4 MB) and arm-film-small.mp4 (720x1280 for phones, 1.2 MB), encoded from the vidfilm7 renders with
+a keyframe every 2 s. Under reduced motion only the still shows. style.css?v=20, site.js?v=10.
+Also in Try it, dragging the 3D view now turns it the natural way: the side nearest you follows the
+pointer (xray.js?v=11).
+
+Changed 12 December 2026, late: the tabs have new names. Introduction is Overview, Components is
+Parts, Process is Build and Conclusion is Results; Try it stays. The names changed everywhere they
+show (nav, page titles, the number line over each title, Back/Next buttons, links in the text); the
+file names did not (index.html, tryit.html, components.html, process.html, conclusion.html), so no
+link breaks. The Marc and Mike cards under "Where it stands" are gone; the Results page opens on its
+title beside the photo of the two of them. style.css?v=21 and site.js?v=11 on every page.
+
+Phones, second pass (2026-12-12, late; style.css?v=22). The portrait opening film sits 24%
+higher on phones (the stage is the film's own dark, #0b0c10, below it), so the arm and its
+books stand clear of the title. The two number cards on the front page show the number beside
+its line instead of a tall empty card. The small simulation drawings in Try it (servo, stepper,
+divider, smoothing) run edge to edge in their card with 12 px labels, about 10 px on screen,
+and the servo drawing's labels moved in from the edges ('low until next frame'). The LED
+decoder's four states are two rows of two. Check with the scratchpad's mobile_audit.py at 390
+and 360 px.
+
+The GitHub README (2026-12-12, late). README.md is a one-page showcase of the project for the
+repository's front page; these working notes moved from README.txt to NOTES.txt. Its pictures
+live in readme/: banner-*.svg (the arm mark's pick-up loop, the title) and chain-*.svg (how a
+move travels, the WiFi as a pulsing fan over each board) are SVG with SMIL animation in a light
+and a dark version, picked by the reader's theme with <picture>, written by
+tools/readme/make_svgs.py. arm.gif, controller.gif and build.gif are cut from the site's videos
+by tools/readme/make_gifs.sh. arm3d.gif is the Try it 3D arm, recorded by
+tools/readme/record_3d.py: the page clock runs at a quarter speed and each frame is read
+straight from the canvas, because headless Chrome draws the scene too slowly for a smooth real-
+time capture. parts/ and build/ hold square thumbnails of the site's photos. None of this is
+part of the website.

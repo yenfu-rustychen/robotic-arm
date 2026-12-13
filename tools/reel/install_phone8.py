@@ -1,5 +1,5 @@
 # Installs the reel re-cut with the 12 Dec 2026 phone clips: the two video files, the chapter times and copy,
-# a cache-buster on the reel, a README paragraph.
+# a cache-buster on the reel, a NOTES paragraph.
 import io, os, shutil, textwrap
 BS = chr(92)
 SITE = "C:/Users/marcc/servobot-site"
@@ -21,7 +21,7 @@ sub1('<li data-t="11.4"><time>0:11</time><span><b>How it\u2019s going</b> The cl
 sub1('<figcaption>Cut from the build photos and the phone footage, in the order it happened. Tap a chapter to jump to it. The reel plays on its own, muted, while it is on screen; tap Sound for the music and the arm\u2019s own noises.</figcaption>',
      '<figcaption>Cut from the build photos and the phone footage. Tap a chapter to jump to it. The reel plays on its own, muted, while it is on screen; tap Sound for the music, the keyboard and the arm\u2019s own noises.</figcaption>')
 wr(p, s); print("index.html: reel ?v=2, chapters and copy")
-p = os.path.join(SITE, "README.txt"); s = rd(p)
+p = os.path.join(SITE, "NOTES.txt"); s = rd(p)
 if "IMG_1117" not in s:
     para = ("Changed 12 December 2026: the reel uses the phone videos shot that morning. \"How it all started...\" now "
             "opens on them: the parts spread on the carpet (IMG_1117), a board pressed into the breadboard and the "
@@ -33,7 +33,7 @@ if "IMG_1117" not in s:
             "change, so the reel shows the WiFi fan, not a wire. Same length (30.7 s), same music; the chapters sit at "
             "0, 3, 13.25 and 22.5 s; video" + BS + "from-scratch.mp4 and .jpg are asked for with ?v=2. tools/reel/build.py and "
             "mix.py are the updated builders (mix.py now reads the clip times from the timeline.json build.py writes).")
-    s = s.rstrip() + "\r\n\r\n" + "\r\n".join(textwrap.wrap(para, 95)) + "\r\n"; wr(p, s); print("README: paragraph")
+    s = s.rstrip() + "\r\n\r\n" + "\r\n".join(textwrap.wrap(para, 95)) + "\r\n"; wr(p, s); print("NOTES: paragraph")
 for f in ("build.py", "mix.py", "capture.py", "patch_phone8.py", "install_phone8.py"):
     shutil.copyfile(f, os.path.join(SITE, "tools", "reel", f))
 print("tools copied")

@@ -1,5 +1,5 @@
 # Installs the "from scratch" reel under the summary videos on index.html: markup, styles, behaviour,
-# cache-busters on every page, a README paragraph. Idempotent. The video files are copied separately.
+# cache-busters on every page, a NOTES paragraph. Idempotent. The video files are copied separately.
 import io, os, re, textwrap, sys
 SITE = r"C:\Users\marcc\servobot-site"
 def rd(p): return io.open(p, encoding="utf-8", newline="").read()
@@ -108,7 +108,7 @@ for page in ("index.html", "components.html", "process.html", "tryit.html", "con
     p = os.path.join(SITE, page); s = rd(p)
     s = s.replace("style.css?v=4", "style.css?v=5").replace("site.js?v=2", "site.js?v=3"); wr(p, s)
 print("cache-busters: style.css?v=5, site.js?v=3")
-p = os.path.join(SITE, "README.txt"); s = rd(p)
+p = os.path.join(SITE, "NOTES.txt"); s = rd(p)
 if "from-scratch.mp4" not in s:
     para = ("Changed 11 December 2026: a reel under the summary videos on index.html, From scratch "
             "(video/from-scratch.mp4, 31 s, silent, 810x1440, with its still from-scratch.jpg): the cut-out film as "
@@ -124,10 +124,10 @@ if "from-scratch.mp4" not in s:
             "(tools/reel/mix.py lays it under the picture, ducked a little beneath the arm's own faint noises taken from the phone footage under "
             "the hook, the carpet clip and the pickup); the page starts it muted, as browsers insist, and a Sound button on the reel turns it on. "
             "The pages ask for style.css?v=5 and site.js?v=3.")
-    s = s.rstrip() + "\r\n\r\n" + "\r\n".join(textwrap.wrap(para, 95)) + "\r\n"; wr(p, s); print("README: paragraph")
+    s = s.rstrip() + "\r\n\r\n" + "\r\n".join(textwrap.wrap(para, 95)) + "\r\n"; wr(p, s); print("NOTES: paragraph")
 elif "With sound since" not in s:
     CRLF = chr(13) + chr(10)
     a = s.index("Changed 11 December 2026: a reel"); b = len(s.rstrip())
     para = " ".join(s[a:b].split(CRLF)).replace("The pages ask for style.css?v=5 and site.js?v=3.", "").rstrip()
     para += " With sound since the same evening: a 32 s instrumental bed made with Magnific's ElevenLabs music model (tools/reel/mix.py lays it under the picture, ducked a little beneath the arm's own faint noises taken from the phone footage under the hook, the carpet clip and the pickup); the page starts it muted, as browsers insist, and a Sound button on the reel turns it on. The pages ask for style.css?v=5 and site.js?v=3."
-    s = s[:a] + CRLF.join(textwrap.wrap(para, 95)) + CRLF; wr(p, s); print("README: sound sentence")
+    s = s[:a] + CRLF.join(textwrap.wrap(para, 95)) + CRLF; wr(p, s); print("NOTES: sound sentence")

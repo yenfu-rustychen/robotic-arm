@@ -2,7 +2,9 @@
 tools/
 *.py
 *.cmd
-README.txt
+NOTES.txt
+README.md
+readme/
 video-script.md
 xray_section.html
 xray_data.js

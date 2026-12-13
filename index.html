@@ -14,19 +14,19 @@
 <meta name="twitter:card" content="summary_large_image">
 <script>try{var t=localStorage.getItem("servobot-theme-2");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="style.css?v=19">
+<link rel="stylesheet" href="style.css?v=22">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav"><div class="nav-inner">
 <a class="brand" href="index.html"><svg class="mark" viewBox="160 110 780 800" aria-hidden="true" focusable="false"><g fill="currentColor"><path d="M329 796C345 739 402 696 480 696C558 696 615 739 631 796C661 798 681 811 681 835V870C681 889 660 897 631 897H329C300 897 279 889 279 870V835C279 811 299 798 329 796Z" /><g class="mk-shoulder"><path d="M269 515L389 476L524 704L389 737Z" /><g class="mk-elbow"><path d="M355 324L624 234L655 328L406 420Z" /><g class="mk-wrist"><circle cx="670" cy="281" r="75" /><path class="mk-jaw-top" d="M686 228L758 161Q773 146 793 152L878 175C896 180 904 195 899 212C895 229 881 237 863 232L793 214L736 267V281H686Z" /><path class="mk-jaw-bot" d="M686 281H736V291L792 340L862 319C879 314 895 323 899 339C904 356 894 372 879 377L792 403Q772 410 757 396L687 333Z" /></g></g><path fill-rule="evenodd" d="M418 415A110 112 0 1 1 198 415A110 112 0 1 1 418 415ZM357 415A48 50 0 1 0 261 415A48 50 0 1 0 357 415Z" /></g></g></svg>Robotic Arm</a>
-<nav aria-label="Parts of the write-up"><ul>
-<li><a class="link" href="index.html" aria-current="page">Introduction</a></li>
+<nav aria-label="Pages of the site"><ul>
+<li><a class="link" href="index.html" aria-current="page">Overview</a></li>
 <li><a class="link" href="tryit.html">Try it</a></li>
-<li><a class="link" href="components.html">Components</a></li>
-<li><a class="link" href="process.html">Process</a></li>
-<li><a class="link" href="conclusion.html">Conclusion</a></li>
+<li><a class="link" href="components.html">Parts</a></li>
+<li><a class="link" href="process.html">Build</a></li>
+<li><a class="link" href="conclusion.html">Results</a></li>
 </ul></nav>
 <button class="theme-btn" id="theme-btn" type="button">Dark mode</button>
 </div></header>
@@ -35,30 +35,15 @@
 
 <section class="film" id="film" aria-label="The arm, on film">
 <div class="film-stage">
-<video class="film-video" muted playsinline preload="auto" poster="video/arm-film.jpg?v=12" data-src="video/arm-film.mp4?v=12" data-src-small="video/arm-film-small.mp4?v=12" data-poster-small="video/arm-film-small.jpg?v=12" tabindex="-1" aria-label="The real arm at work on video: it reaches down to a stack of books, picks up a Jolly Rancher, lifts it and turns, as the page scrolls"></video>
+<video class="film-video" muted loop playsinline preload="none" poster="video/arm-film.jpg?v=13" data-src="video/arm-film.mp4?v=13" data-src-small="video/arm-film-small.mp4?v=13" data-poster-small="video/arm-film-small.jpg?v=13" tabindex="-1" aria-label="The real arm at work on video: it reaches down to a stack of books, picks up a Jolly Rancher, lifts it and turns"></video>
 <div class="film-copy">
-<div class="film-chapter on" data-at="0">
-<p class="eyebrow">1 · Introduction</p>
+<div class="film-chapter on">
+<p class="eyebrow">1 · Overview</p>
 <h1>Robotic Arm</h1>
 <p class="lede">A homemade controller that turns two servos and a stepper motor over WiFi. No laptop in between.</p>
-<a class="film-cta" href="#up-close">See it work</a>
-</div>
-<div class="film-chapter" data-at="0.3">
-<h2>Two servos and a stepper.</h2>
-<p class="lede">A knob lifts the arm, a button closes the claw, a joystick turns the base.</p>
-</div>
-<div class="film-chapter" data-at="0.58">
-<h2>Nothing between them but WiFi.</h2>
-<p class="lede">The board in the controller sends what your hands did. The board in the arm moves the motors.</p>
-</div>
-<div class="film-chapter" data-at="0.84">
-<h2>Cardboard, tape and three boards.</h2>
-<p class="lede">The parts, the wiring, the code and a set of simulations follow.</p>
-<a class="film-cta" href="components.html">Start with the parts</a>
+<p class="film-ctas"><a class="film-cta" href="#up-close">See it work</a> <a class="film-cta ghost" href="components.html">Start with the parts</a></p>
 </div>
 </div>
-<p class="film-hint" aria-hidden="true">Scroll</p>
-<div class="film-bar" aria-hidden="true"><i></i></div>
 </div>
 </section>
 
@@ -110,6 +95,6 @@
 <p>Text, diagrams and photos: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The code: <a href="https://opensource.org/license/mit">MIT</a>.</p>
 </footer>
 
-<script src="site.js?v=9"></script>
+<script src="site.js?v=11"></script>
 </body>
 </html>

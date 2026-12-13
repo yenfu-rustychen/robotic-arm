@@ -208,45 +208,28 @@
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(placeAll);
 })();
 
-// The opening film on the front page plays with the scroll: the position in the tall section picks the frame.
-// Nothing here runs under reduced motion, and then no video is fetched: the poster and the title stand still.
+// The opening film on the front page: the real arm at work, playing on its own on a loop, muted. It plays
+// while it is on screen and rests when it is scrolled away or the tab is hidden. Under reduced motion no video
+// is fetched: the still and the title stand. Phones get the portrait film and its still.
 (function () {
-  var film = document.querySelector(".film"), video = film && film.querySelector("video"), stage = film && film.querySelector(".film-stage");
-  if (!film || !video || !stage || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var film = document.querySelector(".film"), video = film && film.querySelector("video");
+  if (!film || !video || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   var small = matchMedia("(max-width: 720px)").matches;
   var src = video.getAttribute(small ? "data-src-small" : "data-src");
-  if (small && video.getAttribute("data-poster-small")) video.poster = video.getAttribute("data-poster-small");  // the phone film is portrait, so is its still
+  if (small && video.getAttribute("data-poster-small")) video.poster = video.getAttribute("data-poster-small");
   if (!src) return;
-  document.documentElement.classList.add("scrub");
+  document.documentElement.classList.add("film-on");
+  video.muted = true; video.loop = true;
   video.src = src;
-  video.load();
-  var chapters = film.querySelectorAll(".film-chapter"), dur = 0, ticking = false;
-  video.addEventListener("loadedmetadata", function () { dur = video.duration || 0; ask(); });
-  // Phones keep the frames back until the video has played once: a silent play, paused at once, lets scrubbing seek.
-  addEventListener("touchstart", function () {
-    var p = video.play();
-    if (p && p.then) p.then(function () { video.pause(); }, function () {});
-  }, { once: true, passive: true });
-  function progress() {
-    var span = film.offsetHeight - stage.offsetHeight, top = film.getBoundingClientRect().top;
-    return span > 0 ? Math.min(1, Math.max(0, -top / span)) : 0;
-  }
-  function tick() {
-    ticking = false;
-    var p = progress(), i, cur = 0;
-    film.style.setProperty("--p", p);
-    film.classList.toggle("done", p > .98);
-    if (dur && video.readyState >= 1) {
-      var t = p * Math.max(0, dur - .05);
-      if (Math.abs(t - video.currentTime) > .02) video.currentTime = t;   // seeking is cheap: the file has a keyframe every 8 frames
-    }
-    for (i = 0; i < chapters.length; i++) if (p >= parseFloat(chapters[i].getAttribute("data-at") || "0")) cur = i;
-    for (i = 0; i < chapters.length; i++) chapters[i].classList.toggle("on", i === cur);
-  }
-  function ask() { if (!ticking) { ticking = true; requestAnimationFrame(tick); } }
-  addEventListener("scroll", ask, { passive: true });
-  addEventListener("resize", ask);
-  tick();
+  var seen = true;
+  function play() { var pr = video.play(); if (pr && pr.catch) pr.catch(function () {}); }
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (es) {
+      seen = es[0].isIntersecting;
+      if (seen && !document.hidden) play(); else video.pause();
+    }, { threshold: 0.1 }).observe(film);
+  } else play();
+  document.addEventListener("visibilitychange", function () { if (document.hidden) video.pause(); else if (seen) play(); });
 })();
 
 // Pointer play (mouse and trackpad only, never under reduced motion): the showcase tiles tilt toward the
@@ -291,7 +274,7 @@
   // Buttons do not follow the pointer: their hover is a fixed pop in style.css (grow in place, shadow), nothing that moves.
 })();
 
-// The build photos on the Process page ride a rail: the two round buttons slide it one card at a time.
+// The build photos on the Build page (process.html) ride a rail: the two round buttons slide it one card at a time.
 (function () {
   Array.prototype.forEach.call(document.querySelectorAll(".gallery.build-pics"), function (rail) {
     var nav = document.createElement("div");

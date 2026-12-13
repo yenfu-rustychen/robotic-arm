@@ -14,19 +14,19 @@
 <meta name="twitter:card" content="summary_large_image">
 <script>try{var t=localStorage.getItem("servobot-theme-2");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="style.css?v=19">
+<link rel="stylesheet" href="style.css?v=22">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav"><div class="nav-inner">
 <a class="brand" href="index.html"><svg class="mark" viewBox="160 110 780 800" aria-hidden="true" focusable="false"><g fill="currentColor"><path d="M329 796C345 739 402 696 480 696C558 696 615 739 631 796C661 798 681 811 681 835V870C681 889 660 897 631 897H329C300 897 279 889 279 870V835C279 811 299 798 329 796Z" /><g class="mk-shoulder"><path d="M269 515L389 476L524 704L389 737Z" /><g class="mk-elbow"><path d="M355 324L624 234L655 328L406 420Z" /><g class="mk-wrist"><circle cx="670" cy="281" r="75" /><path class="mk-jaw-top" d="M686 228L758 161Q773 146 793 152L878 175C896 180 904 195 899 212C895 229 881 237 863 232L793 214L736 267V281H686Z" /><path class="mk-jaw-bot" d="M686 281H736V291L792 340L862 319C879 314 895 323 899 339C904 356 894 372 879 377L792 403Q772 410 757 396L687 333Z" /></g></g><path fill-rule="evenodd" d="M418 415A110 112 0 1 1 198 415A110 112 0 1 1 418 415ZM357 415A48 50 0 1 0 261 415A48 50 0 1 0 357 415Z" /></g></g></svg>Robotic Arm</a>
-<nav aria-label="Parts of the write-up"><ul>
-<li><a class="link" href="index.html">Introduction</a></li>
+<nav aria-label="Pages of the site"><ul>
+<li><a class="link" href="index.html">Overview</a></li>
 <li><a class="link" href="tryit.html" aria-current="page">Try it</a></li>
-<li><a class="link" href="components.html">Components</a></li>
-<li><a class="link" href="process.html">Process</a></li>
-<li><a class="link" href="conclusion.html">Conclusion</a></li>
+<li><a class="link" href="components.html">Parts</a></li>
+<li><a class="link" href="process.html">Build</a></li>
+<li><a class="link" href="conclusion.html">Results</a></li>
 </ul></nav>
 <button class="theme-btn" id="theme-btn" type="button">Dark mode</button>
 </div></header>
@@ -460,12 +460,12 @@
 <g id="ss-horn" transform="rotate(0 110 95)"><line x1="110" y1="95" x2="110" y2="40" class="d-horn"/><circle cx="110" cy="42" r="4" class="d-node"/></g>
 <circle cx="110" cy="95" r="3" class="d-node"/>
 <text x="60" y="100" text-anchor="middle" class="d-mono">SG90</text>
-<text x="85" y="160" text-anchor="middle" class="d-mono">0° is left, 180° is right</text>
-<text x="297" y="52" text-anchor="middle" class="d-mono">the first 5 ms of each 20 ms frame</text>
+<text x="92" y="160" text-anchor="middle" class="d-mono">0° is left, 180° is right</text>
+<text x="292" y="52" text-anchor="middle" class="d-mono">the first 5 ms of each 20 ms frame</text>
 <path id="ss-pulse" d="M190 140 H200 V100 H260.9 V140 H405" class="d-hi"/>
 <text id="ss-pw" x="230.5" y="92" text-anchor="middle" class="d-mono">1450 µs</text>
 <text x="195" y="158" class="d-mono">high</text>
-<text x="405" y="158" text-anchor="end" class="d-mono">low until the next frame</text>
+<text x="405" y="158" text-anchor="end" class="d-mono">low until next frame</text>
 </svg>
 </div>
 </section>
@@ -508,7 +508,7 @@
 <section id="divider">
 <p class="eyebrow">2.5 · Divider</p>
 <h2>What reaches D5</h2>
-<p class="prose">Change the resistors and see the voltage at the sender’s pin. Why there is a divider: <a href="process.html#divider">Process</a>.</p>
+<p class="prose">Change the resistors and see the voltage at the sender’s pin. Why there is a divider: <a href="process.html#divider">Build</a>.</p>
 <div class="sim" id="div-sim">
 <div class="sim-controls">
 <label>Resistors below D5 (one is always above it)
@@ -536,7 +536,7 @@
 <section id="smoothing">
 <p class="eyebrow">2.6 · Smoothing</p>
 <h2>What the knob really reads</h2>
-<p class="prose">A knob reading jitters by up to 30 counts from one loop to the next, mostly from the sender’s WiFi bursts on the shared 5 V wire. The Leonardo smooths it exactly as the code does: every loop the smoothed value moves a sixteenth of the way to the new reading, a real turn (more than 60 counts) makes it catch up at half the distance per loop, and a change under 6 counts is not sent. Drag the knob. The numbers behind it: <a href="conclusion.html#numbers">Conclusion</a>.</p>
+<p class="prose">A knob reading jitters by up to 30 counts from one loop to the next, mostly from the sender’s WiFi bursts on the shared 5 V wire. The Leonardo smooths it exactly as the code does: every loop the smoothed value moves a sixteenth of the way to the new reading, a real turn (more than 60 counts) makes it catch up at half the distance per loop, and a change under 6 counts is not sent. Drag the knob. The numbers behind it: <a href="conclusion.html#numbers">Results</a>.</p>
 <div class="sim" id="sm-sim">
 <div class="sim-controls">
 <label>Knob position <output id="sm-pos-v">512</output>
@@ -570,7 +570,7 @@
 <section id="leds">
 <p class="eyebrow">2.7 · LED decoder</p>
 <h2>What the sender’s blue LED means</h2>
-<p class="prose">Pick what the LED is doing. The other boards’ LEDs are in <a href="process.html#leds">Process</a>.</p>
+<p class="prose">Pick what the LED is doing. The other boards’ LEDs are on the <a href="process.html#leds">Build</a> page.</p>
 <div class="sim one decoder" id="led-sim">
 <div class="sim-controls">
 <span class="meta">What is the sender’s blue LED doing?</span>
@@ -585,7 +585,7 @@
 </div>
 </section>
 
-<nav class="pager" aria-label="Previous and next part"><a class="back" href="index.html">← 1 · Introduction</a><a class="fwd" href="components.html">Next: 3 · Components →</a></nav>
+<nav class="pager" aria-label="Previous and next part"><a class="back" href="index.html">← 1 · Overview</a><a class="fwd" href="components.html">Next: 3 · Parts →</a></nav>
 
 </main>
 
@@ -593,8 +593,8 @@
 <p>Text, diagrams and photos: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The code: <a href="https://opensource.org/license/mit">MIT</a>.</p>
 </footer>
 
-<script src="site.js?v=9"></script>
-<script src="xray.js?v=10"></script>
+<script src="site.js?v=11"></script>
+<script src="xray.js?v=11"></script>
 <script>
 // The live signal path: the same maths and limits as the three boards.
 (function () {

@@ -508,7 +508,7 @@
       if (dragging) {
         var ddx = e.clientX - lx, ddy = e.clientY - ly;
         if (Math.abs(ddx) + Math.abs(ddy) > 3) moved = true;
-        if (moved) { cam.yaw += ddx * 0.008; cam.pitch = Math.max(0.08, Math.min(1.3, cam.pitch + ddy * 0.006)); lx = e.clientX; ly = e.clientY; canvas.classList.add("grab"); }
+        if (moved) { cam.yaw -= ddx * 0.008;   /* the side nearest you follows the pointer, as when turning a real object */ cam.pitch = Math.max(0.08, Math.min(1.3, cam.pitch + ddy * 0.006)); lx = e.clientX; ly = e.clientY; canvas.classList.add("grab"); }
         poke(); return;
       }
       var h = hit(px, py);

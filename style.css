@@ -3,8 +3,8 @@
    near-white; figures and tables may use the full width (--wrap, 1440px). Type is Outfit, tracked tighter
    as it grows, with IBM Plex Mono for labels and code. Surfaces are flat white cards with a
    one-pixel line (the --shadow token is that line), one corner-radius scale (6, 12, 16 px)
-   and one accent: cobalt. The front page opens on a short film of the arm that the scroll
-   position plays frame by frame. Presses respond on pointer-down; motion is short, eased out,
+   and one accent: cobalt. The front page opens on a short film of the real arm,
+   playing on a loop. Presses respond on pointer-down; motion is short, eased out,
    and off under reduced motion. Diagram wires are coloured by what they carry: red 5 V,
    dark ground, amber signal, blue dashed WiFi. */
 
@@ -284,11 +284,10 @@ h2.reveal, p.reveal, .prose.reveal, .toc.reveal, .tbl.reveal { translate: 0 10px
 .videos figcaption { font-size: .86rem; color: var(--fg-muted); }
 @media (max-width: 720px) { .videos .summary-video { aspect-ratio: 9 / 16; max-width: 360px; margin: 0 auto; } }  /* the phone file is 9:16 */
 
-/* The opening film on the front page: a single 15 s take of the arm, the scroll position picks the frame.
-   Without the script, or under reduced motion, the stage is a still: the poster with the title on it,
-   and no video is fetched at all (site.js adds html.scrub only when it will play the film). */
+/* The opening film on the front page: the real arm at work, playing on its own on a loop, muted. Under reduced
+   motion no video is fetched and the still stands (site.js adds html.film-on only when it plays the film). */
 .film { position: relative; background: #0b0c10; color: #f4f5f8; }
-.film-stage { position: relative; height: min(78dvh, 760px); min-height: 440px; overflow: hidden; }
+.film-stage { position: relative; height: calc(100vh - var(--nav-h, 57px)); height: calc(100dvh - var(--nav-h, 57px)); min-height: 440px; overflow: hidden; }  /* the first screen, under the nav */
 .film-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; background: #0b0c10; }
 .film-stage::after { content: ""; position: absolute; inset: auto 0 0 0; height: 60%; background: linear-gradient(rgba(11, 12, 16, 0), rgba(11, 12, 16, .82)); pointer-events: none; }
 .film-copy, .film-video { transition: transform .35s ease-out; }  /* they drift a little under the pointer */
@@ -301,21 +300,12 @@ h2.reveal, p.reveal, .prose.reveal, .toc.reveal, .tbl.reveal { translate: 0 10px
 .film-chapter h2 { font-size: clamp(2rem, 4.5vw, 3.2rem); letter-spacing: -.028em; line-height: 1.02; }
 .film-chapter .lede { color: rgba(255, 255, 255, .8); }
 .film-cta { display: inline-flex; align-items: center; gap: .5rem; width: max-content; padding: .7rem 1.1rem; border-radius: var(--r-s); background: #fff; color: #15171c; font-weight: 500; text-decoration: none; transition: transform .25s cubic-bezier(.2, .8, .2, 1), background-color .15s ease, box-shadow .25s ease; }
+.film-ctas { display: flex; flex-wrap: wrap; gap: .6rem; margin: 0; }
+.film-cta.ghost { background: rgba(255, 255, 255, .08); color: #fff; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .5); }
+.film-cta.ghost:hover { background: rgba(255, 255, 255, .16); color: #fff; }
 .film-cta:hover { background: #e8eefc; transform: scale(1.05); box-shadow: 0 10px 28px rgba(0, 0, 0, .35); }
 .film-cta:active { transform: scale(.97); transition-duration: .1s; }
-.film-hint, .film-bar { display: none; }
 /* Playing: the section is tall, the stage sticks, the chapters take turns */
-html.scrub .film { height: 420vh; height: 420dvh; }
-html.scrub .film-stage { position: sticky; top: 0; height: 100vh; height: 100dvh; min-height: 0; }
-html.scrub .film-chapter { display: grid; opacity: 0; translate: 0 14px; pointer-events: none; transition: opacity .5s ease, translate .6s cubic-bezier(.2, .8, .2, 1); }
-html.scrub .film-chapter.on { opacity: 1; translate: 0 0; pointer-events: auto; }
-html.scrub .film-hint { display: grid; position: absolute; left: 50%; bottom: 1rem; z-index: 1; translate: -50% 0; margin: 0; justify-items: center; gap: .4rem; font: 500 .68rem var(--font-mono); letter-spacing: .16em; text-transform: uppercase; color: rgba(255, 255, 255, .6); transition: opacity .4s ease; }
-html.scrub .film-hint::after { content: ""; width: 1px; height: 26px; background: linear-gradient(rgba(255, 255, 255, 0), #fff); animation: hint 1.8s ease-in-out infinite; }
-@keyframes hint { 0%, 100% { translate: 0 0; opacity: .5; } 50% { translate: 0 6px; opacity: 1; } }
-html.scrub .film.done .film-hint { opacity: 0; }
-html.scrub .film-bar { display: block; position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; height: 2px; background: rgba(255, 255, 255, .14); }
-html.scrub .film-bar i { display: block; height: 100%; width: calc(var(--p, 0) * 100%); background: #9fb6ff; }
-.film:not(.done) .film-chapter:not(:first-child) a { pointer-events: none; }
 
 /* The simulators on the Try it page */
 .sim { background: var(--surface); border: 0; border-radius: var(--r-l); padding: 1.25rem 1.35rem; box-shadow: var(--shadow); display: grid; gap: 1rem 1.4rem; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); align-items: start; }
@@ -585,30 +575,25 @@ h2.big { font-size: clamp(2.2rem, 5vw, 3.6rem); letter-spacing: -.03em; line-hei
 .rail-nav button:hover:not(:disabled) { background: var(--accent); color: var(--accent-ink); transform: scale(1.1); }
 .rail-nav button:disabled { opacity: .35; cursor: default; }
 
-/* The Conclusion opens on the creators: the title and two person cards beside a big photo tile */
-.creators-hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1.22fr); grid-template-rows: auto auto; gap: 1.1rem 1.5rem; }
+/* The Conclusion opens on the creators: the title beside a big photo tile of the two of them */
+.creators-hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1.22fr); gap: 1.1rem 1.5rem; align-items: center; }
 .creators-copy { grid-column: 1; grid-row: 1; display: grid; gap: .8rem; align-content: start; min-width: 0; }
 .creators-hero h1 { font-size: clamp(2.6rem, 5.2vw, 4rem); }
-.tiles.people { grid-column: 1; grid-row: 2; align-self: end; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; }
-.tile.person { min-height: 0; align-content: start; justify-items: start; text-align: left; padding: 1.2rem 1.3rem 1.3rem; gap: .35rem; border-radius: 20px; }
-.tile.person h3 { font-size: 1.35rem; letter-spacing: -.02em; line-height: 1.15; }
-.tile.person p:not(.eyebrow) { font-size: .95rem; line-height: 1.45; max-width: none; }
-.creators-photo { grid-column: 2; grid-row: 1 / 3; margin: 0; min-height: 0; aspect-ratio: 4 / 3; align-content: start; align-self: start; }
+.creators-photo { grid-column: 2; grid-row: 1; margin: 0; min-height: 0; aspect-ratio: 4 / 3; align-content: start; align-self: start; }
 .creators-photo > a { position: absolute; inset: 0; display: block; border: 0; z-index: 0; }
 .tile.creators-photo::after { background: linear-gradient(to bottom, rgba(11, 12, 16, .9) 0%, rgba(11, 12, 16, .62) 16%, rgba(11, 12, 16, .22) 32%, rgba(11, 12, 16, 0) 46%); }
 .creators-photo .tile-copy { padding: 1.4rem 1.6rem; }
 @media (max-width: 860px) {
   .film-video { object-position: 62% 50%; }  /* the arm stands right of centre in the landscape still */
-  html.scrub .film-video { object-position: 50% 50%; }  /* phones play a portrait film with the arm centred */
-  .creators-hero { grid-template-columns: 1fr; grid-template-rows: none; }
-  .creators-copy, .tiles.people, .creators-photo { grid-column: auto; grid-row: auto; }
+  html.film-on .film-video { object-position: 50% 50%; }  /* phones play a portrait film with the arm centred */
+  .creators-hero { grid-template-columns: 1fr; }
+  .creators-copy, .creators-photo { grid-column: auto; grid-row: auto; }
 }
-@media (max-width: 480px) { .tiles.people { grid-template-columns: 1fr; } }
 
 /* Print: a build guide on paper. Light colours whatever the theme, no nav, no video, nothing cut in half. */
 @media print {
   .creators-hero { grid-template-columns: 1fr; }
-  .creators-copy, .tiles.people, .creators-photo { grid-column: auto; grid-row: auto; }
+  .creators-copy, .creators-photo { grid-column: auto; grid-row: auto; }
   :root, :root[data-theme="dark"] { --bg: #fff; --bg-dot: #fff; --surface: #fff; --surface-2: #f1f1f1; --fg: #000; --fg-muted: #444; --line: #bbb; --accent: #7a4800; --accent-ink: #fff; --accent-soft: #f6efe2; --link: #000; }
   html, body { background: #fff; }
   body { background-image: none; font-size: 11pt; }
@@ -781,6 +766,22 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   .swipe-hint { display: flex; align-items: center; gap: .4rem; margin: 0 0 .6rem; font: 500 .78rem var(--font-mono); letter-spacing: .04em; color: var(--fg-muted); }
   .swipe-hint::after { content: "\2192"; font-family: var(--font-body); }
   #signal-path svg { min-width: 960px; }
+
+  /* the opening film: the portrait film sits higher, so the arm and its books stand clear of the title below */
+  .film-stage { background: #0b0c10; }
+  html.film-on .film-video { inset: -24% 0 auto 0; height: 100%; }
+
+  /* the two number cards: number beside its line, not a tall empty card */
+  .tile.light { min-height: 0; grid-template-columns: auto minmax(0, 1fr); align-items: center; justify-items: start; text-align: left; padding: 1.25rem 1.4rem; gap: 1.1rem; }
+  .tile.light .huge { font-size: 3.6rem; }
+  .tile.light p { max-width: none; font-size: 1rem; margin: 0; }
+
+  /* the small simulation drawings: edge to edge in their card, labels a size up, so they read at about 10 px */
+  .sim > svg, .sim .sim-draw > svg { width: calc(100% + 2.7rem); max-width: none; margin-inline: -1.35rem; overflow: visible; }
+  .sim svg .d-mono { font-size: 12px; }
+
+  /* the LED decoder's four states: two rows of two */
+  .decoder .seg { display: grid; grid-template-columns: 1fr 1fr; }
 
   /* form controls: no zoom-on-focus in iOS (16 px), and fingers-sized */
   .xr-controls select, .a3-controls select, select { font-size: 16px; min-height: 44px; }

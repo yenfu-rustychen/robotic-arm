@@ -385,3 +385,13 @@ Changed 12 December 2026, late: two fixes to the arm in 3D at the top of Try it 
 - The arm no longer hangs down the column. Knob 1 still sets servo 2 anywhere from 5 to 175 degrees,
   but the drawn arm goes no lower than 20 degrees below level (ARM_LOW), the lowest the real arm
   goes in the video, where its claw reaches the books. The caption says so.
+
+Changed 12 December 2026, late: the opening film no longer blinks. At about 11.4 s, as the arm lifts
+the candy, the phone jolted and two frames are badly blurred, so the cut-out fell apart (most of the
+arm vanished for a frame); at 8.1 s the same happened as the claw drops onto the candy. Those four
+frames now show the nearest good frame instead. The candy on the book flickered out for single
+frames at 2.0, 2.7 and 7.4 s, and a light streak flashed left of the arm at 18.1 s; there each frame's
+cut-out is checked against the frames before and after (the median of the three for the candy, only
+what all three share for the streak). Only the real footage is used. tools\reel\hero\vidfilm7.py
+(dup_frames, flicker_fix), specs land8.json and port8.json, build9.sh; the four film files carry
+?v=12.

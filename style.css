@@ -765,7 +765,12 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   .wd-fig .dia-scroll svg { max-width: none; width: 700px; min-width: 700px; display: block; }
   .swipe-hint { display: flex; align-items: center; gap: .4rem; margin: 0 0 .6rem; font: 500 .78rem var(--font-mono); letter-spacing: .04em; color: var(--fg-muted); }
   .swipe-hint::after { content: "\2192"; font-family: var(--font-body); }
-  #signal-path svg { min-width: 960px; }
+  #signal-path { overflow-x: visible; }
+  #signal-path svg { min-width: 0; width: 100%; }  /* stacked in three panels by site.js: nothing slides sideways */
+  #sp-svg.stacked .d-mono { font-size: 12px; }
+  #sp-svg.stacked .sp-tight, #sp-svg.stacked #sp-pc, #sp-svg.stacked #sp-t2 { font-size: 11px; }  /* these sit close to a part */
+  #signal-path > #sp-svg.stacked { width: calc(100% + 2.5rem); margin-inline: -1.25rem; }  /* edge to edge in its card */
+  #sp-svg .sp-gap { fill: var(--accent); font-weight: 600; }
 
   /* the opening film: the portrait film sits higher, so the arm and its books stand clear of the title below */
   .film-stage { background: #0b0c10; }

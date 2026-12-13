@@ -439,3 +439,5 @@ tools/readme/record_3d.py: the page clock runs at a quarter speed and each frame
 straight from the canvas, because headless Chrome draws the scene too slowly for a smooth real-
 time capture. parts/ and build/ hold square thumbnails of the site's photos. None of this is
 part of the website.
+
+Try it 2.2 on phones (2026-12-12): the chain drawing no longer scrolls sideways. On screens 720 px or narrower, site.js cuts it into three panels stacked top to bottom (controls + Leonardo; wire, sender and WiFi; servo board and motors) with a blue line between them saying how the message travels. The first panel is not moved, so its dials still work by touch; widening the window puts the one-row drawing back. Labels are 12 px in the drawing (11 px where they sit close to a part: the PC line, Servo 2, the WiFi label). style.css?v=23, site.js?v=12.

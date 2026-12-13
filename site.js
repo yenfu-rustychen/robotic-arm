@@ -446,5 +446,55 @@
     var box = document.createElement("div"); box.className = "dia-scroll";
     svg.parentNode.insertBefore(box, svg); box.appendChild(svg); hint(box);
   });
-  var sp = document.querySelector("#signal-path > svg"); if (sp) hint(sp);
+})();
+
+// Phones: the chain drawing in Try it (2.2) is four boards wide. Rather than sliding sideways, it is cut into
+// three panels stacked top to bottom: the controls and the Leonardo; the wire, the sender and the WiFi; the
+// servo board and the motors. The first panel stays exactly where it was, so its dials and button still work.
+(function () {
+  var svg = document.getElementById("sp-svg"); if (!svg) return;
+  var NS = "http://www.w3.org/2000/svg", mq = matchMedia("(max-width: 720px)"), vb0 = svg.getAttribute("viewBox");
+  var CUT = [365, 835], W = 0, GAP = 44, GAPS = ["\u2193 over the wire to the sender", "\u2193 over WiFi to the servo board"];
+  var order = null, extra = [];
+  function build() {
+    svg.classList.add("stacked");  // phone label sizes first, so the panels are measured as they will look
+    var r0 = svg.getBoundingClientRect(); if (!r0.width) { svg.classList.remove("stacked"); return; }
+    var k = 1280 / r0.width, panels = [[], [], []], box = [null, null, null];
+    order = Array.prototype.slice.call(svg.children);
+    order.forEach(function (el) {
+      if (el.tagName.toLowerCase() === "defs") return;
+      var r = el.getBoundingClientRect(), x0 = (r.left - r0.left) * k, x1 = (r.right - r0.left) * k, y0 = (r.top - r0.top) * k, y1 = (r.bottom - r0.top) * k;
+      var c = (x0 + x1) / 2, i = c < CUT[0] ? 0 : c < CUT[1] ? 1 : 2;
+      if (el.id === "sp-p1" || el.id === "sp-p2") i = 1;  // the moving dots ride the wire and the WiFi
+      panels[i].push(el);
+      if (r.width || r.height) { var b = box[i]; box[i] = b ? [Math.min(b[0], x0), Math.min(b[1], y0), Math.max(b[2], x1), Math.max(b[3], y1)] : [x0, y0, x1, y1]; }
+    });
+    // the drawing is as wide as its widest panel; the first panel stays where it is, the view box moves to it
+    var X0 = box[0][0] - 8, Y0 = box[0][1] - 8;
+    W = Math.ceil(Math.max(box[0][2] - box[0][0], box[1][2] - box[1][0], box[2][2] - box[2][0]) + 16);
+    var y = box[0][3];
+    panels.forEach(function (els, i) {
+      var g = document.createElementNS(NS, "g"); g.setAttribute("class", "sp-panel");
+      if (i > 0) {  // later panels: centred, below the one before, with a line saying how the message gets there
+        var b = box[i], top = y + GAP;
+        var t = document.createElementNS(NS, "text"); t.setAttribute("class", "d-mono sp-gap"); t.setAttribute("x", X0 + W / 2); t.setAttribute("y", y + GAP / 2 + 5);
+        t.setAttribute("text-anchor", "middle"); t.textContent = GAPS[i - 1]; svg.appendChild(t); extra.push(t);
+        g.setAttribute("transform", "translate(" + (X0 + (W - (b[2] - b[0])) / 2 - b[0]).toFixed(1) + " " + (top - b[1]).toFixed(1) + ")");
+        y = top + (b[3] - b[1]);
+      }
+      els.forEach(function (el) { g.appendChild(el); });
+      svg.appendChild(g); extra.push(g);
+    });
+    svg.setAttribute("viewBox", X0.toFixed(1) + " " + Y0.toFixed(1) + " " + W + " " + Math.ceil(y + 8 - Y0));
+  }
+  function unbuild() {
+    if (!order) return;
+    order.forEach(function (el) { svg.appendChild(el); });
+    extra.forEach(function (el) { if (el.parentNode) el.parentNode.removeChild(el); });
+    order = null; extra = [];
+    svg.setAttribute("viewBox", vb0); svg.classList.remove("stacked");
+  }
+  function apply() { if (mq.matches && !order) build(); else if (!mq.matches && order) unbuild(); }
+  apply();
+  if (mq.addEventListener) mq.addEventListener("change", apply); else mq.addListener(apply);
 })();

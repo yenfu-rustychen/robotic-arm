@@ -1,0 +1,106 @@
+# vidfilm3 + two repairs for the arm matte:
+#  * video.mask_union: a tracked black/white mask clip (SAM) of the arm's base box, OR-ed into the matte's alpha
+#    (erode + feather first); where only the mask says "arm", the colour comes from the original crop (rgb_src).
+#  * stills[i].until_alpha: a still (the candy on the books) shown only until the matte itself starts to contain
+#    it: {box:[x0,y0,x1,y1] in video px, thresh, after (s)}.
+import sys, json, subprocess, numpy as np, imageio_ffmpeg
+from PIL import Image, ImageFilter, ImageDraw
+import compose
+from vidfilm3 import place, ramp_for
+def run(spec):
+    W, H = spec["size"]; s = float(spec["s"]); ox, oy = spec["offset"]; ff = imageio_ffmpeg.get_ffmpeg_exe()
+    bg = np.asarray(compose.backdrop(W, H, spot=tuple(spec["spot"])).convert("RGB")).astype(np.float32)
+    if spec.get("shadow_at"):
+        cx, cy, w, h = [v * s for v in spec["shadow_at"]]; pad = int(60 * s) + 1
+        lay = Image.new("L", (int(w) + 2 * pad, int(h) + 2 * pad), 0)
+        ImageDraw.Draw(lay).ellipse((pad, pad, pad + int(w), pad + int(h)), fill=255)
+        lay = np.asarray(lay.filter(ImageFilter.GaussianBlur(int(28 * s) + 1))).astype(np.float32) / 255.0 * spec.get("shadow_strength", 0.75)
+        x, y = int(ox + cx - w / 2 - pad), int(oy + cy - h / 2 - pad)
+        ya, yb = max(y, 0), min(y + lay.shape[0], H); xa, xb = max(x, 0), min(x + lay.shape[1], W)
+        if yb > ya and xb > xa: bg[ya:yb, xa:xb] *= (1 - lay[ya - y:yb - y, xa - x:xb - x])[..., None]
+    def put_still(canvas, st):
+        im = Image.open(st["png"]).convert("RGBA"); w, h = round(im.width * s), round(im.height * s)
+        im = im.resize((w, h), Image.LANCZOS); arr = np.asarray(im).astype(np.float32)
+        a = arr[..., 3] / 255.0 * ramp_for(h, w, bottom=int(st.get("fade_bottom", 0) * s), right=int(st.get("fade_right", 0) * s), left=int(st.get("fade_left", 0) * s))
+        place(canvas, arr[..., :3], a, round(ox + st["src_pos"][0] * s), round(oy + st["src_pos"][1] * s))
+    cond = []
+    for st in spec.get("stills", []):
+        if st.get("until_alpha"): cond.append(st)
+        else: put_still(bg, st)
+    bg_c = bg.copy()
+    for st in cond: put_still(bg_c, st)
+    v = spec["video"]; vw, vh = v["src_size"]; cw, ch = round(vw * s), round(vh * s); vx, vy = round(ox + v["src_pos"][0] * s), round(oy + v["src_pos"][1] * s)
+    ramp = ramp_for(ch, cw, left=int(v.get("fade_left", 0) * s), bottom=int(v.get("fade_bottom", 0) * s), right=int(v.get("fade_right", 0) * s))
+    for (ex0, ey0, ex1, ey1) in v.get("erase", []): ramp[int(ey0 * s):int(ey1 * s), int(ex0 * s):int(ex1 * s)] = 0
+    lo, hi = v.get("alpha_curve", [50, 200]); ss, t = spec["range"]; fps = spec.get("fps", 24)
+    sc = "scale=%d:%d:flags=lanczos" % (cw, ch)
+    dec = subprocess.Popen([ff, "-loglevel", "error", "-c:v", "libvpx-vp9", "-ss", str(ss), "-i", v["src"], "-t", str(t), "-vf", sc, "-f", "rawvideo", "-pix_fmt", "rgba", "-"], stdout=subprocess.PIPE)
+    mu = v.get("mask_union"); mdec = sdec = None
+    if mu:
+        mdec = subprocess.Popen([ff, "-loglevel", "error", "-ss", str(ss), "-i", mu["src"], "-t", str(t), "-vf", sc, "-f", "rawvideo", "-pix_fmt", "gray", "-"], stdout=subprocess.PIPE)
+        sdec = subprocess.Popen([ff, "-loglevel", "error", "-ss", str(ss), "-i", mu["rgb_src"], "-t", str(t), "-vf", sc, "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)
+        erode = int(mu.get("erode", 1)); feather = float(mu.get("feather", 1.5)) * s; key = mu.get("key"); close = int(round(mu.get("close", 0) * s))
+        mreg = mu.get("region")  # [x0,y0,x1,y1] video px: only this part of the mask is trusted
+        mramp = np.zeros((ch, cw), np.float32)
+        if mreg: mramp[int(mreg[1] * s):int(mreg[3] * s), int(mreg[0] * s):int(mreg[2] * s)] = 1
+        else: mramp[:] = 1
+    holds = []
+    for hd in v.get("holds", []):   # {box:[x0,y0,x1,y1] video px, thresh, t0, t1}
+        x0, y0, x1, y1 = [int(q * s) for q in hd["box"]]; f0, f1 = int(round(hd["t0"] * fps)), int(round(hd["t1"] * fps))
+        pre = subprocess.Popen([ff, "-loglevel", "error", "-c:v", "libvpx-vp9", "-ss", str(ss), "-i", v["src"], "-t", str(t), "-vf", sc, "-f", "rawvideo", "-pix_fmt", "rgba", "-"], stdout=subprocess.PIPE)
+        good = {}; j = 0
+        while True:
+            b = pre.stdout.read(cw * ch * 4)
+            if len(b) < cw * ch * 4 or j > f1: break
+            if j >= f0:
+                crop = np.frombuffer(b, np.uint8).reshape(ch, cw, 4)[y0:y1, x0:x1].astype(np.float32)
+                if crop[..., 3].mean() >= hd.get("thresh", 100): good[j] = crop
+            j += 1
+        pre.stdout.close(); pre.kill()
+        print("hold window", f0, f1, "good frames:", sorted(good)[:3], "...", len(good), flush=True)
+        holds.append((x0, y0, x1, y1, f0, f1, hd.get("thresh", 100), good))
+    enc = subprocess.Popen([ff, "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", "%dx%d" % (W, H), "-r", str(fps), "-i", "-",
+                            "-an", "-c:v", "libx264", "-preset", "fast", "-crf", "12", "-pix_fmt", "yuv420p", spec["out"]], stdin=subprocess.PIPE)
+    n = cw * ch * 4; i = 0; handed = [None] * len(cond)
+    while True:
+        buf = dec.stdout.read(n)
+        if len(buf) < n: break
+        fr = np.frombuffer(buf, np.uint8).reshape(ch, cw, 4).astype(np.float32)
+        for (x0, y0, x1, y1, f0, f1, th, good) in holds:
+            if f0 <= i <= f1 and good and fr[y0:y1, x0:x1, 3].mean() < th:
+                k = min(good, key=lambda g: abs(g - i)); cur = fr[y0:y1, x0:x1]; fill = good[k]
+                take = (fill[..., 3] > cur[..., 3])[..., None]
+                fr[y0:y1, x0:x1] = np.where(take, fill, cur); print("hold fill frame", i, "from", k, flush=True)
+        a_m = np.clip((fr[..., 3] - lo) / (hi - lo), 0, 1)
+        rgb = fr[..., :3]; a = a_m
+        if mu:
+            mb = mdec.stdout.read(cw * ch); sb = sdec.stdout.read(cw * ch * 3)
+            if len(mb) == cw * ch and len(sb) == cw * ch * 3:
+                m = Image.frombuffer("L", (cw, ch), mb, "raw", "L", 0, 1)
+                if key:   # the clip is the thing on black: map luminance to a mask
+                    g = np.asarray(m).astype(np.float32); m = Image.fromarray((np.clip((g - key[0]) / (key[1] - key[0]), 0, 1) * 255).astype(np.uint8))
+                if close: m = m.filter(ImageFilter.MaxFilter(2 * close + 1)).filter(ImageFilter.MinFilter(2 * close + 1))
+                if erode: m = m.filter(ImageFilter.MinFilter(2 * erode + 1))
+                if feather: m = m.filter(ImageFilter.GaussianBlur(feather))
+                mk = np.asarray(m).astype(np.float32) / 255.0 * mramp
+                src = np.frombuffer(sb, np.uint8).reshape(ch, cw, 3).astype(np.float32)
+                a = np.maximum(a_m, mk); wgt = (a_m / np.maximum(a, 1e-3))[..., None]
+                rgb = rgb * wgt + src * (1 - wgt)
+        a = a * ramp
+        base = bg; show = False
+        for k, st in enumerate(cond):
+            ua = st["until_alpha"]; x0, y0, x1, y1 = [int(q * s) for q in ua["box"]]
+            vis = i / fps < ua.get("after", 0) or (i / fps < ua.get("until", 1e9) and fr[y0:y1, x0:x1, 3].mean() < ua.get("thresh", 120))
+            if vis != handed[k]: print("still", k, "visible" if vis else "hidden", "at frame", i, "t=%.3f" % (i / fps), flush=True); handed[k] = vis
+            show = show or vis
+        if show: base = bg_c
+        canvas = base.copy(); place(canvas, rgb, a, vx, vy)
+        enc.stdin.write(np.clip(canvas, 0, 255).astype(np.uint8).tobytes()); i += 1
+        if i % 60 == 0: print("frame", i, flush=True)
+    enc.stdin.close(); enc.wait(); print("done", i, "frames, ffmpeg", enc.returncode)
+if __name__ == "__main__":
+    spec = json.load(open(sys.argv[1]))
+    if len(sys.argv) > 2 and sys.argv[2] == "half":
+        spec["size"] = [spec["size"][0] // 2, spec["size"][1] // 2]; spec["s"] = spec["s"] / 2; spec["offset"] = [spec["offset"][0] / 2, spec["offset"][1] / 2]
+        spec["out"] = spec["out"].replace(".mp4", "_half.mp4")
+    run(spec)

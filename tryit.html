@@ -1,0 +1,1035 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Try it · Robotic Arm</title>
+<meta name="description" content="Every simulation of the robotic arm in one place: the live signal path, every wire pin to pin in 3D, the servo pulse, the stepper coils, the divider and the LED decoder.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Try it · Robotic Arm">
+<meta property="og:description" content="Every simulation of the robotic arm in one place: the live signal path, every wire pin to pin in 3D, the servo pulse, the stepper coils, the divider and the LED decoder.">
+<meta property="og:image" content="photos/social.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script>try{var t=localStorage.getItem("servobot-theme-2");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="style.css?v=19">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav"><div class="nav-inner">
+<a class="brand" href="index.html"><svg class="mark" viewBox="160 110 780 800" aria-hidden="true" focusable="false"><g fill="currentColor"><path d="M329 796C345 739 402 696 480 696C558 696 615 739 631 796C661 798 681 811 681 835V870C681 889 660 897 631 897H329C300 897 279 889 279 870V835C279 811 299 798 329 796Z" /><g class="mk-shoulder"><path d="M269 515L389 476L524 704L389 737Z" /><g class="mk-elbow"><path d="M355 324L624 234L655 328L406 420Z" /><g class="mk-wrist"><circle cx="670" cy="281" r="75" /><path class="mk-jaw-top" d="M686 228L758 161Q773 146 793 152L878 175C896 180 904 195 899 212C895 229 881 237 863 232L793 214L736 267V281H686Z" /><path class="mk-jaw-bot" d="M686 281H736V291L792 340L862 319C879 314 895 323 899 339C904 356 894 372 879 377L792 403Q772 410 757 396L687 333Z" /></g></g><path fill-rule="evenodd" d="M418 415A110 112 0 1 1 198 415A110 112 0 1 1 418 415ZM357 415A48 50 0 1 0 261 415A48 50 0 1 0 357 415Z" /></g></g></svg>Robotic Arm</a>
+<nav aria-label="Parts of the write-up"><ul>
+<li><a class="link" href="index.html">Introduction</a></li>
+<li><a class="link" href="tryit.html" aria-current="page">Try it</a></li>
+<li><a class="link" href="components.html">Components</a></li>
+<li><a class="link" href="process.html">Process</a></li>
+<li><a class="link" href="conclusion.html">Conclusion</a></li>
+</ul></nav>
+<button class="theme-btn" id="theme-btn" type="button">Dark mode</button>
+</div></header>
+
+<main class="page" id="main">
+
+<section class="page-title">
+<p class="eyebrow">2 · Try it</p>
+<h1>Try it</h1>
+<p class="lede">Every simulation in one place. Each one runs the same numbers and limits as the code on the boards.</p>
+<ul class="toc" aria-label="On this page">
+<li><a href="#arm3d">The arm in 3D</a></li>
+<li><a href="#chain">The whole chain</a></li>
+<li><a href="#servo">Servo</a></li>
+<li><a href="#stepper">Stepper</a></li>
+<li><a href="#divider">Divider</a></li>
+<li><a href="#smoothing">Smoothing</a></li>
+<li><a href="#leds">LED decoder</a></li>
+</ul>
+</section>
+
+<section id="arm3d">
+<p class="eyebrow">2.1 · The arm in 3D</p>
+<h2>Move it, wire by wire</h2>
+<p class="prose">The arm, its boards and every wire between them, pin to pin, moving the way the real one does. Red carries 5 V, grey is ground, amber is a signal, blue is WiFi.</p>
+<figure class="figure xr a3 solid" id="arm">
+<div class="xr-stage">
+<canvas id="arm-3d" role="img" aria-label="The arm in 3D, every wire pin to pin and moving: the controller breadboard with the button, two knobs, the joystick and four LEDs, the Arduino Leonardo, the sender D1 mini, WiFi rings over it and over the servo board D1 mini on the second breadboard with the BreadVolt, the ULN2003 driver, the stepper motor turning the cardboard column, servo 2 on the column tilting the arm, and servo 1 at the end of the arm swinging the claw’s jaw. Every wire runs pin to pin in colour. When a control moves, the wires the message takes light up in order and the motor at the end moves. The same wiring is in the flat view and in the pick list."></canvas>
+<p class="xr-hint" aria-hidden="true">drag to turn · click a part to zoom in · double-click resets · ctrl + wheel zooms</p>
+<div class="xr-scroll">
+<svg id="xr-svg" viewBox="0 0 1280 580" role="img" aria-label="Every wire of the arm, pin to pin, drawn over faded pictures of the real parts. On the left the button, two knobs and the joystick go into the Arduino Leonardo; four LEDs hang off pins 11, 9, 10 and 13 through 220 ohm resistors; pin 1 goes through a three-resistor divider to the sender D1 mini’s D5, and the Leonardo’s 5V and GND feed the sender. WiFi links the sender to the servo board D1 mini, whose D7 and D6 drive the two servos and whose D1, D2, D5 and D0 drive the ULN2003 motor driver, powered from the BreadVolt’s 5 V rail. Everything on each side shares one ground. Hover or focus a wire or a part to read what it does."><defs><pattern id="xr-pins" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="#161616"/><circle cx="5" cy="5" r="1.8" fill="#d2b35a"/></pattern><pattern id="xr-pins6" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#161616"/><circle cx="3" cy="3" r="1.2" fill="#d2b35a"/></pattern><linearGradient id="xr-metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3f4f6"/><stop offset=".55" stop-color="#bfc4cb"/><stop offset="1" stop-color="#e3e6ea"/></linearGradient><radialGradient id="xr-can" cx=".4" cy=".35" r=".75"><stop offset="0" stop-color="#f6f7f8"/><stop offset=".65" stop-color="#c3c7cd"/><stop offset="1" stop-color="#969ba3"/></radialGradient><radialGradient id="xr-knob" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#ffffff"/><stop offset=".7" stop-color="#cdd1d6"/><stop offset="1" stop-color="#8f949b"/></radialGradient><radialGradient id="xr-cap" cx=".38" cy=".32" r=".8"><stop offset="0" stop-color="#6a6a6a"/><stop offset=".6" stop-color="#1c1c1c"/><stop offset="1" stop-color="#050505"/></radialGradient></defs>
+<g class="xr-parts">
+<g class="xr-part" data-part="btn" tabindex="0" role="button" aria-label="The button"><rect x="45" y="49" width="7" height="4" class="tact-leg"/><rect x="88" y="49" width="7" height="4" class="tact-leg"/><rect x="45" y="71" width="7" height="4" class="tact-leg"/><rect x="88" y="71" width="7" height="4" class="tact-leg"/><rect x="51" y="43" width="38" height="38" rx="4" class="tact-base"/><circle cx="70" cy="62" r="13" class="tact-collar"/><circle cx="70" cy="62" r="10" class="d-btn-cap"/></g>
+<g class="xr-part" data-part="k2" tabindex="0" role="button" aria-label="Knob 2"><g transform="translate(70 160) rotate(-90)"><rect x="-22" y="10" width="44" height="22" rx="3" class="pot-base"/><rect x="-17" y="31" width="5" height="5" class="pot-leg"/><rect x="-2.5" y="31" width="5" height="5" class="pot-leg"/><rect x="12" y="31" width="5" height="5" class="pot-leg"/><circle r="27" class="pot-body"/><circle r="13" class="pot-shaft"/><line x1="0" y1="-3" x2="0" y2="-22" class="d-dial-ptr"/></g></g>
+<g class="xr-part" data-part="js" tabindex="0" role="button" aria-label="The joystick"><g transform="translate(70 265)"><rect x="-34" y="-34" width="68" height="68" rx="4" class="js-pcb"/><circle cx="-28" cy="-28" r="2.5" class="js-hole"/><circle cx="28" cy="-28" r="2.5" class="js-hole"/><circle cx="-28" cy="28" r="2.5" class="js-hole"/><circle cx="28" cy="28" r="2.5" class="js-hole"/><rect x="30" y="-15" width="7" height="30" fill="url(#xr-pins6)"/><circle r="24" class="js-gimbal"/><circle r="19" class="js-gimbal2"/><circle r="12" class="js-cap"/></g></g>
+<g class="xr-part" data-part="k1" tabindex="0" role="button" aria-label="Knob 1"><g transform="translate(70 370) rotate(-90)"><rect x="-22" y="10" width="44" height="22" rx="3" class="pot-base"/><rect x="-17" y="31" width="5" height="5" class="pot-leg"/><rect x="-2.5" y="31" width="5" height="5" class="pot-leg"/><rect x="12" y="31" width="5" height="5" class="pot-leg"/><circle r="27" class="pot-body"/><circle r="13" class="pot-shaft"/><line x1="0" y1="-3" x2="0" y2="-22" class="d-dial-ptr"/></g></g>
+<g class="xr-part" data-part="led11" tabindex="0" role="button" aria-label="The 4th LED"><rect x="215" y="96" width="26" height="8" rx="2" class="xr-res"/><rect x="219" y="96" width="3" height="8" class="xr-band-r"/><rect x="224" y="96" width="3" height="8" class="xr-band-r"/><rect x="229" y="96" width="3" height="8" class="xr-band-br"/><path d="M194 100 V98 A6 6 0 0 1 206 98 V100 Z" class="xr-led"/></g>
+<g class="xr-part" data-part="led9" tabindex="0" role="button" aria-label="Knob 2’s LED"><rect x="215" y="188" width="26" height="8" rx="2" class="xr-res"/><rect x="219" y="188" width="3" height="8" class="xr-band-r"/><rect x="224" y="188" width="3" height="8" class="xr-band-r"/><rect x="229" y="188" width="3" height="8" class="xr-band-br"/><path d="M194 192 V190 A6 6 0 0 1 206 190 V192 Z" class="xr-led"/></g>
+<g class="xr-part" data-part="led10" tabindex="0" role="button" aria-label="The joystick’s LED"><rect x="215" y="296" width="26" height="8" rx="2" class="xr-res"/><rect x="219" y="296" width="3" height="8" class="xr-band-r"/><rect x="224" y="296" width="3" height="8" class="xr-band-r"/><rect x="229" y="296" width="3" height="8" class="xr-band-br"/><path d="M194 300 V298 A6 6 0 0 1 206 298 V300 Z" class="xr-led"/></g>
+<g class="xr-part" data-part="led13" tabindex="0" role="button" aria-label="Knob 1’s LED"><rect x="215" y="396" width="26" height="8" rx="2" class="xr-res"/><rect x="219" y="396" width="3" height="8" class="xr-band-r"/><rect x="224" y="396" width="3" height="8" class="xr-band-r"/><rect x="229" y="396" width="3" height="8" class="xr-band-br"/><path d="M194 400 V398 A6 6 0 0 1 206 398 V400 Z" class="xr-led"/></g>
+<g class="xr-part" data-part="leo" tabindex="0" role="button" aria-label="Arduino Leonardo"><rect x="250" y="30" width="150" height="390" rx="6" class="pcb pcb-leo"/><rect x="253" y="46" width="9" height="360" fill="url(#xr-pins)"/><rect x="388" y="46" width="9" height="360" fill="url(#xr-pins)"/><rect x="291" y="64" width="22" height="9" rx="4" class="xtal"/><rect x="307" y="92" width="36" height="36" rx="2" class="chip" transform="rotate(45 325 110)"/><text x="325" y="113" text-anchor="middle" class="chip-txt">32U4</text><text x="325" y="200" text-anchor="middle" class="d-title on-pcb">Arduino</text><text x="325" y="220" text-anchor="middle" class="d-title on-pcb">Leonardo</text><rect x="310" y="284" width="30" height="20" rx="2" fill="url(#xr-pins)"/><circle cx="293" cy="296" r="6" class="ecap"/><circle cx="293" cy="311" r="6" class="ecap"/><rect x="278" y="326" width="16" height="16" rx="2" class="tact-base-sm"/><circle cx="286" cy="334" r="5" class="tact-cap-sm"/><rect x="258" y="392" width="30" height="30" rx="2" class="jack"/><circle cx="273" cy="407" r="5" class="jack-hole"/><rect x="312" y="406" width="26" height="14" rx="3" class="usb"/><rect x="317" y="412" width="16" height="4" rx="1" class="usb-slot"/></g>
+<g class="xr-part" data-part="r1" tabindex="0" role="button" aria-label="Resistor 1 of the divider"><rect x="460" y="245.5" width="30" height="9" rx="2" class="xr-res"/><rect x="465" y="245.5" width="3" height="9" class="xr-band-br"/><rect x="471" y="245.5" width="3" height="9" class="xr-band-k"/><rect x="477" y="245.5" width="3" height="9" class="xr-band-r"/><circle cx="520" cy="250" r="3.5" class="xr-node"/></g>
+<g class="xr-part" data-part="r2" tabindex="0" role="button" aria-label="Resistor 2 of the divider"><rect x="515.5" y="262" width="9" height="30" rx="2" class="xr-res"/><rect x="515.5" y="267" width="9" height="3" class="xr-band-br"/><rect x="515.5" y="273" width="9" height="3" class="xr-band-k"/><rect x="515.5" y="279" width="9" height="3" class="xr-band-r"/></g>
+<g class="xr-part" data-part="r3" tabindex="0" role="button" aria-label="Resistor 3 of the divider"><rect x="515.5" y="304" width="9" height="30" rx="2" class="xr-res"/><rect x="515.5" y="309" width="9" height="3" class="xr-band-br"/><rect x="515.5" y="315" width="9" height="3" class="xr-band-k"/><rect x="515.5" y="321" width="9" height="3" class="xr-band-r"/></g>
+<g class="xr-part" data-part="snd" tabindex="0" role="button" aria-label="Sender D1 mini"><rect x="620" y="200" width="150" height="160" rx="6" class="pcb pcb-d1"/><rect x="625" y="240" width="9" height="110" fill="url(#xr-pins)"/><rect x="756" y="240" width="9" height="110" fill="url(#xr-pins)"/><rect x="668" y="206" width="54" height="58" rx="2" class="esp-pcb"/><path d="M672 215 h6 v5 h6 v-5 h6 v5 h6 v-5 h6 v5 h6 v-5 h6 v5 h6 v-5 h6" class="ant"/><rect x="671" y="224" width="48" height="37" rx="2" class="can"/><text x="695" y="246" text-anchor="middle" class="can-txt">ESP8266</text><circle cx="736" cy="218" r="4.5" class="d-led led-ring on"/><text x="695" y="286" text-anchor="middle" class="d-title on-pcb">Sender</text><text x="695" y="306" text-anchor="middle" class="d-title on-pcb">D1 mini</text><rect x="678" y="333" width="34" height="13" rx="1.5" class="chip"/><rect x="641" y="335" width="13" height="13" rx="2" class="tact-base-sm"/><circle cx="647.5" cy="341.5" r="4" class="tact-cap-sm"/><rect x="681" y="349" width="28" height="13" rx="3" class="usb"/><rect x="686" y="354" width="18" height="4" rx="1" class="usb-slot"/></g>
+<g class="xr-part" data-part="vb" tabindex="0" role="button" aria-label="Servo board D1 mini"><rect x="830" y="200" width="150" height="160" rx="6" class="pcb pcb-d1"/><rect x="835" y="240" width="9" height="110" fill="url(#xr-pins)"/><rect x="966" y="240" width="9" height="110" fill="url(#xr-pins)"/><rect x="878" y="206" width="54" height="58" rx="2" class="esp-pcb"/><path d="M882 215 h6 v5 h6 v-5 h6 v5 h6 v-5 h6 v5 h6 v-5 h6 v5 h6 v-5 h6" class="ant"/><rect x="881" y="224" width="48" height="37" rx="2" class="can"/><text x="905" y="246" text-anchor="middle" class="can-txt">ESP8266</text><circle cx="946" cy="218" r="4.5" class="d-led led-ring on"/><text x="905" y="286" text-anchor="middle" class="d-title on-pcb">Servo board</text><text x="905" y="306" text-anchor="middle" class="d-title on-pcb">D1 mini</text><rect x="888" y="333" width="34" height="13" rx="1.5" class="chip"/><rect x="851" y="335" width="13" height="13" rx="2" class="tact-base-sm"/><circle cx="857.5" cy="341.5" r="4" class="tact-cap-sm"/><rect x="891" y="349" width="28" height="13" rx="3" class="usb"/><rect x="896" y="354" width="18" height="4" rx="1" class="usb-slot"/></g>
+<g class="xr-part" data-part="sv1" tabindex="0" role="button" aria-label="Servo 1, the claw"><g transform="translate(1080 30)"><rect x="-2" y="37" width="124" height="11" rx="2" class="sg-flange"/><circle cx="4" cy="42.5" r="2.5" class="sg-hole"/><circle cx="116" cy="42.5" r="2.5" class="sg-hole"/><rect x="10" y="20" width="100" height="50" rx="5" class="sg-body"/><rect x="16" y="46" width="38" height="18" rx="2" class="sg-label"/><text x="35" y="59" text-anchor="middle" class="sg-txt">SG90</text><circle cx="63" cy="45" r="8" class="sg-top"/><circle cx="85" cy="45" r="16" class="sg-top"/><circle cx="85" cy="45" r="3.5" class="screw"/></g></g>
+<g class="xr-part" data-part="sv2" tabindex="0" role="button" aria-label="Servo 2, the arm"><g transform="translate(1080 140)"><rect x="-2" y="37" width="124" height="11" rx="2" class="sg-flange"/><circle cx="4" cy="42.5" r="2.5" class="sg-hole"/><circle cx="116" cy="42.5" r="2.5" class="sg-hole"/><rect x="10" y="20" width="100" height="50" rx="5" class="sg-body"/><rect x="16" y="46" width="38" height="18" rx="2" class="sg-label"/><text x="35" y="59" text-anchor="middle" class="sg-txt">SG90</text><circle cx="63" cy="45" r="8" class="sg-top"/><circle cx="85" cy="45" r="16" class="sg-top"/><circle cx="85" cy="45" r="3.5" class="screw"/></g></g>
+<g class="xr-part" data-part="drv" tabindex="0" role="button" aria-label="ULN2003 driver"><g transform="translate(740 400)"><rect x="0" y="0" width="56" height="84" rx="3" class="pcb-green"/><rect x="47" y="6" width="7" height="76" fill="url(#xr-pins)"/><rect x="26" y="12" width="12" height="60" rx="1.5" class="chip"/><rect x="2" y="24" width="10" height="36" rx="1.5" class="jst"/><circle cx="18" cy="16" r="3.5" class="drv-led"/><circle cx="18" cy="30" r="3.5" class="drv-led"/><circle cx="18" cy="44" r="3.5" class="drv-led"/><circle cx="18" cy="58" r="3.5" class="drv-led"/></g></g>
+<g class="xr-part" data-part="mot" tabindex="0" role="button" aria-label="28BYJ-48 stepper"><rect x="704" y="468" width="18" height="14" rx="2" class="mot-plug"/><rect x="622" y="468" width="16" height="14" rx="2" class="mot-ear"/><circle cx="629" cy="475" r="2.5" class="sg-hole"/><circle cx="672" cy="475" r="36" class="mot-can"/><circle cx="672" cy="475" r="27" class="mot-ring"/><text x="672" y="459" text-anchor="middle" class="mot-txt">28BYJ-48</text><text x="672" y="498" text-anchor="middle" class="mot-txt">5V DC</text><g transform="translate(672 475)"><circle r="12" class="hub"/><circle cx="0" cy="-7.5" r="2.8" class="d-rot-n"/><circle r="4" class="shaft"/></g></g>
+<g class="xr-part" data-part="bv" tabindex="0" role="button" aria-label="BreadVolt supply"><g transform="translate(1150 500)"><rect x="0" y="0" width="100" height="62" rx="4" class="xr-bv"/><text x="50" y="26" text-anchor="middle" class="xr-bv-txt">BreadVolt</text><text x="50" y="40" text-anchor="middle" class="xr-bv-sub">5V · OFF · 3V3</text><rect x="8" y="46" width="22" height="9" rx="1.5" fill="url(#xr-pins6)"/><rect x="11" y="44" width="7" height="13" rx="1.5" class="xr-jumper"/><rect x="70" y="46" width="22" height="9" rx="1.5" fill="url(#xr-pins6)"/><rect x="73" y="44" width="7" height="13" rx="1.5" class="xr-jumper"/><rect x="40" y="-6" width="20" height="9" rx="3" class="usb"/><circle cx="6" cy="20" r="2.5" class="d-led led-ring on"/></g></g>
+<g class="xr-part" data-part="chg1" tabindex="0" role="button" aria-label="Phone charger"><rect x="314" y="452" width="22" height="26" rx="4" class="xr-plug"/><rect x="318" y="478" width="4" height="7" class="xr-prong"/><rect x="328" y="478" width="4" height="7" class="xr-prong"/></g>
+<g class="xr-part" data-part="chg2" tabindex="0" role="button" aria-label="1 A charger"><rect x="894" y="392" width="22" height="26" rx="4" class="xr-plug"/><rect x="898" y="418" width="4" height="7" class="xr-prong"/><rect x="908" y="418" width="4" height="7" class="xr-prong"/></g>
+</g>
+<g class="xr-wires">
+<g class="xr-w" data-wire="btn-sig" data-kind="sig" data-parts="btn leo" tabindex="0" role="button" aria-label="Button to pin 2"><path class="xr-halo" d="M95 51 H120 V70 H257.5"/><path class="xr-line xr-sig" d="M95 51 H120 V70 H257.5"/><path class="xr-hit" d="M95 51 H120 V70 H257.5"/></g>
+<g class="xr-w" data-wire="btn-gnd" data-kind="gnd" data-parts="btn railg" tabindex="0" role="button" aria-label="Button to GND"><path class="xr-halo" d="M95 73 H150"/><path class="xr-line xr-gnd" d="M95 73 H150"/><path class="xr-hit" d="M95 73 H150"/></g>
+<g class="xr-w" data-wire="k2-wiper" data-kind="sig" data-parts="k2 leo" tabindex="0" role="button" aria-label="Knob 2 middle leg to A3"><path class="xr-halo" d="M104 160 H257.5"/><path class="xr-line xr-sig" d="M104 160 H257.5"/><path class="xr-hit" d="M104 160 H257.5"/></g>
+<g class="xr-w" data-wire="k2-5v" data-kind="5v" data-parts="k2 rail5" tabindex="0" role="button" aria-label="Knob 2 outer leg to 5 V"><path class="xr-halo" d="M104 145.5 H138"/><path class="xr-line xr-5v" d="M104 145.5 H138"/><path class="xr-hit" d="M104 145.5 H138"/></g>
+<g class="xr-w" data-wire="k2-gnd" data-kind="gnd" data-parts="k2 railg" tabindex="0" role="button" aria-label="Knob 2 outer leg to GND"><path class="xr-halo" d="M104 174.5 H150"/><path class="xr-line xr-gnd" d="M104 174.5 H150"/><path class="xr-hit" d="M104 174.5 H150"/></g>
+<g class="xr-w" data-wire="js-gnd" data-kind="gnd" data-parts="js railg" tabindex="0" role="button" aria-label="Joystick GND to GND"><path class="xr-halo" d="M107 253 H150"/><path class="xr-line xr-gnd" d="M107 253 H150"/><path class="xr-hit" d="M107 253 H150"/></g>
+<g class="xr-w" data-wire="js-5v" data-kind="5v" data-parts="js rail5" tabindex="0" role="button" aria-label="Joystick +5V to 5 V"><path class="xr-halo" d="M107 259 H138"/><path class="xr-line xr-5v" d="M107 259 H138"/><path class="xr-hit" d="M107 259 H138"/></g>
+<g class="xr-w" data-wire="js-x" data-kind="sig" data-parts="js leo" tabindex="0" role="button" aria-label="Joystick VRx to A0"><path class="xr-halo" d="M107 265 H257.5"/><path class="xr-line xr-sig" d="M107 265 H257.5"/><path class="xr-hit" d="M107 265 H257.5"/></g>
+<g class="xr-w" data-wire="js-y" data-kind="sig" data-parts="js leo" tabindex="0" role="button" aria-label="Joystick VRy to A1"><path class="xr-halo" d="M107 271 H257.5"/><path class="xr-line xr-sig" d="M107 271 H257.5"/><path class="xr-hit" d="M107 271 H257.5"/></g>
+<g class="xr-w" data-wire="js-sw" data-kind="nc" data-parts="js" tabindex="0" role="button" aria-label="Joystick SW · not wired"><path class="xr-halo" d="M107 277 H122"/><path class="xr-line xr-nc" d="M107 277 H122"/><path class="xr-hit" d="M107 277 H122"/></g>
+<g class="xr-w" data-wire="k1-wiper" data-kind="sig" data-parts="k1 leo" tabindex="0" role="button" aria-label="Knob 1 middle leg to A2"><path class="xr-halo" d="M104 370 H257.5"/><path class="xr-line xr-sig" d="M104 370 H257.5"/><path class="xr-hit" d="M104 370 H257.5"/></g>
+<g class="xr-w" data-wire="k1-5v" data-kind="5v" data-parts="k1 rail5" tabindex="0" role="button" aria-label="Knob 1 outer leg to 5 V"><path class="xr-halo" d="M104 355.5 H138"/><path class="xr-line xr-5v" d="M104 355.5 H138"/><path class="xr-hit" d="M104 355.5 H138"/></g>
+<g class="xr-w" data-wire="k1-gnd" data-kind="gnd" data-parts="k1 railg" tabindex="0" role="button" aria-label="Knob 1 outer leg to GND"><path class="xr-halo" d="M104 384.5 H150"/><path class="xr-line xr-gnd" d="M104 384.5 H150"/><path class="xr-hit" d="M104 384.5 H150"/></g>
+<g class="xr-w" data-wire="led11-sig" data-kind="sig" data-parts="leo led11" tabindex="0" role="button" aria-label="Pin 11 to 220 Ω to the 4th LED"><path class="xr-halo" d="M257.5 100 H241 M215 100 H206"/><path class="xr-line xr-sig" d="M257.5 100 H241 M215 100 H206"/><path class="xr-hit" d="M257.5 100 H241 M215 100 H206"/></g>
+<g class="xr-w" data-wire="led11-gnd" data-kind="gnd" data-parts="led11 railg" tabindex="0" role="button" aria-label="The 4th LED, short leg to GND"><path class="xr-halo" d="M194 100 H150"/><path class="xr-line xr-gnd" d="M194 100 H150"/><path class="xr-hit" d="M194 100 H150"/></g>
+<g class="xr-w" data-wire="led9-sig" data-kind="sig" data-parts="leo led9" tabindex="0" role="button" aria-label="Pin 9 to 220 Ω to knob 2’s LED"><path class="xr-halo" d="M257.5 192 H241 M215 192 H206"/><path class="xr-line xr-sig" d="M257.5 192 H241 M215 192 H206"/><path class="xr-hit" d="M257.5 192 H241 M215 192 H206"/></g>
+<g class="xr-w" data-wire="led9-gnd" data-kind="gnd" data-parts="led9 railg" tabindex="0" role="button" aria-label="Knob 2’s LED, short leg to GND"><path class="xr-halo" d="M194 192 H150"/><path class="xr-line xr-gnd" d="M194 192 H150"/><path class="xr-hit" d="M194 192 H150"/></g>
+<g class="xr-w" data-wire="led10-sig" data-kind="sig" data-parts="leo led10" tabindex="0" role="button" aria-label="Pin 10 to 220 Ω to the joystick’s LED"><path class="xr-halo" d="M257.5 300 H241 M215 300 H206"/><path class="xr-line xr-sig" d="M257.5 300 H241 M215 300 H206"/><path class="xr-hit" d="M257.5 300 H241 M215 300 H206"/></g>
+<g class="xr-w" data-wire="led10-gnd" data-kind="gnd" data-parts="led10 railg" tabindex="0" role="button" aria-label="The joystick’s LED, short leg to GND"><path class="xr-halo" d="M194 300 H150"/><path class="xr-line xr-gnd" d="M194 300 H150"/><path class="xr-hit" d="M194 300 H150"/></g>
+<g class="xr-w" data-wire="led13-sig" data-kind="sig" data-parts="leo led13" tabindex="0" role="button" aria-label="Pin 13 to 220 Ω to knob 1’s LED"><path class="xr-halo" d="M257.5 400 H241 M215 400 H206"/><path class="xr-line xr-sig" d="M257.5 400 H241 M215 400 H206"/><path class="xr-hit" d="M257.5 400 H241 M215 400 H206"/></g>
+<g class="xr-w" data-wire="led13-gnd" data-kind="gnd" data-parts="led13 railg" tabindex="0" role="button" aria-label="Knob 1’s LED, short leg to GND"><path class="xr-halo" d="M194 400 H150"/><path class="xr-line xr-gnd" d="M194 400 H150"/><path class="xr-hit" d="M194 400 H150"/></g>
+<g class="xr-w" data-wire="leo-5v" data-kind="5v" data-parts="leo rail5" tabindex="0" role="button" aria-label="Leonardo 5V to the 5 V rail"><path class="xr-halo" d="M392.5 340 H430 V520"/><path class="xr-line xr-5v" d="M392.5 340 H430 V520"/><path class="xr-hit" d="M392.5 340 H430 V520"/></g>
+<g class="xr-w" data-wire="leo-gnd" data-kind="gnd" data-parts="leo railg" tabindex="0" role="button" aria-label="Leonardo GND to the GND rail"><path class="xr-halo" d="M392.5 365 H445 V545"/><path class="xr-line xr-gnd" d="M392.5 365 H445 V545"/><path class="xr-hit" d="M392.5 365 H445 V545"/></g>
+<g class="xr-w" data-wire="rail-5v" data-kind="5v" data-parts="rail5" tabindex="0" role="button" aria-label="The 5 V rail"><path class="xr-halo" d="M138 56 V520 H600"/><path class="xr-line xr-5v" d="M138 56 V520 H600"/><path class="xr-hit" d="M138 56 V520 H600"/></g>
+<g class="xr-w" data-wire="rail-gnd" data-kind="gnd" data-parts="railg" tabindex="0" role="button" aria-label="The GND rail"><path class="xr-halo" d="M150 56 V545 H612"/><path class="xr-line xr-gnd" d="M150 56 V545 H612"/><path class="xr-hit" d="M150 56 V545 H612"/></g>
+<g class="xr-w" data-wire="tx-r1" data-kind="sig" data-parts="leo r1" tabindex="0" role="button" aria-label="Pin 1 (TX) to the first resistor"><path class="xr-halo" d="M392.5 250 H460"/><path class="xr-line xr-sig" d="M392.5 250 H460"/><path class="xr-hit" d="M392.5 250 H460"/></g>
+<g class="xr-w" data-wire="div-d5" data-kind="sig" data-parts="r1 r2 snd" tabindex="0" role="button" aria-label="Between the resistors to sender D5"><path class="xr-halo" d="M490 250 H625"/><path class="xr-line xr-sig" d="M490 250 H625"/><path class="xr-hit" d="M490 250 H625"/></g>
+<g class="xr-w" data-wire="div-down" data-kind="sig" data-parts="r2 r3" tabindex="0" role="button" aria-label="Down through the two lower resistors"><path class="xr-halo" d="M520 250 V262 M520 292 V304"/><path class="xr-line xr-sig" d="M520 250 V262 M520 292 V304"/><path class="xr-hit" d="M520 250 V262 M520 292 V304"/></g>
+<g class="xr-w" data-wire="div-gnd" data-kind="gnd" data-parts="r3 railg" tabindex="0" role="button" aria-label="Third resistor to GND"><path class="xr-halo" d="M520 334 V545"/><path class="xr-line xr-gnd" d="M520 334 V545"/><path class="xr-hit" d="M520 334 V545"/></g>
+<g class="xr-w" data-wire="snd-5v" data-kind="5v" data-parts="rail5 snd" tabindex="0" role="button" aria-label="5 V rail to sender 5V"><path class="xr-halo" d="M600 520 V325 H625"/><path class="xr-line xr-5v" d="M600 520 V325 H625"/><path class="xr-hit" d="M600 520 V325 H625"/></g>
+<g class="xr-w" data-wire="snd-gnd" data-kind="gnd" data-parts="railg snd" tabindex="0" role="button" aria-label="GND rail to sender G"><path class="xr-halo" d="M612 545 V345 H625"/><path class="xr-line xr-gnd" d="M612 545 V345 H625"/><path class="xr-hit" d="M612 545 V345 H625"/></g>
+<g class="xr-w" data-wire="leo-usb" data-kind="usb" data-parts="chg1 leo" tabindex="0" role="button" aria-label="Phone charger to Leonardo USB"><path class="xr-halo" d="M325 420 V452"/><path class="xr-line xr-usb" d="M325 420 V452"/><path class="xr-hit" d="M325 420 V452"/></g>
+<g class="xr-w" data-wire="wifi" data-kind="wifi" data-parts="snd vb" tabindex="0" role="button" aria-label="WiFi · no wire"><path class="xr-halo" d="M792.9 304.9 A10 10 0 0 1 807.1 304.9 M787.3 299.3 A18 18 0 0 1 812.7 299.3 M781.6 293.6 A26 26 0 0 1 818.4 293.6"/><path class="xr-line xr-wifi" d="M792.9 304.9 A10 10 0 0 1 807.1 304.9 M787.3 299.3 A18 18 0 0 1 812.7 299.3 M781.6 293.6 A26 26 0 0 1 818.4 293.6 M799.5 312 H800.5"/><path class="xr-hit" d="M770 300 H830"/></g>
+<g class="xr-w" data-wire="s1-sig" data-kind="sig" data-parts="vb sv1" tabindex="0" role="button" aria-label="D7 to servo 1, yellow lead"><path class="xr-halo" d="M975 258 H1012 V80 H1082"/><path class="xr-line xr-sig" d="M975 258 H1012 V80 H1082"/><path class="xr-hit" d="M975 258 H1012 V80 H1082"/></g>
+<g class="xr-w" data-wire="s2-sig" data-kind="sig" data-parts="vb sv2" tabindex="0" role="button" aria-label="D6 to servo 2, yellow lead"><path class="xr-halo" d="M975 272 H1024 V190 H1082"/><path class="xr-line xr-sig" d="M975 272 H1024 V190 H1082"/><path class="xr-hit" d="M975 272 H1024 V190 H1082"/></g>
+<g class="xr-w" data-wire="sv-5v" data-kind="5v" data-parts="vb sv1 sv2" tabindex="0" role="button" aria-label="Servo board 5V to both servos’ red leads"><path class="xr-halo" d="M975 244 H1000 V75 H1082 M1000 185 H1082"/><path class="xr-line xr-5v" d="M975 244 H1000 V75 H1082 M1000 185 H1082"/><path class="xr-hit" d="M975 244 H1000 V75 H1082 M1000 185 H1082"/></g>
+<g class="xr-w" data-wire="sv-gnd" data-kind="gnd" data-parts="sv1 sv2 railgr" tabindex="0" role="button" aria-label="Both servos’ brown leads to the ground rail"><path class="xr-halo" d="M1082 70 H1070 V520 M1082 180 H1070"/><path class="xr-line xr-gnd" d="M1082 70 H1070 V520 M1082 180 H1070"/><path class="xr-hit" d="M1082 70 H1070 V520 M1082 180 H1070"/></g>
+<g class="xr-w" data-wire="in1" data-kind="sig" data-parts="vb drv" tabindex="0" role="button" aria-label="D1 to driver IN1"><path class="xr-halo" d="M835 290 H796 V412 H791"/><path class="xr-line xr-sig" d="M835 290 H796 V412 H791"/><path class="xr-hit" d="M835 290 H796 V412 H791"/></g>
+<g class="xr-w" data-wire="in2" data-kind="sig" data-parts="vb drv" tabindex="0" role="button" aria-label="D2 to driver IN2"><path class="xr-halo" d="M835 304 H804 V424 H791"/><path class="xr-line xr-sig" d="M835 304 H804 V424 H791"/><path class="xr-hit" d="M835 304 H804 V424 H791"/></g>
+<g class="xr-w" data-wire="in3" data-kind="sig" data-parts="vb drv" tabindex="0" role="button" aria-label="D5 to driver IN3"><path class="xr-halo" d="M835 318 H812 V436 H791"/><path class="xr-line xr-sig" d="M835 318 H812 V436 H791"/><path class="xr-hit" d="M835 318 H812 V436 H791"/></g>
+<g class="xr-w" data-wire="in4" data-kind="sig" data-parts="vb drv" tabindex="0" role="button" aria-label="D0 to driver IN4"><path class="xr-halo" d="M835 332 H820 V448 H791"/><path class="xr-line xr-sig" d="M835 332 H820 V448 H791"/><path class="xr-hit" d="M835 332 H820 V448 H791"/></g>
+<g class="xr-w" data-wire="drv-gnd" data-kind="gnd" data-parts="drv railgr" tabindex="0" role="button" aria-label="Driver − to the ground rail"><path class="xr-halo" d="M791 462 H812 V520"/><path class="xr-line xr-gnd" d="M791 462 H812 V520"/><path class="xr-hit" d="M791 462 H812 V520"/></g>
+<g class="xr-w" data-wire="drv-5v" data-kind="5v" data-parts="drv rail5r" tabindex="0" role="button" aria-label="Driver + to the BreadVolt’s 5 V rail"><path class="xr-halo" d="M791 474 H804 V545"/><path class="xr-line xr-5v" d="M791 474 H804 V545"/><path class="xr-hit" d="M791 474 H804 V545"/></g>
+<g class="xr-w" data-wire="vb-gnd" data-kind="gnd" data-parts="vb railgr" tabindex="0" role="button" aria-label="Servo board G to the ground rail"><path class="xr-halo" d="M835 346 V520"/><path class="xr-line xr-gnd" d="M835 346 V520"/><path class="xr-hit" d="M835 346 V520"/></g>
+<g class="xr-w" data-wire="rail-gndr" data-kind="gnd" data-parts="railgr bv" tabindex="0" role="button" aria-label="The ground rail (servo side)"><path class="xr-halo" d="M812 520 H1150"/><path class="xr-line xr-gnd" d="M812 520 H1150"/><path class="xr-hit" d="M812 520 H1150"/></g>
+<g class="xr-w" data-wire="rail-5vr" data-kind="5v" data-parts="rail5r bv" tabindex="0" role="button" aria-label="The BreadVolt’s 5 V rail"><path class="xr-halo" d="M804 545 H1150"/><path class="xr-line xr-5v" d="M804 545 H1150"/><path class="xr-hit" d="M804 545 H1150"/></g>
+<g class="xr-w" data-wire="motor" data-kind="mw" data-parts="drv mot" tabindex="0" role="button" aria-label="Driver to motor, the white plug"><path d="M742 426 C732 426 730 470.0 722 470.0" class="xr-line xr-mw" stroke="#2b6cd6"/><path d="M742 432 C732 432 730 472.5 722 472.5" class="xr-line xr-mw" stroke="#e86aa6"/><path d="M742 438 C732 438 730 475.0 722 475.0" class="xr-line xr-mw" stroke="#f2c623"/><path d="M742 444 C732 444 730 477.5 722 477.5" class="xr-line xr-mw" stroke="#f08a24"/><path d="M742 450 C732 450 730 480.0 722 480.0" class="xr-line xr-mw" stroke="#d0382c"/><path d="M742 426 C732 426 730 470.0 722 470.0" class="xr-hit"/><path d="M742 432 C732 432 730 472.5 722 472.5" class="xr-hit"/><path d="M742 438 C732 438 730 475.0 722 475.0" class="xr-hit"/><path d="M742 444 C732 444 730 477.5 722 477.5" class="xr-hit"/><path d="M742 450 C732 450 730 480.0 722 480.0" class="xr-hit"/></g>
+<g class="xr-w" data-wire="vb-usb" data-kind="usb" data-parts="chg2 vb" tabindex="0" role="button" aria-label="1 A charger to servo board USB"><path class="xr-halo" d="M905 360 V392"/><path class="xr-line xr-usb" d="M905 360 V392"/><path class="xr-hit" d="M905 360 V392"/></g>
+<g class="xr-w" data-wire="bv-in" data-kind="usb" data-parts="bv" tabindex="0" role="button" aria-label="USB-C to BreadVolt"><path class="xr-halo" d="M1200 500 V478"/><path class="xr-line xr-usb" d="M1200 500 V478"/><path class="xr-hit" d="M1200 500 V478"/></g>
+</g>
+<g class="xr-labels" aria-hidden="true">
+<text x="70" y="30" text-anchor="middle" class="xr-lab">Button</text>
+<text x="70" y="120" text-anchor="middle" class="xr-lab">Knob 2</text>
+<text x="70" y="225" text-anchor="middle" class="xr-lab">Joystick</text>
+<text x="70" y="330" text-anchor="middle" class="xr-lab">Knob 1</text>
+<text x="266" y="73" text-anchor="start" class="xr-pin">2</text>
+<text x="266" y="103" text-anchor="start" class="xr-pin">11</text>
+<text x="266" y="163" text-anchor="start" class="xr-pin">A3</text>
+<text x="266" y="195" text-anchor="start" class="xr-pin">9</text>
+<text x="266" y="265" text-anchor="start" class="xr-pin">A0</text>
+<text x="266" y="303" text-anchor="start" class="xr-pin">10</text>
+<text x="266" y="373" text-anchor="start" class="xr-pin">A2</text>
+<text x="266" y="403" text-anchor="start" class="xr-pin">13</text>
+<text x="266" y="280" text-anchor="start" class="xr-pin">A1</text>
+<text x="384" y="253" text-anchor="end" class="xr-pin">1 TX</text>
+<text x="384" y="343" text-anchor="end" class="xr-pin">5V</text>
+<text x="384" y="368" text-anchor="end" class="xr-pin">GND</text>
+<text x="132" y="50" text-anchor="end" class="xr-pin">5 V</text>
+<text x="156" y="50" text-anchor="start" class="xr-pin">GND</text>
+<text x="200" y="86" text-anchor="middle" class="xr-lab">LED 11</text>
+<text x="200" y="178" text-anchor="middle" class="xr-lab">LED 9</text>
+<text x="200" y="286" text-anchor="middle" class="xr-lab">LED 10</text>
+<text x="200" y="386" text-anchor="middle" class="xr-lab">LED 13</text>
+<text x="228" y="114" text-anchor="middle" class="xr-pin">220 Ω</text>
+<text x="475" y="240" text-anchor="middle" class="xr-pin">1 kΩ</text>
+<text x="533" y="282" text-anchor="start" class="xr-pin">1 kΩ</text>
+<text x="533" y="324" text-anchor="start" class="xr-pin">1 kΩ</text>
+<text x="570" y="240" text-anchor="middle" class="xr-pin">3.3 V</text>
+<text x="440" y="240" text-anchor="middle" class="xr-pin">5 V</text>
+<text x="615" y="246" text-anchor="end" class="xr-pin">D5</text>
+<text x="615" y="321" text-anchor="end" class="xr-pin">5V</text>
+<text x="615" y="341" text-anchor="end" class="xr-pin">G</text>
+<text x="800" y="258" text-anchor="middle" class="xr-lab">WiFi</text>
+<text x="800" y="274" text-anchor="middle" class="xr-pin">no wire</text>
+<text x="847" y="293" text-anchor="start" class="xr-pin">D1</text>
+<text x="847" y="307" text-anchor="start" class="xr-pin">D2</text>
+<text x="847" y="321" text-anchor="start" class="xr-pin">D5</text>
+<text x="847" y="335" text-anchor="start" class="xr-pin">D0</text>
+<text x="847" y="349" text-anchor="start" class="xr-pin">G</text>
+<text x="984" y="240" text-anchor="start" class="xr-pin">5V</text>
+<text x="984" y="254" text-anchor="start" class="xr-pin">D7</text>
+<text x="984" y="268" text-anchor="start" class="xr-pin">D6</text>
+<text x="785" y="415" text-anchor="end" class="xr-pin">IN1</text>
+<text x="785" y="427" text-anchor="end" class="xr-pin">IN2</text>
+<text x="785" y="439" text-anchor="end" class="xr-pin">IN3</text>
+<text x="785" y="451" text-anchor="end" class="xr-pin">IN4</text>
+<text x="785" y="465" text-anchor="end" class="xr-pin">−</text>
+<text x="785" y="477" text-anchor="end" class="xr-pin">+</text>
+<text x="1250" y="24" text-anchor="end" class="xr-lab">servo 1 · the claw</text>
+<text x="1250" y="134" text-anchor="end" class="xr-lab">servo 2 · the arm</text>
+<text x="1094" y="66" text-anchor="start" class="xr-pin">brown · red · yellow</text>
+<text x="1094" y="176" text-anchor="start" class="xr-pin">brown · red · yellow</text>
+<text x="672" y="530" text-anchor="middle" class="xr-lab">stepper · the base</text>
+<text x="768" y="395" text-anchor="middle" class="xr-lab">ULN2003</text>
+<text x="1140" y="512" text-anchor="end" class="xr-pin">− rail · one ground</text>
+<text x="1140" y="560" text-anchor="end" class="xr-pin">+ rail · 5 V from the BreadVolt</text>
+<text x="596" y="512" text-anchor="end" class="xr-pin">5 V rail</text>
+<text x="608" y="560" text-anchor="end" class="xr-pin">GND rail</text>
+<text x="334" y="440" text-anchor="start" class="xr-pin">USB</text>
+<text x="914" y="380" text-anchor="start" class="xr-pin">USB</text>
+<text x="1209" y="492" text-anchor="start" class="xr-pin">USB-C</text>
+<text x="325" y="496" text-anchor="middle" class="xr-lab">phone charger</text>
+<text x="905" y="436" text-anchor="middle" class="xr-lab">1 A charger</text>
+</g>
+</svg>
+</div>
+</div>
+<div class="xr-panel" aria-live="polite"><p class="xr-name" id="a3-name">Every wire, pin to pin</p><p class="xr-text" id="a3-text">Move a control and the message runs along the real wires to the motor. Point at a wire to read what it does and why it is there; click it to keep it. The pin names are the real ones from the code on the boards.</p>
+<p class="a3-read" id="a3-read"><span>Servo 1 · D7 · 90°</span><span>Servo 2 · D6 · 90°</span><span>Stepper · 0.0 rpm · coils none</span></p></div>
+<div class="sim-controls row a3-controls">
+<button class="btn" id="a3-btn" type="button">Hold the button</button>
+<label for="a3-knob">Knob 1 <output id="a3-knob-v" for="a3-knob">512</output><input type="range" id="a3-knob" min="0" max="1023" value="512"></label>
+<label for="a3-stick">Joystick left/right <output id="a3-stick-v" for="a3-stick">0</output><input type="range" id="a3-stick" min="-100" max="100" value="0"></label>
+<label for="a3-pick">Look at a wire or part
+<select id="a3-pick"><option value="">—</option></select></label>
+<label>View
+<span class="seg" id="a3-view" role="group" aria-label="Which view"><button type="button" data-view="3d" aria-pressed="true">3D</button><button type="button" data-view="flat" aria-pressed="false">Flat</button></span></label>
+<label>Parts
+<span class="seg" id="a3-draw" role="group" aria-label="How to draw the parts"><button type="button" data-draw="solid" aria-pressed="true">Solid</button><button type="button" data-draw="xray" aria-pressed="false">X-ray</button></span></label>
+<label>Motion
+<span class="seg" id="a3-motion" role="group" aria-label="Turn by itself or hold still"><button type="button" data-motion="spin" aria-pressed="true">Turning</button><button type="button" data-motion="still" aria-pressed="false">Still</button></span></label>
+<label>Show
+<span class="seg" id="a3-kind" role="group" aria-label="Which wires to show"><button type="button" data-kind="all" aria-pressed="true">All</button><button type="button" data-kind="5v" aria-pressed="false">5 V</button><button type="button" data-kind="gnd" aria-pressed="false">Ground</button><button type="button" data-kind="sig" aria-pressed="false">Signals</button></span></label>
+<p class="meta" id="a3-status">Let the joystick go and the motor stops, as the real one does. Esc lets go of a wire or part.</p>
+</div>
+<figcaption>The numbers are the code’s: the button holds servo 1 at 25° (90° at rest), knob 1’s 0 to 1023 becomes servo 2’s 0 to 180° (the arm goes no lower than 20° below level, where the real claw reaches the books it picks from), and the joystick’s left/right position is the motor’s speed, 12 rpm at full tilt. Knob 2 only reaches the PC, so it is not here. The wires are the ones in the wiring notes at the top of the three programs, no more. The two halves never touch: only WiFi crosses from the sender to the servo board, and each half has its own charger and its own ground. The flat view is the same wiring as a schematic.</figcaption>
+</figure>
+</section>
+
+<section id="chain">
+<p class="eyebrow">2.2 · The whole chain</p>
+<h2>Controls to motors</h2>
+<p class="prose">The same chain drawn flat, with both messages written out as they travel. Press the button or drag a dial or the joystick in the drawing; the two grey buttons break something on purpose.</p>
+<figure class="figure" id="signal-path">
+<svg id="sp-svg" viewBox="0 0 1280 480" role="img" aria-label="Signal path: the button, knob 2, the joystick and knob 1 go into the Arduino Leonardo, which lights an LED for each; a serial wire carries a knobs line to the sender D1 mini; WiFi carries an angles message to the servo board D1 mini, which drives servo 1, servo 2 and the stepper motor through its driver. The Leonardo also reports to the PC as a USB gamepad. The controls in the picture and below it move everything.">
+<defs>
+<marker id="ah" viewBox="0 0 8 8" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" class="m-fg"/></marker>
+<marker id="ah-sig" viewBox="0 0 8 8" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" class="m-sig"/></marker>
+<marker id="ah-wifi" viewBox="0 0 8 8" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" class="m-wifi"/></marker>
+<marker id="ah-usb" viewBox="0 0 8 8" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" class="m-usb"/></marker>
+<pattern id="pins" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="#161616"/><circle cx="5" cy="5" r="1.8" fill="#d2b35a"/></pattern>
+<pattern id="pins6" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#161616"/><circle cx="3" cy="3" r="1.2" fill="#d2b35a"/></pattern>
+<linearGradient id="metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3f4f6"/><stop offset=".55" stop-color="#bfc4cb"/><stop offset="1" stop-color="#e3e6ea"/></linearGradient>
+<radialGradient id="can" cx=".4" cy=".35" r=".75"><stop offset="0" stop-color="#f6f7f8"/><stop offset=".65" stop-color="#c3c7cd"/><stop offset="1" stop-color="#969ba3"/></radialGradient>
+<radialGradient id="knob" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#ffffff"/><stop offset=".7" stop-color="#cdd1d6"/><stop offset="1" stop-color="#8f949b"/></radialGradient>
+<radialGradient id="cap" cx=".38" cy=".32" r=".8"><stop offset="0" stop-color="#6a6a6a"/><stop offset=".6" stop-color="#1c1c1c"/><stop offset="1" stop-color="#050505"/></radialGradient>
+</defs>
+
+<!-- inputs: a push button, two potentiometers and a joystick module you can use -->
+<text x="70" y="34" text-anchor="middle" class="d-mono">Button · pin 2</text>
+<g id="sp-btn-g" class="d-click" role="button" tabindex="0" aria-label="Hold the button">
+<rect x="45" y="49" width="7" height="4" class="tact-leg"/><rect x="88" y="49" width="7" height="4" class="tact-leg"/><rect x="45" y="71" width="7" height="4" class="tact-leg"/><rect x="88" y="71" width="7" height="4" class="tact-leg"/>
+<rect x="51" y="43" width="38" height="38" rx="4" class="d-btn-ring tact-base"/>
+<circle cx="70" cy="62" r="13" class="tact-collar"/>
+<circle cx="70" cy="62" r="10" class="d-btn-cap"/>
+</g>
+<text id="sp-btn-lbl" x="70" y="96" text-anchor="middle" class="d-mono">servo 1 at 90°</text>
+
+<text x="70" y="120" text-anchor="middle" class="d-mono">Knob 2 · A3</text>
+<g id="sp-k2" class="d-dial" tabindex="0" role="slider" aria-label="Knob 2" aria-valuemin="0" aria-valuemax="1023" aria-valuenow="512" transform="translate(70 154)">
+<rect x="-22" y="10" width="44" height="22" rx="3" class="pot-base"/>
+<rect x="-17" y="31" width="5" height="5" class="pot-leg"/><rect x="-2.5" y="31" width="5" height="5" class="pot-leg"/><rect x="12" y="31" width="5" height="5" class="pot-leg"/>
+<circle r="27" class="d-dial-body pot-body"/>
+<line x1="0" y1="-30" x2="0" y2="-35" class="d-dial-tick" transform="rotate(-135)"/><line x1="0" y1="-30" x2="0" y2="-35" class="d-dial-tick" transform="rotate(135)"/>
+<circle r="13" class="pot-shaft"/>
+<g id="sp-k2-ptr"><line x1="0" y1="-3" x2="0" y2="-22" class="d-dial-ptr"/></g>
+</g>
+<text id="sp-k2-lbl" x="70" y="203" text-anchor="middle" class="d-mono">512 · PC only</text>
+
+<text x="70" y="222" text-anchor="middle" class="d-mono">Joystick · A0 A1</text>
+<g id="sp-js" class="d-dial" tabindex="0" role="slider" aria-label="Joystick" aria-valuemin="-100" aria-valuemax="100" aria-valuenow="0" transform="translate(70 258)">
+<rect x="-34" y="-34" width="68" height="68" rx="4" class="d-pad js-pcb"/>
+<circle cx="-28" cy="-28" r="2.5" class="js-hole"/><circle cx="28" cy="-28" r="2.5" class="js-hole"/><circle cx="-28" cy="28" r="2.5" class="js-hole"/><circle cx="28" cy="28" r="2.5" class="js-hole"/>
+<rect x="30" y="-15" width="7" height="30" fill="url(#pins6)"/>
+<circle r="24" class="js-gimbal"/><circle r="19" class="js-gimbal2"/>
+<circle id="sp-js-stick" cx="0" cy="0" r="12" class="d-stick js-cap"/>
+</g>
+<text id="sp-js-lbl" x="70" y="306" text-anchor="middle" class="d-mono">x 0 · y 0</text>
+
+<text x="70" y="332" text-anchor="middle" class="d-mono">Knob 1 · A2</text>
+<g id="sp-k1" class="d-dial" tabindex="0" role="slider" aria-label="Knob 1" aria-valuemin="0" aria-valuemax="1023" aria-valuenow="512" transform="translate(70 366)">
+<rect x="-22" y="10" width="44" height="22" rx="3" class="pot-base"/>
+<rect x="-17" y="31" width="5" height="5" class="pot-leg"/><rect x="-2.5" y="31" width="5" height="5" class="pot-leg"/><rect x="12" y="31" width="5" height="5" class="pot-leg"/>
+<circle r="27" class="d-dial-body pot-body"/>
+<line x1="0" y1="-30" x2="0" y2="-35" class="d-dial-tick" transform="rotate(-135)"/><line x1="0" y1="-30" x2="0" y2="-35" class="d-dial-tick" transform="rotate(135)"/>
+<circle r="13" class="pot-shaft"/>
+<g id="sp-k1-ptr"><line x1="0" y1="-3" x2="0" y2="-22" class="d-dial-ptr"/></g>
+</g>
+<text id="sp-k1-lbl" x="70" y="415" text-anchor="middle" class="d-mono">512</text>
+
+<line x1="96" y1="62" x2="215" y2="62" class="d-line d-sig" marker-end="url(#ah-sig)"/>
+<line x1="100" y1="154" x2="215" y2="154" class="d-line d-sig" marker-end="url(#ah-sig)"/>
+<line x1="108" y1="258" x2="215" y2="258" class="d-line d-sig" marker-end="url(#ah-sig)"/>
+<line x1="100" y1="366" x2="215" y2="366" class="d-line d-sig" marker-end="url(#ah-sig)"/>
+
+<!-- Leonardo: blue board, two pin headers, the 32U4 chip, ICSP, reset, caps, barrel jack, micro USB, four LEDs -->
+<rect id="sp-box-l" x="215" y="30" width="150" height="370" rx="6" class="d-box pcb pcb-leo"/>
+<rect x="218" y="46" width="9" height="340" fill="url(#pins)"/>
+<rect x="353" y="46" width="9" height="340" fill="url(#pins)"/>
+<rect x="256" y="64" width="22" height="9" rx="4" class="xtal"/>
+<rect x="272" y="92" width="36" height="36" rx="2" class="chip" transform="rotate(45 290 110)"/>
+<text x="290" y="113" text-anchor="middle" class="chip-txt">32U4</text>
+<text x="290" y="196" text-anchor="middle" class="d-title on-pcb">Arduino</text>
+<text x="290" y="216" text-anchor="middle" class="d-title on-pcb">Leonardo</text>
+<text x="290" y="240" text-anchor="middle" class="d-mono on-pcb-muted">the controller</text>
+<rect x="275" y="284" width="30" height="20" rx="2" fill="url(#pins)"/>
+<circle cx="258" cy="296" r="6" class="ecap"/><circle cx="258" cy="311" r="6" class="ecap"/>
+<rect x="243" y="326" width="16" height="16" rx="2" class="tact-base-sm"/><circle cx="251" cy="334" r="5" class="tact-cap-sm"/>
+<rect x="223" y="372" width="30" height="30" rx="2" class="jack"/><circle cx="238" cy="387" r="5" class="jack-hole"/>
+<rect x="277" y="390" width="26" height="14" rx="3" class="usb"/><rect x="282" y="396" width="16" height="4" rx="1" class="usb-slot"/>
+<circle cx="341" cy="62" r="5" class="d-led led-ring"/><circle id="sp-led11" cx="341" cy="62" r="5" class="d-led-glow" opacity=".08"/><text x="332" y="66" text-anchor="end" class="d-mono on-pcb-muted">LED 11</text>
+<circle cx="341" cy="154" r="5" class="d-led led-ring"/><circle id="sp-led9" cx="341" cy="154" r="5" class="d-led-glow" opacity=".5"/><text x="332" y="158" text-anchor="end" class="d-mono on-pcb-muted">LED 9</text>
+<circle cx="341" cy="258" r="5" class="d-led led-ring"/><circle id="sp-led10" cx="341" cy="258" r="5" class="d-led-glow" opacity=".08"/><text x="332" y="262" text-anchor="end" class="d-mono on-pcb-muted">LED 10</text>
+<circle cx="341" cy="366" r="5" class="d-led led-ring"/><circle id="sp-led13" cx="341" cy="366" r="5" class="d-led-glow" opacity=".5"/><text x="332" y="370" text-anchor="end" class="d-mono on-pcb-muted">LED 13</text>
+
+<!-- serial wire -->
+<line id="sp-wire" x1="365" y1="215" x2="525" y2="215" class="d-line d-sig" marker-end="url(#ah-sig)"/>
+<text x="445" y="185" text-anchor="middle" class="d-mono">serial · 19200 baud</text>
+<text x="445" y="199" text-anchor="middle" class="d-mono">pin 1 → divider → D5</text>
+<text id="sp-line" x="445" y="239" text-anchor="middle" class="d-msg">knobs 512 512 0 1024</text>
+<circle id="sp-p1" cx="365" cy="215" r="6" class="d-pulse" opacity="0"/>
+
+<!-- sender: a D1 mini, with the ESP8266 can, its antenna, headers, reset and micro USB -->
+<rect id="sp-box-s" x="525" y="135" width="150" height="160" rx="6" class="d-box pcb pcb-d1"/>
+<rect x="530" y="175" width="9" height="110" fill="url(#pins)"/>
+<rect x="661" y="175" width="9" height="110" fill="url(#pins)"/>
+<rect x="573" y="141" width="54" height="58" rx="2" class="esp-pcb"/>
+<path d="M577 150 h6 v5 h6 v-5 h6 v5 h6 v-5 h6 v5 h6 v-5 h6 v5 h6 v-5 h6" class="ant"/>
+<rect x="576" y="159" width="48" height="37" rx="2" class="can"/>
+<text x="600" y="181" text-anchor="middle" class="can-txt">ESP8266</text>
+<circle id="sp-led-s" cx="641" cy="153" r="4.5" class="d-led led-ring on"/><text x="648" y="157" class="d-mono on-pcb-muted">LED</text>
+<text x="600" y="221" text-anchor="middle" class="d-title on-pcb">Sender</text>
+<text x="600" y="241" text-anchor="middle" class="d-title on-pcb">D1 mini</text>
+<text x="600" y="262" text-anchor="middle" class="d-mono on-pcb-muted">serial → WiFi</text>
+<rect x="583" y="268" width="34" height="13" rx="1.5" class="chip"/>
+<rect x="546" y="270" width="13" height="13" rx="2" class="tact-base-sm"/><circle cx="552.5" cy="276.5" r="4" class="tact-cap-sm"/>
+<rect x="586" y="284" width="28" height="13" rx="3" class="usb"/><rect x="591" y="289" width="18" height="4" rx="1" class="usb-slot"/>
+
+<!-- WiFi hop -->
+<line id="sp-wifi" x1="675" y1="215" x2="835" y2="215" class="d-line d-wifi" marker-end="url(#ah-wifi)"/>
+<text x="755" y="185" text-anchor="middle" class="d-mono">WiFi “Rusty” · UDP 4210</text>
+<text x="755" y="199" text-anchor="middle" class="d-mono">servo? … servo!</text>
+<text id="sp-udp" x="755" y="239" text-anchor="middle" class="d-msg">angles 90 90 0</text>
+<circle id="sp-p2" cx="675" cy="215" r="6" class="d-pulse" opacity="0"/>
+
+<!-- servo board: the second D1 mini -->
+<rect id="sp-box-v" x="835" y="135" width="150" height="160" rx="6" class="d-box pcb pcb-d1"/>
+<rect x="840" y="175" width="9" height="110" fill="url(#pins)"/>
+<rect x="971" y="175" width="9" height="110" fill="url(#pins)"/>
+<rect x="883" y="141" width="54" height="58" rx="2" class="esp-pcb"/>
+<path d="M887 150 h6 v5 h6 v-5 h6 v5 h6 v-5 h6 v5 h6 v-5 h6 v5 h6 v-5 h6" class="ant"/>
+<rect x="886" y="159" width="48" height="37" rx="2" class="can"/>
+<text x="910" y="181" text-anchor="middle" class="can-txt">ESP8266</text>
+<circle id="sp-led-v" cx="951" cy="153" r="4.5" class="d-led led-ring on"/><text x="958" y="157" class="d-mono on-pcb-muted">LED</text>
+<text x="910" y="221" text-anchor="middle" class="d-title on-pcb">Servo board</text>
+<text x="910" y="241" text-anchor="middle" class="d-title on-pcb">D1 mini</text>
+<text x="910" y="262" text-anchor="middle" class="d-mono on-pcb-muted">servos + motor</text>
+<rect x="893" y="268" width="34" height="13" rx="1.5" class="chip"/>
+<rect x="856" y="270" width="13" height="13" rx="2" class="tact-base-sm"/><circle cx="862.5" cy="276.5" r="4" class="tact-cap-sm"/>
+<rect x="896" y="284" width="28" height="13" rx="3" class="usb"/><rect x="901" y="289" width="18" height="4" rx="1" class="usb-slot"/>
+
+<!-- outputs: the arm. The stepper turns the base, servo 2 lifts the arm, servo 1 closes the claw -->
+<path d="M985 175 H1010 V110 H1160 V200" class="d-line" marker-end="url(#ah)"/>
+<path d="M985 215 H1098" class="d-line" marker-end="url(#ah)"/>
+<path d="M985 255 H1010 V310 H1040" class="d-line" marker-end="url(#ah)"/>
+<text id="sp-t1" x="1040" y="104" class="d-mono">Servo 1 · D7 · 90°</text>
+<text id="sp-t2" x="1040" y="199" class="d-mono">Servo 2 · D6 · 90°</text>
+
+<!-- the ULN2003 driver (its four LEDs follow the coils) -->
+<g transform="translate(1040 280)">
+<rect x="0" y="0" width="56" height="72" rx="3" class="pcb-green"/>
+<rect x="2" y="16" width="7" height="40" fill="url(#pins)"/>
+<rect x="16" y="10" width="12" height="52" rx="1.5" class="chip"/>
+<rect x="44" y="22" width="10" height="36" rx="1.5" class="jst"/>
+<circle cx="36" cy="14" r="3.5" class="d-coil drv-led" data-coil="0"/>
+<circle cx="36" cy="28" r="3.5" class="d-coil drv-led" data-coil="1"/>
+<circle cx="36" cy="42" r="3.5" class="d-coil drv-led" data-coil="2"/>
+<circle cx="36" cy="56" r="3.5" class="d-coil drv-led" data-coil="3"/>
+</g>
+<path d="M1087 338 C1087 352 1076 356 1076 368" class="mw" stroke="#2b6cd6"/><path d="M1089 338 C1089 352 1079 356 1079 368" class="mw" stroke="#e86aa6"/><path d="M1091 338 C1091 352 1082 356 1082 368" class="mw" stroke="#f2c623"/><path d="M1093 338 C1093 352 1085 356 1085 368" class="mw" stroke="#f08a24"/><path d="M1095 338 C1095 352 1088 356 1088 368" class="mw" stroke="#d0382c"/>
+
+<!-- the cardboard column stands on the motor -->
+<rect x="1088" y="238" width="28" height="146" rx="2" class="card"/>
+<line x1="1095" y1="244" x2="1095" y2="380" class="card-line"/><line x1="1109" y1="244" x2="1109" y2="380" class="card-line"/>
+
+<!-- the 28BYJ-48 under the base -->
+<rect x="1072" y="364" width="20" height="12" rx="2" class="mot-plug"/>
+<rect x="1052" y="403" width="16" height="14" rx="2" class="mot-ear"/><circle cx="1059" cy="410" r="2.5" class="sg-hole"/>
+<rect x="1136" y="403" width="16" height="14" rx="2" class="mot-ear"/><circle cx="1145" cy="410" r="2.5" class="sg-hole"/>
+<circle cx="1102" cy="410" r="36" class="mot-can"/>
+<circle cx="1102" cy="410" r="27" class="mot-ring"/>
+<text x="1102" y="394" text-anchor="middle" class="mot-txt">28BYJ-48</text>
+<text x="1102" y="433" text-anchor="middle" class="mot-txt">5V DC</text>
+<g transform="translate(1102 410)"><g id="sp-rotor"><circle r="12" class="hub"/><circle cx="0" cy="-7.5" r="2.8" class="d-rot-n"/></g><circle r="4" class="shaft"/></g>
+<text id="sp-t3" x="1102" y="462" text-anchor="middle" class="d-mono">Stepper · 0 rpm</text>
+<text x="1102" y="476" text-anchor="middle" class="d-mono">ULN2003 · D1 D2 D5 D0</text>
+
+<!-- servo 2 on top of the column: its horn carries the arm -->
+<g transform="translate(1096 191) scale(.7)">
+<line x1="2" y1="40" x2="12" y2="40" class="sw sw-brown"/><line x1="2" y1="45" x2="12" y2="45" class="sw sw-red"/><line x1="2" y1="50" x2="12" y2="50" class="sw sw-orange"/>
+<rect x="-2" y="37" width="124" height="11" rx="2" class="sg-flange"/>
+<circle cx="4" cy="42.5" r="2.5" class="sg-hole"/><circle cx="116" cy="42.5" r="2.5" class="sg-hole"/>
+<rect x="10" y="20" width="100" height="50" rx="5" class="sg-body"/>
+<rect x="16" y="46" width="38" height="18" rx="2" class="sg-label"/>
+<text x="35" y="59" text-anchor="middle" class="sg-txt sg-txt-l">SG90</text>
+<circle cx="63" cy="45" r="8" class="sg-top"/>
+<circle cx="85" cy="45" r="16" class="sg-top"/>
+<g id="sp-h2">
+<rect x="85" y="38" width="85" height="14" rx="4" class="card"/>
+<line x1="100" y1="41" x2="160" y2="41" class="sw sw-brown"/><line x1="100" y1="43.5" x2="160" y2="43.5" class="sw sw-red"/><line x1="100" y1="46" x2="160" y2="46" class="sw sw-orange"/>
+<line x1="85" y1="45" x2="118" y2="45" class="horn-edge"/><line x1="85" y1="45" x2="118" y2="45" class="horn"/><circle cx="118" cy="45" r="4" class="horn-tip"/>
+<!-- servo 1 hangs off the wrist at 45 degrees; its horn swings the moving jaw -->
+<g transform="translate(110.55 110.76) rotate(-45)">
+<rect x="61" y="0" width="48" height="8" rx="2" class="sg-flange"/>
+<circle cx="65" cy="4" r="2" class="sg-hole"/><circle cx="105" cy="4" r="2" class="sg-hole"/>
+<rect x="67" y="-8" width="36" height="50" rx="4" class="sg-body"/>
+<rect x="73" y="13" width="24" height="13" rx="2" class="sg-label"/>
+<text x="85" y="23" text-anchor="middle" class="sg-txt sg-txt-l">SG90</text>
+<circle cx="85" cy="45" r="11" class="sg-top"/>
+<path d="M93 50 L97 86 L86 92" class="jaw"/>
+<g id="sp-h1"><path d="M85 45 L52 61 L49 70" class="jaw"/><line x1="85" y1="45" x2="66" y2="54" class="horn-edge"/><line x1="85" y1="45" x2="66" y2="54" class="horn"/><circle cx="67" cy="54" r="3" class="horn-tip"/></g>
+<circle cx="85" cy="45" r="3" class="screw"/>
+</g>
+</g>
+<circle cx="85" cy="45" r="3.5" class="screw"/>
+</g>
+
+<!-- PC -->
+<line x1="290" y1="404" x2="290" y2="418" class="d-line d-usb" marker-end="url(#ah-usb)"/>
+<text x="298" y="414" class="d-mono">USB</text>
+<rect x="186" y="418" width="224" height="42" rx="6" class="d-pill"/>
+<rect x="197" y="425" width="30" height="19" rx="2" class="lap-screen"/><rect x="200" y="428" width="24" height="13" rx="1" class="lap-glass"/><rect x="192" y="445" width="40" height="4" rx="1.5" class="lap-base"/>
+<text x="322" y="435" text-anchor="middle" class="d-text">The PC sees a gamepad</text>
+<text id="sp-pc" x="322" y="451" text-anchor="middle" class="d-mono">X 0 · Y 0 · Z 512 · Rz 512</text>
+</svg>
+<div class="sim-controls row">
+<button class="btn sp-dup" id="sp-btn" type="button">Hold the button</button>
+<label class="sp-dup" for="sp-knob">Knob 1 <output id="sp-knob-v" for="sp-knob">512</output><input type="range" id="sp-knob" min="0" max="1023" value="512"></label>
+<label class="sp-dup" for="sp-stick">Joystick left/right <output id="sp-stick-v" for="sp-stick">0</output><input type="range" id="sp-stick" min="-100" max="100" value="0"></label>
+<button class="btn-ghost" id="sp-cut" type="button">Cut the WiFi</button>
+<button class="btn-ghost" id="sp-unplug" type="button">Unplug the Leonardo’s wire</button>
+<p class="meta" id="sp-status" aria-live="polite">Nothing sent yet.</p>
+</div>
+<figcaption>The LEDs follow the controls, the four LEDs on the driver light in the order the coils fire, and the joystick springs back when you let go.</figcaption>
+</figure>
+</section>
+
+<section id="servo">
+<p class="eyebrow">2.3 · Servo</p>
+<h2>Angle to pulse</h2>
+<p class="prose">Ask for an angle and see the pulse the board puts on the yellow wire.</p>
+<div class="sim" id="servo-sim">
+<div class="sim-controls">
+<label for="ss-angle">Angle asked for <output id="ss-angle-v" for="ss-angle">90°</output><input type="range" id="ss-angle" min="0" max="180" value="90"></label>
+<div class="readout">
+<span>Pulse on the yellow wire: <b id="ss-us">1450 µs</b>, 50 times a second</span>
+<span>The horn goes to: <b id="ss-goes">90°</b></span>
+</div>
+<p class="meta">A servo never gets an angle, only a pulse: 500 µs is 0°, 2400 µs is 180°. The board keeps it between 5° and 175° so the horn never strains at an end stop.</p>
+</div>
+<svg viewBox="0 0 420 200" role="img" aria-label="A servo with its horn, and the pulse on its signal wire whose width sets the angle">
+<rect x="18" y="86" width="12" height="18" rx="2" class="d-servo"/>
+<rect x="140" y="86" width="12" height="18" rx="2" class="d-servo"/>
+<rect x="30" y="60" width="110" height="70" rx="8" class="d-servo"/>
+<circle cx="110" cy="95" r="18" class="d-servo"/>
+<g id="ss-horn" transform="rotate(0 110 95)"><line x1="110" y1="95" x2="110" y2="40" class="d-horn"/><circle cx="110" cy="42" r="4" class="d-node"/></g>
+<circle cx="110" cy="95" r="3" class="d-node"/>
+<text x="60" y="100" text-anchor="middle" class="d-mono">SG90</text>
+<text x="85" y="160" text-anchor="middle" class="d-mono">0° is left, 180° is right</text>
+<text x="297" y="52" text-anchor="middle" class="d-mono">the first 5 ms of each 20 ms frame</text>
+<path id="ss-pulse" d="M190 140 H200 V100 H260.9 V140 H405" class="d-hi"/>
+<text id="ss-pw" x="230.5" y="92" text-anchor="middle" class="d-mono">1450 µs</text>
+<text x="195" y="158" class="d-mono">high</text>
+<text x="405" y="158" text-anchor="end" class="d-mono">low until the next frame</text>
+</svg>
+</div>
+</section>
+
+<section id="stepper">
+<p class="eyebrow">2.4 · Stepper</p>
+<h2>Four coils in turn</h2>
+<p class="prose">Push the joystick and watch the driver’s LEDs and the coils.</p>
+<div class="sim" id="step-sim">
+<div class="sim-controls">
+<label for="st-speed">Joystick left/right <output id="st-speed-v" for="st-speed">0</output><input type="range" id="st-speed" min="-100" max="100" value="0"></label>
+<div class="readout">
+<span>Shaft speed: <b id="st-rpm">0 rpm</b></span>
+<span>Half-steps a second: <b id="st-sps">0</b> (4096 per turn)</span>
+<span>Coils on: <b id="st-coils">none, released</b></span>
+</div>
+<p class="meta">Slowed down about 100 times, and drawn with 8 steps per turn. The real motor repeats this A, AB, B, BC… pattern 512 times per turn because of its gearbox.</p>
+</div>
+<svg viewBox="0 0 420 200" role="img" aria-label="The driver's four LEDs A to D, and the motor's four coils switching on in turn to pull the rotor round">
+<circle cx="40" cy="50" r="9" class="d-led" data-coil="0"/><text x="40" y="78" text-anchor="middle" class="d-mono">A</text><text x="40" y="92" text-anchor="middle" class="d-mono">IN1·D1</text>
+<circle cx="100" cy="50" r="9" class="d-led" data-coil="1"/><text x="100" y="78" text-anchor="middle" class="d-mono">B</text><text x="100" y="92" text-anchor="middle" class="d-mono">IN2·D2</text>
+<circle cx="160" cy="50" r="9" class="d-led" data-coil="2"/><text x="160" y="78" text-anchor="middle" class="d-mono">C</text><text x="160" y="92" text-anchor="middle" class="d-mono">IN3·D5</text>
+<circle cx="220" cy="50" r="9" class="d-led" data-coil="3"/><text x="220" y="78" text-anchor="middle" class="d-mono">D</text><text x="220" y="92" text-anchor="middle" class="d-mono">IN4·D0</text>
+<text x="130" y="130" text-anchor="middle" class="d-mono">the driver’s LEDs</text>
+<text x="130" y="146" text-anchor="middle" class="d-mono">(one per coil)</text>
+<g transform="translate(310 105)">
+<circle r="62" class="d-servo"/>
+<rect x="-14" y="-62" width="28" height="18" rx="3" class="d-coil" data-coil="0"/><text x="0" y="-48" text-anchor="middle" class="d-mono">A</text>
+<rect x="44" y="-9" width="18" height="28" rx="3" class="d-coil" data-coil="1"/><text x="53" y="9" text-anchor="middle" class="d-mono">B</text>
+<rect x="-14" y="44" width="28" height="18" rx="3" class="d-coil" data-coil="2"/><text x="0" y="58" text-anchor="middle" class="d-mono">C</text>
+<rect x="-62" y="-9" width="18" height="28" rx="3" class="d-coil" data-coil="3"/><text x="-53" y="9" text-anchor="middle" class="d-mono">D</text>
+<g id="st-rotor"><line x1="0" y1="-36" x2="0" y2="36" class="d-horn"/><circle cx="0" cy="-36" r="6" class="d-rot-n"/></g>
+<circle r="4" class="d-node"/>
+</g>
+<text x="310" y="184" text-anchor="middle" class="d-mono">the rotor follows</text><text x="310" y="197" text-anchor="middle" class="d-mono">whichever coils are on</text>
+</svg>
+</div>
+</section>
+
+<section id="divider">
+<p class="eyebrow">2.5 · Divider</p>
+<h2>What reaches D5</h2>
+<p class="prose">Change the resistors and see the voltage at the sender’s pin. Why there is a divider: <a href="process.html#divider">Process</a>.</p>
+<div class="sim" id="div-sim">
+<div class="sim-controls">
+<label>Resistors below D5 (one is always above it)
+<span class="seg" id="dv-n" role="group" aria-label="Resistors below D5"><button type="button" data-n="1" aria-pressed="false">1</button><button type="button" data-n="2" aria-pressed="true">2 (as built)</button><button type="button" data-n="3" aria-pressed="false">3</button></span></label>
+<label>Resistor value
+<span class="seg" id="dv-r" role="group" aria-label="Resistor value"><button type="button" data-r="220" aria-pressed="false">220 Ω</button><button type="button" data-r="1000" aria-pressed="true">1 kΩ</button><button type="button" data-r="10000" aria-pressed="false">10 kΩ</button></span></label>
+<div class="readout">
+<span>At D5: <b id="dv-vout">3.33 V</b></span>
+<span>Current: <b id="dv-i">1.67 mA</b></span>
+<span>Verdict: <b id="dv-ok" class="ok">safe, clearly a 1</b></span>
+</div>
+<p class="meta">Only the number of resistors below D5 sets the voltage. The value only sets how much current is wasted.</p>
+</div>
+<svg viewBox="0 0 420 200" role="img" aria-label="Bar chart of the voltage at the Leonardo pin, at D5 and at ground, with the D1 mini's 3.6 volt limit marked">
+<line x1="40" y1="170" x2="400" y2="170" class="d-line"/>
+<line x1="40" y1="76.4" x2="400" y2="76.4" class="d-limit"/><text x="398" y="72" text-anchor="end" class="d-mono">3.6 V · most a pin survives</text>
+<line x1="40" y1="105" x2="400" y2="105" class="d-floor"/><text x="398" y="118" text-anchor="end" class="d-mono">2.5 V · may not count as a 1</text>
+<rect x="50" y="40" width="40" height="130" rx="3" class="d-bar"/><text x="70" y="34" text-anchor="middle" class="d-mono">5.00 V</text><text x="70" y="188" text-anchor="middle" class="d-mono">Leonardo pin 1</text>
+<rect id="dv-bar-d5" x="140" y="83.4" width="40" height="86.6" rx="3" class="d-bar ok"/><text id="dv-lbl-d5" x="160" y="72.4" text-anchor="middle" class="d-mono">3.33 V</text><text x="160" y="188" text-anchor="middle" class="d-mono">D5</text>
+<text x="240" y="164" text-anchor="middle" class="d-mono">0 V</text><text x="240" y="188" text-anchor="middle" class="d-mono">G</text>
+</svg>
+</div>
+</section>
+
+<section id="smoothing">
+<p class="eyebrow">2.6 · Smoothing</p>
+<h2>What the knob really reads</h2>
+<p class="prose">A knob reading jitters by up to 30 counts from one loop to the next, mostly from the sender’s WiFi bursts on the shared 5 V wire. The Leonardo smooths it exactly as the code does: every loop the smoothed value moves a sixteenth of the way to the new reading, a real turn (more than 60 counts) makes it catch up at half the distance per loop, and a change under 6 counts is not sent. Drag the knob. The numbers behind it: <a href="conclusion.html#numbers">Conclusion</a>.</p>
+<div class="sim" id="sm-sim">
+<div class="sim-controls">
+<label>Knob position <output id="sm-pos-v">512</output>
+<input type="range" id="sm-pos" min="0" max="1023" value="512"></label>
+<label>Noise in the readings, ± counts <output id="sm-noise-v">15</output>
+<input type="range" id="sm-noise" min="0" max="40" value="15"></label>
+<label>KNOB_SMOOTHING, the share of each new reading
+<span class="seg" id="sm-k" role="group" aria-label="Smoothing"><button type="button" data-k="1" aria-pressed="false">1 (none)</button><button type="button" data-k="4" aria-pressed="false">4</button><button type="button" data-k="16" aria-pressed="true">16 (as built)</button><button type="button" data-k="64" aria-pressed="false">64</button></span></label>
+<label>KNOB_NOISE, the smallest change that counts
+<span class="seg" id="sm-n" role="group" aria-label="Deadband"><button type="button" data-n="0" aria-pressed="false">0</button><button type="button" data-n="6" aria-pressed="true">6 (as built)</button><button type="button" data-n="20" aria-pressed="false">20</button></span></label>
+<div class="readout">
+<span>This loop: <b id="sm-raw">512</b> · smoothed: <b id="sm-sm">512</b> · sent: <b id="sm-sent">512</b></span>
+<span>Changes sent in the last second: <b id="sm-rate">0</b></span>
+<span>Catch-up after the last turn: <b id="sm-catch">—</b></span>
+</div>
+<p class="meta">The loop runs about 100 times a second. Every change sent moves the servo, so a jittery knob is a jittery arm.</p>
+</div>
+<svg viewBox="0 0 420 200" role="img" aria-label="Three seconds of knob readings: the noisy raw readings, the smoothed value and the value actually sent">
+<line x1="40" y1="170" x2="400" y2="170" class="d-line"/>
+<polyline id="sm-l-raw" class="sm-raw" points=""/>
+<polyline id="sm-l-sm" class="sm-smooth" points=""/>
+<polyline id="sm-l-sent" class="sm-sent" points=""/>
+<text id="sm-y-top" x="36" y="44" text-anchor="end" class="d-mono"></text>
+<text id="sm-y-bot" x="36" y="172" text-anchor="end" class="d-mono"></text>
+<text x="40" y="188" class="d-mono">3 s ago</text><text x="400" y="188" text-anchor="end" class="d-mono">now</text>
+<text x="400" y="28" text-anchor="end" class="d-mono"><tspan class="sm-raw-t">raw reading</tspan>   <tspan class="sm-smooth-t">smoothed</tspan>   <tspan class="sm-sent-t">sent</tspan></text>
+</svg>
+</div>
+</section>
+
+<section id="leds">
+<p class="eyebrow">2.7 · LED decoder</p>
+<h2>What the sender’s blue LED means</h2>
+<p class="prose">Pick what the LED is doing. The other boards’ LEDs are in <a href="process.html#leds">Process</a>.</p>
+<div class="sim one decoder" id="led-sim">
+<div class="sim-controls">
+<span class="meta">What is the sender’s blue LED doing?</span>
+<div class="seg" role="group" aria-label="LED state">
+<button type="button" data-state="off" aria-pressed="true">Off</button>
+<button type="button" data-state="slow" aria-pressed="false">Slow blink</button>
+<button type="button" data-state="fast" aria-pressed="false">Fast blink</button>
+<button type="button" data-state="on" aria-pressed="false">Steady on</button>
+</div>
+</div>
+<div class="answer"><span class="led big" id="ld-led" aria-hidden="true"></span><p id="ld-text" aria-live="polite"></p></div>
+</div>
+</section>
+
+<nav class="pager" aria-label="Previous and next part"><a class="back" href="index.html">← 1 · Introduction</a><a class="fwd" href="components.html">Next: 3 · Components →</a></nav>
+
+</main>
+
+<footer class="foot">
+<p>Text, diagrams and photos: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The code: <a href="https://opensource.org/license/mit">MIT</a>.</p>
+</footer>
+
+<script src="site.js?v=9"></script>
+<script src="xray.js?v=10"></script>
+<script>
+// The live signal path: the same maths and limits as the three boards.
+(function () {
+  var REST = 90, PRESSED = 25, MAX_RPM = 12, AMIN = 5, AMAX = 175;
+  var SERVO_DPS = 300;   // 3 degrees every 10 ms
+  var RAMP = 200;        // motor: 2 % every 10 ms
+  var SEQ = [[0], [0, 1], [1], [1, 2], [2], [2, 3], [3], [3, 0]];
+  var $ = function (id) { return document.getElementById(id); };
+  var svg = $("sp-svg");
+  if (!svg) return;
+  var btn = $("sp-btn"), btnG = $("sp-btn-g"), btnLbl = $("sp-btn-lbl");
+  var k2G = $("sp-k2"), k2Ptr = $("sp-k2-ptr"), k2Lbl = $("sp-k2-lbl");
+  var k1G = $("sp-k1"), k1Ptr = $("sp-k1-ptr"), k1Lbl = $("sp-k1-lbl");
+  var jsG = $("sp-js"), stickEl = $("sp-js-stick"), jsLbl = $("sp-js-lbl");
+  var led11 = $("sp-led11"), led9 = $("sp-led9"), led10 = $("sp-led10"), led13 = $("sp-led13");
+  var sLed = $("sp-led-s"), vLed = $("sp-led-v");
+  var boxL = $("sp-box-l"), boxS = $("sp-box-s"), boxV = $("sp-box-v");
+  var wire = $("sp-wire"), wifi = $("sp-wifi");
+  var lineT = $("sp-line"), udpT = $("sp-udp"), pcT = $("sp-pc"), status = $("sp-status");
+  var p1 = $("sp-p1"), p2 = $("sp-p2"), h1 = $("sp-h1"), h2 = $("sp-h2"), rotor = $("sp-rotor");
+  var t1 = $("sp-t1"), t2 = $("sp-t2"), t3 = $("sp-t3");
+  var coils = Array.prototype.slice.call(svg.querySelectorAll(".d-coil"));
+  var knobIn = $("sp-knob"), knobV = $("sp-knob-v"), stickIn = $("sp-stick"), stickV = $("sp-stick-v");
+  var cut = $("sp-cut"), unplug = $("sp-unplug");
+  var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var k1 = 512, k2 = 512, sx = 0, sy = 0, pressed = false, linkUp = true, leoUp = true;
+  var busy = false, again = false, latest = null;
+  var shown = { a1: REST, a2: REST, speed: 0 }, target = { a1: REST, a2: REST, speed: 0 };
+  var rot = 0, lastT = 0;
+
+  function a2p(a) { return Math.floor((a * 1023 + 90) / 180); }
+  function p2a(p) { return Math.floor((p * 180 + 511) / 1023); }
+  function clamp(v, lo, hi) { return Math.min(hi, Math.max(lo, v)); }
+  function hot(el, ms) { el.classList.add("hot"); setTimeout(function () { el.classList.remove("hot"); }, ms || 300); }
+  function glow(el, b) { el.setAttribute("opacity", (0.08 + 0.92 * clamp(b, 0, 1)).toFixed(2)); }
+  function svgPoint(e) {
+    var pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY;
+    return pt.matrixTransform(svg.getScreenCTM().inverse());
+  }
+  // A dial: straight up is the middle, 135 degrees each way is the end.
+  function dialVal(p, cx, cy) {
+    var ang = Math.atan2(p.x - cx, -(p.y - cy)) * 180 / Math.PI;
+    return Math.round((clamp(ang, -135, 135) + 135) / 270 * 1023);
+  }
+  function drag(el, onMove, onEnd) {
+    el.addEventListener("pointerdown", function (e) {
+      e.preventDefault();
+      el.focus();
+      try { el.setPointerCapture(e.pointerId); } catch (err) {}
+      el.classList.add("grab");
+      onMove(svgPoint(e));
+      function mv(ev) { onMove(svgPoint(ev)); }
+      function up() {
+        el.removeEventListener("pointermove", mv); el.removeEventListener("pointerup", up); el.removeEventListener("pointercancel", up);
+        el.classList.remove("grab");
+        if (onEnd) onEnd();
+      }
+      el.addEventListener("pointermove", mv); el.addEventListener("pointerup", up); el.addEventListener("pointercancel", up);
+    });
+  }
+  function keys(el, fn) {
+    el.addEventListener("keydown", function (e) {
+      var d = { ArrowUp: 1, ArrowRight: 1, ArrowDown: -1, ArrowLeft: -1 }[e.key];
+      if (d === undefined) return;
+      e.preventDefault();
+      fn(d, e.key);
+    });
+  }
+
+  function paint() {
+    var pos1 = a2p(pressed ? PRESSED : REST);
+    var w = { line: "knobs " + pos1 + " " + k1 + " " + sx + " " + (pos1 + k1 + sx), a1: p2a(pos1), a2: p2a(k1), speed: sx };
+    latest = w;
+    lineT.textContent = w.line;
+    k2Ptr.setAttribute("transform", "rotate(" + (k2 / 1023 * 270 - 135).toFixed(1) + ")");
+    k1Ptr.setAttribute("transform", "rotate(" + (k1 / 1023 * 270 - 135).toFixed(1) + ")");
+    stickEl.setAttribute("cx", (sx / 100 * 21).toFixed(1));
+    stickEl.setAttribute("cy", (sy / 100 * 21).toFixed(1));
+    k2Lbl.textContent = k2 + " \u00b7 PC only";
+    k1Lbl.textContent = k1;
+    jsLbl.textContent = "x " + sx + " \u00b7 y " + sy;
+    k2G.setAttribute("aria-valuenow", k2); k1G.setAttribute("aria-valuenow", k1); jsG.setAttribute("aria-valuenow", sx);
+    glow(led9, k2 / 1023); glow(led13, k1 / 1023); glow(led10, Math.max(Math.abs(sx), Math.abs(sy)) / 100); glow(led11, pressed ? 1 : 0);
+    btnG.classList.toggle("down", pressed);
+    btnLbl.textContent = "servo 1 at " + (pressed ? PRESSED : REST) + "\u00b0";
+    btn.textContent = pressed ? "Holding\u2026 let go" : "Hold the button";
+    pcT.textContent = "X " + sx + " \u00b7 Y " + sy + " \u00b7 Z " + k1 + " \u00b7 Rz " + k2;
+    knobIn.value = k1; knobV.textContent = k1; stickIn.value = sx; stickV.textContent = sx;
+    return w;
+  }
+  function movePulse(el, x0, x1, ms, done) {
+    if (reduce) { done(); return; }
+    var t0 = performance.now();
+    el.setAttribute("opacity", "1");
+    function step(t) {
+      var k = Math.min(1, (t - t0) / ms);
+      el.setAttribute("cx", x0 + (x1 - x0) * k);
+      if (k < 1) requestAnimationFrame(step); else { el.setAttribute("opacity", "0"); done(); }
+    }
+    requestAnimationFrame(step);
+  }
+  function describe(w) {
+    var c1 = clamp(w.a1, AMIN, AMAX), c2 = clamp(w.a2, AMIN, AMAX);
+    var rpm = (MAX_RPM * Math.abs(w.speed) / 100).toFixed(1);
+    return "Servo 1 to " + c1 + "\u00b0, servo 2 to " + c2 + "\u00b0" +
+      (c2 !== w.a2 ? " (asked for " + w.a2 + "\u00b0, kept off the end stop)" : "") +
+      (w.speed === 0 ? ", motor stopped." : ", motor at " + rpm + " rpm " + (w.speed > 0 ? "one way." : "the other way."));
+  }
+  function finish() { busy = false; if (again) { again = false; send(); } }
+  function send() {
+    paint();
+    if (!leoUp) { status.textContent = "The wire is out: the line never leaves the Leonardo."; return; }
+    if (busy) { again = true; return; }
+    busy = true;
+    hot(boxL);
+    lineT.classList.add("hot");
+    status.textContent = "The Leonardo writes the line on pin 1\u2026";
+    movePulse(p1, 365, 525, 150, function () {
+      var w = latest;
+      lineT.classList.remove("hot");
+      hot(boxS);
+      udpT.textContent = "angles " + w.a1 + " " + w.a2 + " " + w.speed;
+      if (!linkUp) {
+        status.textContent = "WiFi is cut: nothing reaches the servo board.";
+        finish();
+        return;
+      }
+      udpT.classList.add("hot");
+      status.textContent = "The sender checks the sum and sends the angles over WiFi\u2026";
+      movePulse(p2, 675, 835, 150, function () {
+        var w2 = latest;
+        udpT.classList.remove("hot");
+        hot(boxV);
+        target.a1 = clamp(w2.a1, AMIN, AMAX);
+        target.a2 = clamp(w2.a2, AMIN, AMAX);
+        target.speed = w2.speed;
+        status.textContent = describe(w2);
+        finish();
+      });
+    });
+  }
+  function frame(t) {
+    var dt = lastT ? Math.min(0.05, (t - lastT) / 1000) : 0;
+    lastT = t;
+    ["a1", "a2"].forEach(function (k) {
+      var d = target[k] - shown[k], step = SERVO_DPS * dt;
+      shown[k] = (reduce || Math.abs(d) <= step) ? target[k] : shown[k] + (d > 0 ? step : -step);
+    });
+    var ds = target.speed - shown.speed, sstep = RAMP * dt;
+    shown.speed = (reduce || Math.abs(ds) <= sstep) ? target.speed : shown.speed + (ds > 0 ? sstep : -sstep);
+    var rpm = MAX_RPM * shown.speed / 100;
+    rot = (rot + rpm * 6 * dt) % 360;
+    h1.setAttribute("transform", "rotate(" + (shown.a1 - 90).toFixed(1) + " 85 45)");
+    h2.setAttribute("transform", "rotate(" + (shown.a2 - 90).toFixed(1) + " 85 45)");
+    rotor.setAttribute("transform", "rotate(" + rot.toFixed(1) + ")");
+    var i = Math.floor((((rot % 360) + 360) % 360) / 45) % 8;
+    var on = Math.abs(shown.speed) < 0.5 ? [] : SEQ[rpm > 0 ? i : 7 - i];
+    coils.forEach(function (c) { c.classList.toggle("on", on.indexOf(Number(c.getAttribute("data-coil"))) >= 0); });
+    t1.textContent = "Servo 1 \u00b7 D7 \u00b7 " + Math.round(shown.a1) + "\u00b0";
+    t2.textContent = "Servo 2 \u00b7 D6 \u00b7 " + Math.round(shown.a2) + "\u00b0";
+    t3.textContent = "Stepper \u00b7 " + Math.abs(rpm).toFixed(1) + " rpm";
+    requestAnimationFrame(frame);
+  }
+  // The real button is a hold: servo 1 sits at PRESSED while it is down and at REST otherwise.
+  function setPressed(v) { if (pressed === v) return; pressed = v; send(); }
+  function holdable(el) {
+    el.addEventListener("pointerdown", function (e) { e.preventDefault(); try { el.setPointerCapture(e.pointerId); } catch (err) {} setPressed(true); });
+    ["pointerup", "pointercancel", "blur"].forEach(function (n) { el.addEventListener(n, function () { setPressed(false); }); });
+    el.addEventListener("keydown", function (e) { if ((e.key === "Enter" || e.key === " ") && !e.repeat) { e.preventDefault(); setPressed(true); } });
+    el.addEventListener("keyup", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setPressed(false); } });
+  }
+  function centre() { target.a1 = REST; target.a2 = REST; target.speed = 0; }
+
+  // the controls in the picture
+  holdable(btn);
+  holdable(btnG);
+  drag(k2G, function (p) { k2 = dialVal(p, 70, 154); paint(); });
+  drag(k1G, function (p) { k1 = dialVal(p, 70, 366); send(); });
+  drag(jsG, function (p) {
+    sx = Math.round(clamp((p.x - 70) / 21 * 100, -100, 100));
+    sy = Math.round(clamp((p.y - 258) / 21 * 100, -100, 100));
+    send();
+  }, function () { sx = 0; sy = 0; send(); });
+  keys(k2G, function (d) { k2 = clamp(k2 + d * 64, 0, 1023); paint(); });
+  keys(k1G, function (d) { k1 = clamp(k1 + d * 64, 0, 1023); send(); });
+  keys(jsG, function (d, key) {
+    if (key === "ArrowLeft" || key === "ArrowRight") sx = clamp(sx + d * 25, -100, 100);
+    else sy = clamp(sy - d * 25, -100, 100);
+    send();
+  });
+  // the sliders below it
+  knobIn.addEventListener("input", function () { k1 = Number(knobIn.value); send(); });
+  stickIn.addEventListener("input", function () { sx = Number(stickIn.value); sy = 0; send(); });
+
+  // two things that go wrong, and what the boards do about them
+  function lock(on) { cut.disabled = on; unplug.disabled = on; }
+  cut.addEventListener("click", function () {
+    if (!linkUp || !leoUp) return;
+    linkUp = false; lock(true);
+    wifi.classList.add("dead"); vLed.classList.remove("on");
+    status.textContent = "WiFi cut. The servo board drops off the network and hears nothing\u2026";
+    setTimeout(function () { centre(); status.textContent = "One second of silence: the servo board centres both servos and stops the motor by itself."; }, 1000);
+    setTimeout(function () {
+      linkUp = true; lock(false);
+      wifi.classList.remove("dead"); vLed.classList.add("on");
+      status.textContent = "WiFi back. Move something and the servos catch up.";
+    }, 3500);
+  });
+  unplug.addEventListener("click", function () {
+    if (!linkUp || !leoUp) return;
+    leoUp = false; lock(true);
+    wire.classList.add("dead");
+    status.textContent = "Wire out. No knobs lines reach the sender\u2026";
+    setTimeout(function () { sLed.classList.add("fast"); status.textContent = "Half a second: the sender gives up on the Leonardo. Its LED blinks fast and it stops sending."; }, 500);
+    setTimeout(function () { centre(); status.textContent = "A second after that, the servo board centres the servos and stops the motor."; }, 1500);
+    setTimeout(function () {
+      leoUp = true; lock(false);
+      wire.classList.remove("dead"); sLed.classList.remove("fast");
+      status.textContent = "Wire back in. The sender\u2019s LED is steady again. Move something.";
+    }, 4000);
+  });
+
+  paint();
+  requestAnimationFrame(frame);
+})();
+
+// The three "try it" panels. Each uses the same numbers as the code on the boards.
+(function () {
+  var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var $ = function (id) { return document.getElementById(id); };
+
+  // Servo: slider to pulse width to horn angle, moving at 3 degrees per 10 ms.
+  (function () {
+    var slider = $("ss-angle"), out = $("ss-angle-v"), us = $("ss-us"), goes = $("ss-goes");
+    var horn = $("ss-horn"), pulse = $("ss-pulse"), pw = $("ss-pw");
+    if (!slider) return;
+    var shown = 90, target = 90, last = 0;
+    function update() {
+      var a = Number(slider.value);
+      out.textContent = a + "°";
+      var width = Math.round(500 + a * 1900 / 180);
+      us.textContent = width + " µs";
+      var c = Math.min(175, Math.max(5, a));
+      goes.textContent = c + "°" + (c !== a ? " (kept off the end stop)" : "");
+      target = c;
+      var w = width * 0.042;
+      pulse.setAttribute("d", "M190 140 H200 V100 H" + (200 + w).toFixed(1) + " V140 H405");
+      pw.setAttribute("x", (200 + w / 2).toFixed(1));
+      pw.textContent = width + " µs";
+    }
+    function frame(t) {
+      var dt = last ? Math.min(0.05, (t - last) / 1000) : 0;
+      last = t;
+      var d = target - shown, step = 300 * dt;
+      shown = (reduce || Math.abs(d) <= step) ? target : shown + (d > 0 ? step : -step);
+      horn.setAttribute("transform", "rotate(" + (shown - 90) + " 110 95)");
+      requestAnimationFrame(frame);
+    }
+    slider.addEventListener("input", update);
+    update();
+    requestAnimationFrame(frame);
+  })();
+
+  // Stepper: the half-step sequence on the four coils, slowed down 100 times.
+  (function () {
+    var slider = $("st-speed"), out = $("st-speed-v"), rpmT = $("st-rpm"), spsT = $("st-sps"), coilsT = $("st-coils");
+    var rotor = $("st-rotor");
+    if (!slider) return;
+    var parts = Array.prototype.slice.call(document.querySelectorAll("#step-sim [data-coil]"));
+    var SEQ = [[0], [0, 1], [1], [1, 2], [2], [2, 3], [3], [3, 0]], NAMES = ["A", "B", "C", "D"];
+    var idx = 0, acc = 0, last = 0, rot = 0, rotShown = 0, speed = 0;
+    function show() {
+      var on = speed === 0 ? [] : SEQ[idx];
+      parts.forEach(function (el) { el.classList.toggle("on", on.indexOf(Number(el.getAttribute("data-coil"))) >= 0); });
+      coilsT.textContent = on.length ? on.map(function (i) { return NAMES[i]; }).join(" + ") + " on" : "none, released";
+    }
+    function update() {
+      speed = Number(slider.value);
+      out.textContent = speed;
+      var rpm = 12 * Math.abs(speed) / 100;
+      rpmT.textContent = rpm.toFixed(1) + " rpm" + (speed === 0 ? "" : speed > 0 ? ", one way" : ", the other way");
+      spsT.textContent = Math.round(4096 * rpm / 60);
+      show();
+    }
+    function frame(t) {
+      var dt = last ? Math.min(0.1, (t - last) / 1000) : 0;
+      last = t;
+      if (speed !== 0) {
+        var sps = 4096 * (12 * Math.abs(speed) / 100) / 60 / 100;
+        acc += sps * dt;
+        while (acc >= 1) {
+          acc -= 1;
+          idx = (idx + (speed > 0 ? 1 : 7)) % 8;
+          rot += speed > 0 ? 45 : -45;
+          show();
+        }
+      }
+      rotShown = reduce ? rot : rotShown + (rot - rotShown) * Math.min(1, dt * 14);
+      rotor.setAttribute("transform", "rotate(" + rotShown + ")");
+      requestAnimationFrame(frame);
+    }
+    slider.addEventListener("input", update);
+    update();
+    requestAnimationFrame(frame);
+  })();
+
+  // Divider: how many resistors below D5, and what value they are.
+  (function () {
+    var rGroup = $("dv-r"), nGroup = $("dv-n"), vout = $("dv-vout"), cur = $("dv-i"), ok = $("dv-ok");
+    var bar = $("dv-bar-d5"), lbl = $("dv-lbl-d5");
+    if (!rGroup || !nGroup) return;
+    var R = 1000, N = 2;
+    function seg(group, pick) {
+      var buttons = Array.prototype.slice.call(group.querySelectorAll("button"));
+      buttons.forEach(function (b) {
+        b.addEventListener("click", function () {
+          buttons.forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+          pick(b);
+          update();
+        });
+      });
+    }
+    function update() {
+      var v = 5 * N / (N + 1), mA = 5 / (R * (N + 1)) * 1000;
+      vout.textContent = v.toFixed(2) + " V";
+      cur.textContent = mA < 1 ? Math.round(mA * 1000) + " µA" : mA.toFixed(2) + " mA";
+      var verdict, cls;
+      if (v > 3.6) { verdict = "too high for a D1 mini pin"; cls = "bad"; }
+      else if (v < 2.6) { verdict = "on the edge: may not count as a 1"; cls = "warn"; }
+      else { verdict = "safe, clearly a 1"; cls = "ok"; }
+      ok.textContent = verdict;
+      ok.className = cls;
+      var h = v * 26;
+      bar.setAttribute("y", (170 - h).toFixed(1));
+      bar.setAttribute("height", h.toFixed(1));
+      bar.setAttribute("class", "d-bar " + cls);
+      lbl.setAttribute("y", (170 - h - 11).toFixed(1));
+      lbl.textContent = v.toFixed(2) + " V";
+    }
+    seg(rGroup, function (b) { R = Number(b.getAttribute("data-r")); });
+    seg(nGroup, function (b) { N = Number(b.getAttribute("data-n")); });
+    update();
+  })();
+})();
+
+// Smoothing: a knob as the Leonardo reads it, loop by loop, through the code's own filter.
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var pos = $("sm-pos"), posV = $("sm-pos-v"), noise = $("sm-noise"), noiseV = $("sm-noise-v");
+  if (!pos) return;
+  var kG = $("sm-k"), nG = $("sm-n"), rawT = $("sm-raw"), smT = $("sm-sm"), sentT = $("sm-sent"), rateT = $("sm-rate"), catchT = $("sm-catch");
+  var lRaw = $("sm-l-raw"), lSm = $("sm-l-sm"), lSent = $("sm-l-sent"), yTop = $("sm-y-top"), yBot = $("sm-y-bot");
+  var K = 16, JUMP = 60, N = 6, truth = 512, amp = 15;
+  var smoothed = 512 * 16, value = 512;
+  var hist = [], sends = [], loop = 0, last = 0, acc = 0, turnAt = -1, caught = null;
+  function clamp(v, lo, hi) { return Math.min(hi, Math.max(lo, v)); }
+  function seg(group, pick) {
+    var buttons = Array.prototype.slice.call(group.querySelectorAll("button"));
+    buttons.forEach(function (b) {
+      b.addEventListener("click", function () {
+        buttons.forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+        pick(b);
+      });
+    });
+  }
+  // One pass of the Leonardo's loop: updateKnob() in leonardo-xbox/src/main.cpp.
+  function step() {
+    loop++;
+    var reading = clamp(Math.round(truth + (Math.random() * 2 - 1) * amp), 0, 1023);
+    var diff = reading * 16 - smoothed;
+    smoothed += Math.trunc(Math.abs(diff) > JUMP * 16 ? diff / 2 : diff / K);
+    var raw = Math.floor((smoothed + 8) / 16);
+    if (raw < N) raw = 0; else if (raw > 1023 - N) raw = 1023;
+    var changed = false;
+    if (!(Math.abs(raw - value) < N) && raw !== value) { value = raw; changed = true; }
+    hist.push([reading, raw, value]);
+    if (hist.length > 300) hist.shift();
+    if (changed) sends.push(loop);
+    while (sends.length && sends[0] <= loop - 100) sends.shift();
+    if (turnAt >= 0 && caught === null && Math.abs(raw - truth) <= Math.max(N, 2)) caught = (loop - turnAt) * 10;
+  }
+  function draw() {
+    var lo = clamp(truth - 128, 0, 1023 - 256);
+    function y(v) { return clamp(170 - (v - lo) * 130 / 256, 34, 174).toFixed(1); }
+    var pr = [], ps = [], pv = [], n = hist.length;
+    for (var i = 0; i < n; i++) {
+      var x = (40 + (300 - n + i) * 1.2).toFixed(1);
+      pr.push(x + "," + y(hist[i][0])); ps.push(x + "," + y(hist[i][1])); pv.push(x + "," + y(hist[i][2]));
+    }
+    lRaw.setAttribute("points", pr.join(" ")); lSm.setAttribute("points", ps.join(" ")); lSent.setAttribute("points", pv.join(" "));
+    yTop.textContent = lo + 256; yBot.textContent = lo;
+    var h = hist[n - 1];
+    rawT.textContent = h[0]; smT.textContent = h[1]; sentT.textContent = h[2];
+    rateT.textContent = sends.length;
+    catchT.textContent = caught === null ? (turnAt >= 0 ? "…" : "—") : caught + " ms";
+  }
+  function frame(t) {
+    var dt = last ? Math.min(0.1, (t - last) / 1000) : 0;
+    last = t;
+    acc += dt * 100;
+    var n = 0;
+    while (acc >= 1 && n < 20) { acc -= 1; step(); n++; }
+    if (n) draw();
+    requestAnimationFrame(frame);
+  }
+  pos.addEventListener("input", function () { truth = Number(pos.value); posV.textContent = truth; turnAt = loop; caught = null; });
+  noise.addEventListener("input", function () { amp = Number(noise.value); noiseV.textContent = amp; });
+  seg(kG, function (b) { K = Number(b.getAttribute("data-k")); });
+  seg(nG, function (b) { N = Number(b.getAttribute("data-n")); });
+  for (var i = 0; i < 300; i++) step();
+  draw();
+  requestAnimationFrame(frame);
+})();
+
+// The LED decoder: what each state of the sender's blue LED means.
+(function () {
+  var box = document.getElementById("led-sim");
+  if (!box) return;
+  var led = document.getElementById("ld-led"), text = document.getElementById("ld-text");
+  var T = {
+    off: "Not on the WiFi yet, or waiting in “ServoSender-Setup” for you to pick a network. Still off? Check the sender has power from the Leonardo’s 5 V wire.",
+    slow: "On the WiFi, asking “servo?” once a second, and nothing answers. Is the servo board on, and on the same WiFi?",
+    fast: "Found the servo board, but no knobs lines from the Leonardo. Check the wire to D5, the three resistors, the G wire and the Leonardo’s power.",
+    on: "Everything is talking. If the servos still don’t move, look at the servo board’s LED and the driver’s four LEDs."
+  };
+  var btns = Array.prototype.slice.call(box.querySelectorAll("[data-state]"));
+  function set(s) {
+    btns.forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-state") === s ? "true" : "false"); });
+    led.className = "led big" + (s === "off" ? "" : " " + s);
+    text.textContent = T[s];
+  }
+  btns.forEach(function (b) { b.addEventListener("click", function () { set(b.getAttribute("data-state")); }); });
+  set("off");
+})();
+
+</script>
+</body>
+</html>

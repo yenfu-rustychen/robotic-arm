@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Robotic Arm · Conclusion</title>
+<meta name="description" content="Where the robotic arm stands: what works, what I learned, and what comes next.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Robotic Arm · Conclusion">
+<meta property="og:description" content="Where the robotic arm stands: what works, what I learned, and what comes next.">
+<meta property="og:image" content="photos/social.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script>try{var t=localStorage.getItem("servobot-theme-2");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="style.css?v=19">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav"><div class="nav-inner">
+<a class="brand" href="index.html"><svg class="mark" viewBox="160 110 780 800" aria-hidden="true" focusable="false"><g fill="currentColor"><path d="M329 796C345 739 402 696 480 696C558 696 615 739 631 796C661 798 681 811 681 835V870C681 889 660 897 631 897H329C300 897 279 889 279 870V835C279 811 299 798 329 796Z" /><g class="mk-shoulder"><path d="M269 515L389 476L524 704L389 737Z" /><g class="mk-elbow"><path d="M355 324L624 234L655 328L406 420Z" /><g class="mk-wrist"><circle cx="670" cy="281" r="75" /><path class="mk-jaw-top" d="M686 228L758 161Q773 146 793 152L878 175C896 180 904 195 899 212C895 229 881 237 863 232L793 214L736 267V281H686Z" /><path class="mk-jaw-bot" d="M686 281H736V291L792 340L862 319C879 314 895 323 899 339C904 356 894 372 879 377L792 403Q772 410 757 396L687 333Z" /></g></g><path fill-rule="evenodd" d="M418 415A110 112 0 1 1 198 415A110 112 0 1 1 418 415ZM357 415A48 50 0 1 0 261 415A48 50 0 1 0 357 415Z" /></g></g></svg>Robotic Arm</a>
+<nav aria-label="Parts of the write-up"><ul>
+<li><a class="link" href="index.html">Introduction</a></li>
+<li><a class="link" href="tryit.html">Try it</a></li>
+<li><a class="link" href="components.html">Components</a></li>
+<li><a class="link" href="process.html">Process</a></li>
+<li><a class="link" href="conclusion.html" aria-current="page">Conclusion</a></li>
+</ul></nav>
+<button class="theme-btn" id="theme-btn" type="button">Dark mode</button>
+</div></header>
+
+<main class="page" id="main">
+
+<section class="creators-hero" id="creators" aria-label="Where it stands, and the creators">
+<div class="creators-copy">
+<p class="eyebrow">5 · Conclusion</p>
+<h1>Where it stands</h1>
+<p class="lede">It works end to end with no laptop. Our video, what I learned, and what comes next.</p>
+</div>
+<figure class="tile dark creators-photo" data-tilt>
+<a href="photos/2026-12-07-the-creators.jpg"><img class="tile-art" src="photos/2026-12-07-the-creators.jpg" srcset="photos/2026-12-07-the-creators.jpg 1400w, photos/small/2026-12-07-the-creators.jpg 700w" sizes="(max-width: 860px) 100vw, 620px" width="1400" height="1050" alt="Mike and Marc at a low table with the robotic arm and its breadboard controller in front of them, one giving a peace sign, the other a thumbs up" decoding="async"></a>
+<span class="spot"></span>
+<figcaption class="tile-copy"><p class="eyebrow">The creators</p><p>Mike and Marc, with the arm and its controller.</p></figcaption>
+</figure>
+<div class="tiles people">
+<div class="tile light person"><p class="eyebrow">Marc</p><h3>Built it.</h3><p>Wired the controller and the arm, and wrote the programs for the three boards.</p></div>
+<div class="tile light person"><p class="eyebrow">Mike</p><h3>Presents it.</h3><p>Marc’s brother, and the voice of the videos.</p></div>
+</div>
+</section>
+
+<section id="video">
+<h2>Mike and Marc show it</h2>
+<div class="videos">
+<figure class="summary"><video class="summary-video" controls preload="metadata" playsinline poster="video/servobot-summary.jpg?v=4" data-poster-small="video/servobot-summary-phone.jpg?v=4"><source media="(max-width: 720px)" src="video/servobot-summary-phone.mp4?v=4" type="video/mp4"><source src="video/servobot-summary.mp4?v=4" type="video/mp4"></video><figcaption>Mike presents the robotic arm and its controls, and Marc says what it cost to make.</figcaption></figure>
+</div>
+</section>
+
+<section id="learned">
+<h2>What I learned</h2>
+<div class="cards">
+<article class="card">
+<h3>Two boards, two voltages</h3>
+<p>The Leonardo speaks at 5 V, the D1 mini listens at 3.3 V. Three equal resistors hand over two thirds. Check this first on any wire between boards.</p>
+</article>
+<article class="card">
+<h3>Power wires carry noise too</h3>
+<p>The knobs wandered ±7° when the sender shared the Leonardo’s 5 V, and ±1° on its own cable. The WiFi chip’s current bursts were showing up in the knob voltage.</p>
+</article>
+<article class="card">
+<h3>A stepper is not a DC motor</h3>
+<p>It wants its four coils switched on in order through a driver. Push it past about 15 rpm and it skips steps.</p>
+</article>
+<article class="card">
+<h3>Check the message, then trust it</h3>
+<p>Each line ends with the sum of its numbers, so a garbled line is dropped. Every link also has a rule for silence.</p>
+</article>
+<article class="card">
+<h3>Let the board tell you</h3>
+<p>A blue LED that is off, blinking slowly, blinking fast or steady says what is wrong before a laptop comes out.</p>
+</article>
+<article class="card">
+<h3>Pins have histories</h3>
+<p>Some D1 mini pins are checked at boot and a servo on them stops the board starting. LEDs only dim on PWM pins. Read the pin notes first.</p>
+</article>
+</div>
+</section>
+
+<section id="numbers">
+<h2>By the numbers</h2>
+<p class="prose">What the code and the datasheets say, and what the bench says. Three rows are still waiting for the bench.</p>
+<div class="scroll">
+<table class="tbl wide">
+<thead><tr><th>What</th><th>On paper</th><th>Measured</th><th>How to measure it</th></tr></thead>
+<tbody>
+<tr><td>Knob to servo</td><td>Under 0.1 s from a turn to the first step: one loop of the Leonardo, up to 20 ms between lines, 12 ms on the 19200-baud wire, one WiFi packet, and the servo board’s 10 ms step. Then 3° every 10 ms, so the full 180° takes 0.6 s.</td><td class="todo">not yet</td><td>Film the knob and the arm in one shot at 60 frames a second and count the frames between the knob starting and the horn starting.</td></tr>
+<tr><td>Current</td><td>Controller about 0.15 A: the Leonardo, the sender and the LEDs. Arm about 0.1 A at rest, 0.4 A with the motor turning, up to 1 A when both servos and the motor move at once. From the parts’ datasheets.</td><td class="todo">not yet</td><td>A USB current meter between the charger and each board. About $10.</td></tr>
+<tr><td>WiFi reach</td><td>—</td><td class="todo">not yet</td><td>Walk the controller away from the arm until the sender’s LED starts blinking slowly. Note the distance, with and without a wall in between.</td></tr>
+<tr><td>Knob noise</td><td>Readings jump by up to 30 counts (3 %) from loop to loop; changes under 6 counts are ignored. See it in <a href="tryit.html#smoothing">Try it</a>.</td><td>±7° at the servo with the sender on the Leonardo’s 5 V wire. ±1° with the sender on its own cable.</td><td>Hold a knob still for a minute and note the largest swing of the angle in the servo board’s Serial Monitor.</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section id="next-steps">
+<h2>What’s next</h2>
+<div class="note">
+<p>A 470 to 1000 µF capacitor across the sender’s 5V and G and a second ground wire, to cut the knob noise at its source. Knob 2 only talks to the PC, so it is free for whatever comes next.</p>
+</div>
+</section>
+
+<nav class="pager" aria-label="Previous and next part"><a class="back" href="process.html">← 4 · Process</a><a class="fwd" href="index.html">Back to the start: 1 · Introduction →</a></nav>
+
+</main>
+
+<footer class="foot">
+<p>Text, diagrams and photos: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The code: <a href="https://opensource.org/license/mit">MIT</a>.</p>
+</footer>
+
+<script src="site.js?v=9"></script>
+</body>
+</html>

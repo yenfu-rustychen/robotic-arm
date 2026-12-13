@@ -1,0 +1,35 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="fonts/fonts.css"><style>
+html,body{margin:0;background:#0b0e14;color:#d6dbe3;width:1920px;height:1080px;overflow:hidden}
+body{font-family:"IBM Plex Mono",monospace;font-size:17px;line-height:1.5}
+.bar{display:flex;align-items:center;gap:14px;padding:56px 0 16px 850px;font-size:16px;letter-spacing:.14em;text-transform:uppercase;color:#7c9ff0}
+.bar i{display:inline-block;width:11px;height:11px;border-radius:50%;background:#7c9ff0}
+pre{margin:0;padding:0 0 0 820px;font:inherit;white-space:pre}
+pre span.n{display:inline-block;width:50px;color:#4a5262;text-align:right;margin-right:22px}
+pre u{text-decoration:none;color:#6b7482}pre i{font-style:normal;color:#9ad0a0}pre b{font-weight:500;color:#7c9ff0}
+</style></head><body><div class="bar"><i></i>src/main.cpp &middot; the servo board</div><pre><span class="n">312</span><b>void</b> loop() {
+<span class="n">313</span>  <b>if</b> (udp.parsePacket() &gt; 0) {
+<span class="n">314</span>    <b>char</b> msg[32];
+<span class="n">315</span>    <b>int</b> len = udp.read(msg, sizeof(msg) - 1);
+<span class="n">316</span>    msg[len &gt; 0 ? len : 0] = &#x27;\0&#x27;;
+<span class="n">317</span>
+<span class="n">318</span>    <u>// <i>&quot;angles 90 45 -60&quot;</i>: servo 1&#x27;s angle, servo 2&#x27;s angle, then the motor&#x27;s</u>
+<span class="n">319</span>    <u>// speed (-100 to 100). A line with only the two angles leaves the motor stopped.</u>
+<span class="n">320</span>    <b>int</b> angle1, angle2;
+<span class="n">321</span>    <b>int</b> motor = 0;  <u>// no speed sent: the motor stays stopped</u>
+<span class="n">322</span>    <b>if</b> (strcmp(msg, <i>&quot;servo?&quot;</i>) == 0) {
+<span class="n">323</span>      <u>// The sender board looking <b>for</b> this board: answer so it</u>
+<span class="n">324</span>      <u>// knows our address.</u>
+<span class="n">325</span>      udp.beginPacket(udp.remoteIP(), udp.remotePort());
+<span class="n">326</span>      udp.print(<i>&quot;servo!&quot;</i>);
+<span class="n">327</span>      udp.endPacket();
+<span class="n">328</span>    } <b>else</b> <b>if</b> (sscanf(msg, <i>&quot;angles %d %d %d&quot;</i>, &amp;angle1, &amp;angle2, &amp;motor) &gt;= 2) {
+<span class="n">329</span>      <b>if</b> (lastAnglesMs == 0) {
+<span class="n">330</span>        Serial.printf(<i>&quot;Receiving angles from %s\n&quot;</i>, udp.remoteIP().toString().c_str());
+<span class="n">331</span>      }
+<span class="n">332</span>      setTargets(angle1, angle2, motor);
+<span class="n">333</span>      lastAnglesMs = millis();
+<span class="n">334</span>    }
+<span class="n">335</span>    <u>// Anything <b>else</b> is ignored, so a garbled message can&#x27;t jerk the servos.</u>
+<span class="n">336</span>  }
+<span class="n">337</span>
+<span class="n">338</span>  <b>if</b> (lastAnglesMs != 0 &amp;&amp; millis() - lastAnglesMs &gt; TIMEOUT_MS) {</pre></body></html>

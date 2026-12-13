@@ -1,0 +1,1336 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Robotic Arm · Components</title>
+<meta name="description" content="The parts of the robotic arm and its controller, a photo of each, the power rules and the code.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Robotic Arm · Components">
+<meta property="og:description" content="The parts of the robotic arm and its controller, a photo of each, the power rules and the code.">
+<meta property="og:image" content="photos/social.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script>try{var t=localStorage.getItem("servobot-theme-2");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="style.css?v=19">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav"><div class="nav-inner">
+<a class="brand" href="index.html"><svg class="mark" viewBox="160 110 780 800" aria-hidden="true" focusable="false"><g fill="currentColor"><path d="M329 796C345 739 402 696 480 696C558 696 615 739 631 796C661 798 681 811 681 835V870C681 889 660 897 631 897H329C300 897 279 889 279 870V835C279 811 299 798 329 796Z" /><g class="mk-shoulder"><path d="M269 515L389 476L524 704L389 737Z" /><g class="mk-elbow"><path d="M355 324L624 234L655 328L406 420Z" /><g class="mk-wrist"><circle cx="670" cy="281" r="75" /><path class="mk-jaw-top" d="M686 228L758 161Q773 146 793 152L878 175C896 180 904 195 899 212C895 229 881 237 863 232L793 214L736 267V281H686Z" /><path class="mk-jaw-bot" d="M686 281H736V291L792 340L862 319C879 314 895 323 899 339C904 356 894 372 879 377L792 403Q772 410 757 396L687 333Z" /></g></g><path fill-rule="evenodd" d="M418 415A110 112 0 1 1 198 415A110 112 0 1 1 418 415ZM357 415A48 50 0 1 0 261 415A48 50 0 1 0 357 415Z" /></g></g></svg>Robotic Arm</a>
+<nav aria-label="Parts of the write-up"><ul>
+<li><a class="link" href="index.html">Introduction</a></li>
+<li><a class="link" href="tryit.html">Try it</a></li>
+<li><a class="link" href="components.html" aria-current="page">Components</a></li>
+<li><a class="link" href="process.html">Process</a></li>
+<li><a class="link" href="conclusion.html">Conclusion</a></li>
+</ul></nav>
+<button class="theme-btn" id="theme-btn" type="button">Dark mode</button>
+</div></header>
+
+<main class="page" id="main">
+
+<section class="page-title">
+<p class="eyebrow">3 · Components</p>
+<h1>The parts</h1>
+<p class="lede">Twelve parts, about $80 in all. How to power them safely, and the four programs that run them. Every wire is in <a href="process.html#leonardo">Process</a>, or in 3D in <a href="tryit.html#arm3d">Try&nbsp;it</a>.</p>
+<ul class="toc" aria-label="On this page">
+<li><a href="#parts">Parts</a></li>
+<li><a href="#power">Power</a></li>
+<li><a href="#code">Code</a></li>
+</ul>
+</section>
+
+<section id="parts">
+<p class="eyebrow">3.1 · Parts</p>
+<h2>Parts list</h2>
+<p class="prose">Everything on the bench, one photo each. Click a photo to see it full size.</p>
+<div class="gallery parts">
+<figure>
+<a href="photos/2026-12-06-leonardo.jpg"><img src="photos/2026-12-06-leonardo.jpg" srcset="photos/2026-12-06-leonardo.jpg 1050w, photos/small/2026-12-06-leonardo.jpg 700w" sizes="(max-width: 600px) 100vw, 260px" width="1050" height="1400" alt="The Arduino Leonardo with jumper wires in its pin headers, a D1 mini below it" loading="lazy" style="object-position:50% 40%"></a>
+<figcaption><b>Arduino Leonardo</b> <span class="price">about $25</span> <span class="qty">×1</span> <span class="what">The controller. Reads the controls and writes one text line per update.</span></figcaption>
+</figure>
+<figure>
+<a href="photos/2026-12-06-d1-mini.jpg?v=2"><img src="photos/2026-12-06-d1-mini.jpg?v=2" srcset="photos/2026-12-06-d1-mini.jpg?v=2 1400w, photos/small/2026-12-06-d1-mini.jpg?v=2 700w" sizes="(max-width: 600px) 100vw, 260px" width="1400" height="1050" alt="A Wemos D1 mini board, its ESP8266 can and antenna on top" loading="lazy"></a>
+<figcaption><b>Wemos D1 mini</b> <span class="price">about $5 each</span> <span class="qty">×2</span> <span class="what">Small ESP8266 WiFi boards that run at 3.3 V. One is the sender, one is the servo board.</span></figcaption>
+</figure>
+<figure>
+<a href="photos/2026-11-08-sg90-servo.jpg"><img src="photos/2026-11-08-sg90-servo.jpg" srcset="photos/2026-11-08-sg90-servo.jpg 1050w, photos/small/2026-11-08-sg90-servo.jpg 700w" sizes="(max-width: 600px) 100vw, 260px" width="1050" height="1400" alt="A blue Tower Pro SG90 micro servo with a white horn fitted" loading="lazy" style="object-position:50% 45%"></a>
+<figcaption><b>Tower Pro SG90 micro servo</b> <span class="price">about $3 each</span> <span class="qty">×2</span> <span class="what">9 g servos, 0° to 180°, set by the width of a pulse.</span></figcaption>
+</figure>
+<figure>
+<a href="photos/2026-12-06-stepper-and-driver.jpg?v=2"><img src="photos/2026-12-06-stepper-and-driver.jpg?v=2" srcset="photos/2026-12-06-stepper-and-driver.jpg?v=2 1400w, photos/small/2026-12-06-stepper-and-driver.jpg?v=2 700w" sizes="(max-width: 600px) 100vw, 260px" width="1400" height="1050" alt="The 28BYJ-48 stepper motor plugged into its ULN2003 driver board" loading="lazy"></a>
+<figcaption><b>28BYJ-48 stepper with ULN2003 driver</b> <span class="price">about $4 the pair</span> <span class="qty">×1</span> <span class="what">5 V geared stepper, 4096 half-steps per turn. The driver switches its four coils.</span></figcaption>
+</figure>
+<figure>
+<a href="photos/2026-12-06-potentiometer.jpg?v=2"><img src="photos/2026-12-06-potentiometer.jpg?v=2" srcset="photos/2026-12-06-potentiometer.jpg?v=2 1400w, photos/small/2026-12-06-potentiometer.jpg?v=2 700w" sizes="(max-width: 600px) 100vw, 260px" width="1400" height="1050" alt="A rotary potentiometer with a splined shaft and three legs" loading="lazy"></a>
+<figcaption><b>Potentiometer (knob)</b> <span class="price">about $1 each</span> <span class="qty">×2</span> <span class="what">The middle leg gives 0 to 5 V, read as 0 to 1023.</span></figcaption>
+</figure>
+<figure>
+<a href="photos/2026-12-06-joystick.jpg?v=2"><img src="photos/2026-12-06-joystick.jpg?v=2" srcset="photos/2026-12-06-joystick.jpg?v=2 1400w, photos/small/2026-12-06-joystick.jpg?v=2 700w" sizes="(max-width: 600px) 100vw, 260px" width="1400" height="1050" alt="An HW-504 joystick module with its five-pin header" loading="lazy"></a>
+<figcaption><b>Joystick module</b> <span class="price">about $3</span> <span class="qty">×1</span> <span class="what">Two potentiometers with return springs. The click switch isn’t used.</span></figcaption>
+</figure>
+<figure>
+<a href="photos/2026-12-06-push-button.jpg?v=2"><img src="photos/2026-12-06-push-button.jpg?v=2" srcset="photos/2026-12-06-push-button.jpg?v=2 1400w, photos/small/2026-12-06-push-button.jpg?v=2 700w" sizes="(max-width: 600px) 100vw, 260px" width="1400" height="1050" alt="A yellow-capped push button" loading="lazy"></a>
+<figcaption><b>Push button</b> <span class="price">under $1</span> <span class="qty">×1</span> <span class="what">Moves servo 1 while held.</span></figcaption>
+</figure>
+<figure>
+<a href="photos/2026-12-06-led.jpg?v=2"><img src="photos/2026-12-06-led.jpg?v=2" srcset="photos/2026-12-06-led.jpg?v=2 1400w, photos/small/2026-12-06-led.jpg?v=2 700w" sizes="(max-width: 600px) 100vw, 260px" width="1400" height="1050" alt="A clear 5 mm LED" loading="lazy"></a>
+<figcaption><b>LEDs with 220 Ω resistors</b> <span class="price">about $1 for all four</span> <span class="qty">×4</span> <span class="what">One per control. The resistor limits the current.</span></figcaption>
+</figure>
+<figure>
+<a href="photos/2026-12-06-resistor.jpg?v=2"><img src="photos/2026-12-06-resistor.jpg?v=2" srcset="photos/2026-12-06-resistor.jpg?v=2 1400w, photos/small/2026-12-06-resistor.jpg?v=2 700w" sizes="(max-width: 600px) 100vw, 260px" width="1400" height="1050" alt="An axial resistor with colour bands" loading="lazy"></a>
+<figcaption><b>Resistors, all the same value (220 Ω to 10 kΩ)</b> <span class="price">under $1</span> <span class="qty">×3</span> <span class="what">The divider that drops 5 V to 3.3 V for the sender.</span></figcaption>
+</figure>
+<figure>
+<a href="photos/commons-capacitors.jpg"><img src="photos/commons-capacitors.jpg" srcset="photos/commons-capacitors.jpg 1158w, photos/small/commons-capacitors.jpg 700w" sizes="(max-width: 600px) 100vw, 260px" width="1158" height="674" alt="Electrolytic capacitors of different sizes, including blue 1000 µF radial ones" loading="lazy" style="object-position:55% 50%"></a>
+<figcaption><b>Capacitor, 470 to 1000 µF, 10 V or more</b> <span class="price">about $1</span> <span class="qty">×1 or 2</span> <span class="what">Across a board’s 5V and G to cover current spikes.</span> <span class="credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Electrolytic_capacitors-P1090328.JPG">Elcap</a>, Wikimedia Commons, CC0</span></figcaption>
+</figure>
+<figure>
+<a href="photos/2026-12-06-breadvolt-jumpers.jpg"><img src="photos/2026-12-06-breadvolt-jumpers.jpg" srcset="photos/2026-12-06-breadvolt-jumpers.jpg 1050w, photos/small/2026-12-06-breadvolt-jumpers.jpg 700w" sizes="(max-width: 600px) 100vw, 260px" width="1050" height="1400" alt="The BreadVolt module clipped on the breadboard, with its OFF/ON switch and the two yellow rail jumpers" loading="lazy" style="object-position:50% 42%"></a>
+<figcaption><b>SunFounder BreadVolt power supply</b> <span class="price">$10</span> <span class="qty">×1</span> <span class="what">Clips onto the breadboard. Its 5 V rail powers the stepper driver.</span></figcaption>
+</figure>
+<figure>
+<a href="photos/2026-12-06-breadboard.jpg?v=2"><img src="photos/2026-12-06-breadboard.jpg?v=2" srcset="photos/2026-12-06-breadboard.jpg?v=2 1400w, photos/small/2026-12-06-breadboard.jpg?v=2 700w" sizes="(max-width: 600px) 100vw, 260px" width="1400" height="1050" alt="The breadboard, with the Leonardo clipped beside it" loading="lazy"></a>
+<figcaption><b>Breadboard, jumper wires, USB-A to C cables, a phone charger</b> <span class="price">about $15</span> <span class="what">The charger runs the Leonardo and, through it, the sender.</span></figcaption>
+</figure>
+</div>
+<p class="prose"><small>About $80 for everything at US online prices, with a genuine Leonardo. A Leonardo clone and boards shipped from China bring it to about $55, and the breadboard, wires and charger cost nothing if you already own them. Prices are typical online prices; what you pay depends on the seller.</small></p>
+</section>
+
+<section id="power">
+<p class="eyebrow">3.2 · Power</p>
+<h2>Power rules</h2>
+<ul class="prose">
+<li><strong>Leonardo and sender:</strong> the 5 V wire joins them, so one USB cable powers the pair. Never both at once. Normal use is the Leonardo on a phone charger. For the Serial Monitor, the sender on the laptop with the Leonardo’s cable out.</li>
+<li><strong>Servo board and servos:</strong> their own USB cable, ideally a 1 A charger. A 470 to 1000 µF capacitor across the board’s 5V and G, striped leg to G, covers the servos’ current spikes.</li>
+<li><strong>Stepper driver:</strong> + from the BreadVolt’s 5 V rail, − to the board’s G. A jumper on the BreadVolt’s middle pins means that rail is OFF.</li>
+<li><strong>Knob noise:</strong> with the sender on the Leonardo’s 5 V wire the knobs wander about ±7°, on their own USB about ±1°. The sender’s WiFi bursts share the wires. A capacitor across the sender’s 5V and G and a second ground wire should help.</li>
+<li><strong>USB-C D1 mini clones:</strong> no power from a C to C cable. Use USB-A to C.</li>
+<li><strong>Grounds:</strong> everything shares one ground, or the boards can’t agree on what a 1 or a 0 is.</li>
+</ul>
+</section>
+
+<section id="code" class="code">
+<p class="eyebrow">3.3 · Code</p>
+<h2>The code</h2>
+<p class="prose">The four programs, copied from the two projects. Click one to open it. After a code change, double-click “Update code on site.cmd” in the site folder to copy them in again.</p>
+<!-- code:start (written by update-code.py; do not edit by hand) -->
+<details><summary>Leonardo: the controller <span class="meta">leonardo-xbox/src/main.cpp · 364 lines</span></summary><pre><code>#include &lt;Arduino.h&gt;
+#include &lt;Joystick.h&gt;
+
+// USB controller for the Arduino Leonardo.
+//
+// The Leonardo shows up on the PC as a standard USB game controller (in
+// Windows: &quot;Arduino Leonardo&quot; under &quot;Set up USB game controllers&quot;), with one
+// stick and two knobs. It is not an Xbox controller, so games that only accept
+// Xbox controllers won&#x27;t see it unless Steam Input maps it for them.
+//
+// Controller layout:
+//   Joystick  -&gt; X / Y axes (left/right also spins the servo board&#x27;s motor)
+//   Knob 1    -&gt; Z axis (and the servo board&#x27;s servo 2)
+//   Knob 2    -&gt; Z rotation axis (the PC only)
+//   Button    -&gt; holds the servo board&#x27;s servo 1 at SERVO1_PRESSED_ANGLE while
+//                pressed, SERVO1_REST_ANGLE otherwise (the PC doesn&#x27;t see it);
+//                the 4th LED is lit while it&#x27;s held
+//
+// The button moves the servo board&#x27;s servo 1 and knob 1 turns its servo 2 (the
+// d1-servo project), and pushing the joystick left or right spins the servo
+// board&#x27;s motor, all through the sender D1 mini wired to pin 1.
+//
+// Wiring.
+//   Knob 1 middle leg -&gt; A2    Joystick VRx -&gt; A0
+//   Knob 2 middle leg -&gt; A3    Joystick VRy -&gt; A1
+//   Each knob&#x27;s outer legs: one to 5V, the other to GND.
+//                              Joystick +5V -&gt; 5V
+//                              Joystick GND -&gt; GND
+//   The joystick&#x27;s SW (click) pin isn&#x27;t used.
+//   Knob 1&#x27;s LED   -&gt; pin 13 (the onboard &quot;L&quot; LED also follows knob 1)
+//   Knob 2&#x27;s LED   -&gt; pin 9  } long leg to the pin through a 220 ohm
+//   Joystick&#x27;s LED -&gt; pin 10 } resistor, short leg to GND
+//   4th LED        -&gt; pin 11 }
+//   Button         -&gt; one leg to pin 2, the other leg to GND
+//   Sender D1 mini (details in src/sender.cpp in the d1-servo project):
+//     pin 1 (TX) -&gt; voltage divider (three resistors) -&gt; D1 mini D5
+//     5V         -&gt; D1 mini 5V
+//     GND        -&gt; D1 mini G
+//   A knob&#x27;s LED is off with the knob at one end, full brightness at the
+//   other. The joystick&#x27;s LED is off at center and gets brighter the further
+//   the stick is pushed, in any direction. The 4th LED is lit while the button
+//   is held down, together with servo 1 (see SERVO1_PRESSED_ANGLE).
+//
+// UPLOADING: click Upload. The board resets itself through its COM port. If it
+// has no COM port, press the board&#x27;s reset button twice, quickly, when the
+// terminal asks.
+
+// The stick must move this far from center (out of ~512) before it counts, so
+// a joystick resting slightly off center doesn&#x27;t drift.
+const int DEADZONE = 40;
+
+// How far from center counts as fully tilted. Cheap joysticks rarely reach
+// the very ends, so full tilt comes a little early.
+const int FULL_TILT = 450;
+const int AXIS_MAX = FULL_TILT - DEADZONE;
+
+// The joystick&#x27;s LED. Must be a dimmable pin: 3, 5, 6, 9, 10, 11 or 13.
+const uint8_t STICK_LED_PIN = 10;
+
+// The button, and the 4th LED it switches on and off.
+const uint8_t BUTTON_PIN = 2;
+const uint8_t BUTTON_LED_PIN = 11;
+
+// After the button changes, ignore further changes for this long, so the
+// contacts bouncing as they close don&#x27;t count as several presses.
+const unsigned long DEBOUNCE_MS = 20;
+
+// The servo board&#x27;s servo 1 sits at SERVO1_PRESSED_ANGLE while the button is
+// held (with the 4th LED lit) and at SERVO1_REST_ANGLE otherwise, 0 to 180
+// degrees. 25 is 65 degrees one way from rest; 155 (180 - 25) would be the
+// same amount the other way.
+const int SERVO1_REST_ANGLE = 90;
+const int SERVO1_PRESSED_ANGLE = 25;
+
+// Knob readings are noisy, mostly because the sender D1 mini&#x27;s WiFi draws
+// bursts of current through the same power wires: readings jump by up to
+// about 30 (out of 1023) from one to the next. So each knob&#x27;s reading is
+// smoothed: every loop it moves 1/KNOB_SMOOTHING of the way toward the new
+// reading, which averages out the noise over roughly the last 0.15 s. When
+// the knob is really turned, the reading moves further than the noise ever
+// does (KNOB_JUMP), and then the smoothed reading catches up quickly, so the
+// servos don&#x27;t lag behind the knobs.
+const int KNOB_SMOOTHING = 16;
+const int KNOB_JUMP = 60;
+
+// After smoothing, a knob reading has to change by this much (out of 1023)
+// before it counts, so the noise left over doesn&#x27;t make a knob that isn&#x27;t
+// being touched jitter.
+const int KNOB_NOISE = 6;
+
+// How many readings to average for each input. A dimmed LED is really
+// switching fully on and off about 490 times a second, which adds a little
+// electrical noise to the readings; 16 readings take about one on/off cycle,
+// so averaging them cancels that noise out.
+const uint8_t SAMPLES = 16;
+
+// Even when nothing moves, the current positions are resent this often, so
+// the PC never gets stuck without them (it can miss an update, for example
+// the first one after it connects).
+const unsigned long RESEND_MS = 100;
+
+// Servo 1&#x27;s position, knob 1&#x27;s position and the joystick&#x27;s left/right
+// position also go out on pin 1 (TX) to the sender D1 mini, as text lines
+// like &quot;knobs 512 1023 -40 1495&quot;: servo 1 and knob 1 (0 to 1023, which the
+// sender turns into 0 to 180 degrees), the joystick (-100 at full tilt one
+// way, 100 the other, 0 in the middle), then all three added up (so the D1
+// mini can spot a line garbled on the way). A line goes out soon after the
+// button changes or a knob or the joystick moves, but no more often than
+// every SENDER_MIN_MS, and every RESEND_MS even when nothing moves, so the D1
+// mini knows the Leonardo is still there.
+const unsigned long SENDER_BAUD = 19200;  // must match LEONARDO_BAUD in sender.cpp
+const unsigned long SENDER_MIN_MS = 20;
+
+struct Axis {
+  uint8_t pin;
+  bool reversed;
+  int center;
+  int offset;  // latest distance from center
+  int value;   // latest stick position sent to the PC
+};
+
+// If a direction comes out backwards, change false to true on that line.
+Axis axes[] = {
+  {A0, false},  // X: left / right
+  {A1, false},  // Y: up / down
+};
+
+struct Knob {
+  uint8_t pin;
+  uint8_t ledPin;  // must be a dimmable pin: 3, 5, 6, 9, 10, 11 or 13
+  bool reversed;
+  int value;     // latest position sent to the PC, 0 to 1023
+  int smoothed;  // the smoothed reading, kept 16 times larger so small steps
+                 // aren&#x27;t lost to rounding
+};
+
+// If a knob works backwards, change false to true on that line (or swap its
+// two outer legs). Its LED follows the change.
+Knob knobs[] = {
+  {A2, 13, false},  // knob 1 -&gt; Z axis and servo 2, LED on pin 13
+  {A3, 9, false},   // knob 2 -&gt; Z rotation axis (PC only), LED on pin 9
+};
+
+// What the PC sees: X/Y for the stick and Z/Rz for the knobs, and nothing else
+// (no buttons, no hat switch).
+Joystick_ gamepad(JOYSTICK_DEFAULT_REPORT_ID, JOYSTICK_TYPE_GAMEPAD,
+                  0, 0,                         // buttons, hat switches
+                  true, true,                   // X, Y
+                  true, false, false, true,     // Z, Rx, Ry, Rz
+                  false, false,                 // rudder, throttle
+                  false, false, false);         // accelerator, brake, steering
+
+// Reads an A pin, averaged. The board has one converter that switches between
+// the A pins, and right after switching it still holds some of the previous
+// pin&#x27;s voltage, so turning one knob would nudge the other inputs. The first
+// reading after switching is thrown away to clear that out.
+int readAnalog(uint8_t pin) {
+  analogRead(pin);
+  long sum = 0;
+  for (uint8_t i = 0; i &lt; SAMPLES; i++) {
+    sum += analogRead(pin);
+  }
+  return sum / SAMPLES;
+}
+
+// Reads where the stick rests at power-up, so slightly off-center joysticks
+// still work. Falls back to 512 if the stick seems to be held at startup.
+int calibrateCenter(uint8_t pin) {
+  long sum = 0;
+  for (int i = 0; i &lt; 8; i++) {
+    sum += readAnalog(pin);
+    delay(2);
+  }
+  int center = sum / 8;
+  if (abs(center - 512) &gt; 100) {
+    center = 512;
+  }
+  return center;
+}
+
+void readAxis(Axis &amp;a) {
+  int offset = readAnalog(a.pin) - a.center;
+  a.offset = a.reversed ? -offset : offset;
+}
+
+// Turns a distance from center into a stick position: 0 inside the deadzone,
+// then rising smoothly to full tilt.
+int stickValue(int offset) {
+  int value = constrain(abs(offset) - DEADZONE, 0, AXIS_MAX);
+  return offset &lt; 0 ? -value : value;
+}
+
+// Returns true when the knob moved.
+bool updateKnob(Knob &amp;k) {
+  // Smooth the reading (see KNOB_SMOOTHING).
+  int diff = readAnalog(k.pin) * 16 - k.smoothed;
+  if (abs(diff) &gt; KNOB_JUMP * 16) {
+    k.smoothed += diff / 2;  // really turned: catch up quickly
+  } else {
+    k.smoothed += diff / KNOB_SMOOTHING;
+  }
+  int raw = (k.smoothed + 8) / 16;
+  if (k.reversed) {
+    raw = 1023 - raw;
+  }
+  // Snap to the ends, so a knob turned all the way always reads 0 or 1023.
+  if (raw &lt; KNOB_NOISE) {
+    raw = 0;
+  } else if (raw &gt; 1023 - KNOB_NOISE) {
+    raw = 1023;
+  }
+  if (abs(raw - k.value) &lt; KNOB_NOISE) {
+    return false;
+  }
+  k.value = raw;
+  return true;
+}
+
+// Turns an amount (0 to maxAmount) into an LED brightness (0 to 255). Eyes
+// notice changes in a dim LED far more than in a bright one, so the
+// brightness follows a curve: the first half of the range covers the dim end
+// slowly, instead of the LED looking almost fully bright a quarter of the way.
+uint8_t ledBrightness(int amount, int maxAmount) {
+  return (long)amount * amount * 255 / ((long)maxAmount * maxAmount);
+}
+
+// How far the stick is pushed from center, in any direction: 0 at center (and
+// inside the deadzone), AXIS_MAX at full tilt.
+int stickDistance() {
+  long x = axes[0].value;
+  long y = axes[1].value;
+  return min((long)sqrt(x * x + y * y), (long)AXIS_MAX);
+}
+
+// True while the button is held, which puts servo 1 at SERVO1_PRESSED_ANGLE
+// (and lights the 4th LED); false while it&#x27;s at SERVO1_REST_ANGLE.
+bool servo1Pressed = false;
+
+// Follows the button: servo 1 goes to SERVO1_PRESSED_ANGLE while the button is
+// held down and back to SERVO1_REST_ANGLE as soon as it is let go, with the
+// 4th LED lit while it is held. Returns true when the button changed.
+bool updateButton() {
+  static unsigned long lastChangeMs = 0;
+
+  bool down = digitalRead(BUTTON_PIN) == LOW;
+  if (down == servo1Pressed || millis() - lastChangeMs &lt; DEBOUNCE_MS) {
+    return false;
+  }
+  servo1Pressed = down;
+  lastChangeMs = millis();
+  digitalWrite(BUTTON_LED_PIN, servo1Pressed ? HIGH : LOW);
+  return true;
+}
+
+// The sender D1 mini turns a position (0 to 1023) into 0 to 180 degrees, so an
+// angle goes out as the position that it turns back into exactly that angle.
+int angleToPosition(int angle) {
+  return ((long)angle * 1023 + 90) / 180;
+}
+
+// The joystick&#x27;s left/right position for the servo board&#x27;s motor: -100 at
+// full tilt one way, 100 the other, 0 in the middle (and inside the deadzone,
+// so the motor stops when you let go of the stick).
+int stickXPercent() {
+  return (long)axes[0].value * 100 / AXIS_MAX;
+}
+
+// Sends servo 1&#x27;s position (from the button), knob 1&#x27;s position (for servo 2)
+// and the joystick&#x27;s left/right position to the sender D1 mini when it&#x27;s time
+// (see SENDER_MIN_MS). moved: the button changed or a knob moved since the
+// last loop.
+void sendToSender(bool moved) {
+  static bool waiting = false;  // something moved but hasn&#x27;t been sent yet
+  static int sentStick = 0;
+  static unsigned long lastSendMs = 0;
+  int stick = stickXPercent();
+  int servo1 = angleToPosition(servo1Pressed ? SERVO1_PRESSED_ANGLE : SERVO1_REST_ANGLE);
+  waiting = waiting || moved || stick != sentStick;
+  unsigned long sinceLast = millis() - lastSendMs;
+  if ((waiting &amp;&amp; sinceLast &gt;= SENDER_MIN_MS) || sinceLast &gt;= RESEND_MS) {
+    Serial1.print(&quot;knobs &quot;);
+    Serial1.print(servo1);
+    Serial1.print(&#x27; &#x27;);
+    Serial1.print(knobs[0].value);
+    Serial1.print(&#x27; &#x27;);
+    Serial1.print(stick);
+    Serial1.print(&#x27; &#x27;);
+    Serial1.println(servo1 + knobs[0].value + stick);
+    waiting = false;
+    sentStick = stick;
+    lastSendMs = millis();
+  }
+}
+
+void setup() {
+  Serial1.begin(SENDER_BAUD);  // pin 1, to the sender D1 mini
+  pinMode(STICK_LED_PIN, OUTPUT);
+  pinMode(BUTTON_PIN, INPUT_PULLUP);  // reads LOW while pressed
+  pinMode(BUTTON_LED_PIN, OUTPUT);
+  for (Axis &amp;a : axes) {
+    a.center = calibrateCenter(a.pin);
+  }
+  // Start from where the knobs are now.
+  for (Knob &amp;k : knobs) {
+    pinMode(k.ledPin, OUTPUT);
+    k.smoothed = readAnalog(k.pin) * 16;
+    updateKnob(k);
+  }
+
+  gamepad.setXAxisRange(-AXIS_MAX, AXIS_MAX);
+  gamepad.setYAxisRange(-AXIS_MAX, AXIS_MAX);
+  gamepad.setZAxisRange(0, 1023);
+  gamepad.setRzAxisRange(0, 1023);
+  gamepad.begin(false);  // send once per loop, after every input is read
+}
+
+void loop() {
+  bool changed = false;
+
+  for (Axis &amp;a : axes) {
+    readAxis(a);
+    int value = stickValue(a.offset);
+    if (value != a.value) {
+      a.value = value;
+      changed = true;
+    }
+  }
+
+  bool knobsMoved = false;
+  for (Knob &amp;k : knobs) {
+    if (updateKnob(k)) {
+      knobsMoved = true;
+    }
+  }
+  if (knobsMoved) {
+    changed = true;
+  }
+  bool buttonPressed = updateButton();
+  sendToSender(knobsMoved || buttonPressed);
+
+  // Resend now and then even when nothing changed. Skipped while the PC is
+  // asleep, because sending anything then would wake it up.
+  static unsigned long lastSendMs = 0;
+  if (millis() - lastSendMs &gt;= RESEND_MS &amp;&amp; USBDevice.configured() &amp;&amp;
+      !USBDevice.isSuspended()) {
+    changed = true;
+  }
+
+  if (changed) {
+    // A USB gamepad&#x27;s Y axis counts up as negative, and the joystick reads
+    // lower when pushed up, so Y needs no flip here.
+    gamepad.setXAxis(axes[0].value);
+    gamepad.setYAxis(axes[1].value);
+    gamepad.setZAxis(knobs[0].value);
+    gamepad.setRzAxis(knobs[1].value);
+    gamepad.sendState();
+    lastSendMs = millis();
+  }
+
+  for (Knob &amp;k : knobs) {
+    analogWrite(k.ledPin, ledBrightness(k.value, 1023));
+  }
+  analogWrite(STICK_LED_PIN, ledBrightness(stickDistance(), AXIS_MAX));
+}
+</code></pre></details>
+<details><summary>Sender D1 mini <span class="meta">d1-servo/src/sender.cpp · 293 lines</span></summary><pre><code>#include &lt;Arduino.h&gt;
+#include &lt;ESP8266WiFi.h&gt;
+#include &lt;SoftwareSerial.h&gt;
+#include &lt;WiFiManager.h&gt;
+#include &lt;WiFiUdp.h&gt;
+
+// Sender board: a second Wemos D1 mini between the Leonardo and the servo board.
+//
+// The Leonardo sends two positions (its button&#x27;s, then knob 1&#x27;s) and its
+// joystick&#x27;s left/right position down a wire to this board, which turns them
+// into servo angles and a motor speed and sends those over WiFi to the servo
+// board (src/main.cpp). The button moves servo 1 (see SERVO1_PRESSED_ANGLE in
+// the Leonardo&#x27;s code), knob 1 turns servo 2, and the joystick, pushed left or
+// right, spins the motor.
+//
+// Wiring (Leonardo -&gt; this D1 mini):
+//   Leonardo 5V          -&gt; 5V   (powers this board)
+//   Leonardo GND         -&gt; G
+//   Leonardo pin 1 (TX)  -&gt; D5, through the voltage divider below
+//
+//   Voltage divider: the Leonardo&#x27;s pins put out 5 V, but the D1 mini&#x27;s pins
+//   only take 3.3 V. Three resistors of the same value (anything from 220 ohm
+//   to 10k ohm) bring it down to 3.3 V:
+//     Leonardo pin 1 -&gt; resistor -&gt; D5
+//     D5 -&gt; resistor -&gt; resistor -&gt; G      (two in a row)
+//
+// POWER: plug in ONE USB cable, the Leonardo&#x27;s or this board&#x27;s, never both at
+// once. The 5V wire carries power across, so either cable runs both boards.
+//   Normal use: the Leonardo on a phone charger. No laptop.
+//   To watch this board in the Serial Monitor: this board on the laptop, the
+//   Leonardo&#x27;s USB unplugged (it keeps running off the 5V wire).
+//
+// UPLOADING: have only this D1 mini plugged into the laptop (not the servo
+// board too), so the upload can&#x27;t land on the wrong board.
+//
+// FIRST START: like the servo board, this board needs your WiFi once. It makes
+// a network called &quot;ServoSender-Setup&quot;: connect to it with your phone, tap
+// &quot;Configure WiFi&quot;, pick the SAME WiFi as the servo board and type its
+// password. It remembers it from then on.
+//
+// The blue LED shows how it&#x27;s going:
+//   off         not on your WiFi yet (or &quot;ServoSender-Setup&quot; is waiting for you)
+//   slow blink  on your WiFi, looking for the servo board (is it switched on?)
+//   fast blink  found the servo board, but no knob readings from the Leonardo
+//               (check the wire to D5, the resistors and the G wire)
+//   on          working: the knobs turn the servos
+
+const uint8_t LED_PIN = LED_BUILTIN;  // lit when LOW
+
+// The wire from the Leonardo&#x27;s pin 1. D1, D2, D6 and D7 also work. Avoid D3,
+// D4 and D8: the board checks those pins when it starts up.
+const uint8_t FROM_LEONARDO_PIN = D5;
+const uint32_t LEONARDO_BAUD = 19200;  // must match SENDER_BAUD in the Leonardo&#x27;s code
+
+const uint16_t SERVO_PORT = 4210;  // must match PORT in src/main.cpp
+const uint16_t LOCAL_PORT = 4211;  // where the servo board&#x27;s answers come back
+
+// The angles are resent this often even when they haven&#x27;t changed: the servo
+// board centers the servos if it hears nothing for a second.
+const unsigned long KEEPALIVE_MS = 200;
+
+// The Leonardo sends the knobs at least 10 times a second. If nothing usable
+// arrives for this long, it&#x27;s off or a wire is loose: this board stops
+// sending, and a second later the servo board centers the servos.
+const unsigned long LEONARDO_TIMEOUT_MS = 500;
+
+// Calls out for the servo board this often until it answers, then every few
+// seconds in case it restarted with a new address. If it stops answering for
+// LOST_MS, it counts as gone until it answers again.
+const unsigned long SEARCH_MS = 1000;
+const unsigned long RECHECK_MS = 5000;
+const unsigned long LOST_MS = 12000;
+
+// Set to true for a servo that turns the opposite way to its knob.
+//                         servo 1  servo 2
+const bool REVERSED[2] = {false,   false};
+
+// Set to true if the motor spins the opposite way to the joystick.
+const bool MOTOR_REVERSED = false;
+
+SoftwareSerial leonardo(FROM_LEONARDO_PIN);
+WiFiUDP udp;
+
+int knobs[2];                   // latest knob positions from the Leonardo, 0 to 1023
+int stick = 0;                  // latest joystick left/right position, -100 to 100
+unsigned long lastKnobsMs = 0;  // when they arrived (0: not yet)
+
+IPAddress board;                 // the servo board&#x27;s address, once it answers
+unsigned long lastAnswerMs = 0;  // when it last answered
+unsigned long lastSearchMs = 0;
+
+int sentAngles[2] = {-1, -1};  // the angles last sent to the servo board
+int sentMotor = 0;             // the motor speed last sent
+unsigned long lastSendMs = 0;
+
+// A line from the Leonardo reads like &quot;knobs 512 1023 -40 1495&quot;: the two servo
+// positions (0 to 1023), the joystick&#x27;s left/right position (-100 to 100, 0
+// in the middle), then all three added up. If a line got garbled on the way
+// the sum won&#x27;t match, and the line is dropped rather than jerk a servo or
+// the motor.
+// A line with no joystick number (&quot;knobs 512 1023 1535&quot;) is accepted too:
+// it turns the servos, and the motor stays stopped.
+bool parseKnobs(const char *line) {
+  int n[4] = {0, 0, 0, 0};
+  char extra;
+  int count = sscanf(line, &quot;knobs %d %d %d %d %c&quot;, &amp;n[0], &amp;n[1], &amp;n[2], &amp;n[3], &amp;extra);
+  int knob1 = n[0];
+  int knob2 = n[1];
+  int stickNow, sum;
+  if (count == 4) {
+    stickNow = n[2];
+    sum = n[3];
+  } else if (count == 3) {
+    stickNow = 0;
+    sum = n[2];
+  } else {
+    return false;
+  }
+  if (knob1 &lt; 0 || knob1 &gt; 1023 || knob2 &lt; 0 || knob2 &gt; 1023 || stickNow &lt; -100 ||
+      stickNow &gt; 100 || sum != knob1 + knob2 + stickNow) {
+    return false;
+  }
+  knobs[0] = knob1;
+  knobs[1] = knob2;
+  stick = stickNow;
+  return true;
+}
+
+// Collects what the Leonardo sends, one line at a time.
+void readLeonardo() {
+  static char line[32];
+  static size_t len = 0;
+  static bool tooLong = false;  // longer than any real line: garbage
+  while (leonardo.available() &gt; 0) {
+    char c = leonardo.read();
+    if (c == &#x27;\n&#x27;) {
+      line[len] = &#x27;\0&#x27;;
+      if (!tooLong &amp;&amp; parseKnobs(line)) {
+        lastKnobsMs = millis();
+      }
+      len = 0;
+      tooLong = false;
+    } else if (c != &#x27;\r&#x27;) {
+      if (len &lt; sizeof(line) - 1) {
+        line[len++] = c;
+      } else {
+        tooLong = true;
+      }
+    }
+  }
+}
+
+bool knobsArriving() {
+  return lastKnobsMs != 0 &amp;&amp; millis() - lastKnobsMs &lt; LEONARDO_TIMEOUT_MS;
+}
+
+bool boardFound() {
+  return board.isSet() &amp;&amp; millis() - lastAnswerMs &lt; LOST_MS;
+}
+
+// Calls out on the WiFi for the servo board.
+void searchForBoard() {
+  udp.beginPacket(WiFi.broadcastIP(), SERVO_PORT);
+  udp.print(&quot;servo?&quot;);
+  udp.endPacket();
+}
+
+// Picks up the servo board&#x27;s answers (&quot;servo!&quot;), which give away its address.
+void readAnswers() {
+  while (udp.parsePacket() &gt; 0) {
+    char msg[16];
+    int len = udp.read(msg, sizeof(msg) - 1);
+    msg[len &gt; 0 ? len : 0] = &#x27;\0&#x27;;
+    if (strcmp(msg, &quot;servo!&quot;) != 0) {
+      continue;
+    }
+    if (!boardFound() || udp.remoteIP() != board) {
+      Serial.printf(&quot;Found the servo board at %s\n&quot;, udp.remoteIP().toString().c_str());
+    }
+    board = udp.remoteIP();
+    lastAnswerMs = millis();
+  }
+}
+
+// Knob position (0 to 1023) to 0..180 degrees. The servo board keeps the
+// servos a few degrees from both ends itself, so 0 and 180 are safe to send.
+int knobToAngle(int position, bool reversed) {
+  int angle = (position * 180L + 511) / 1023;
+  return reversed ? 180 - angle : angle;
+}
+
+// Sends the angles and the motor speed to the servo board when they change,
+// and every KEEPALIVE_MS even when they don&#x27;t.
+void sendAngles() {
+  int angle1 = knobToAngle(knobs[0], REVERSED[0]);
+  int angle2 = knobToAngle(knobs[1], REVERSED[1]);
+  int motor = MOTOR_REVERSED ? -stick : stick;
+  bool changed = angle1 != sentAngles[0] || angle2 != sentAngles[1] || motor != sentMotor;
+  if (!changed &amp;&amp; millis() - lastSendMs &lt; KEEPALIVE_MS) {
+    return;
+  }
+  udp.beginPacket(board, SERVO_PORT);
+  udp.printf(&quot;angles %d %d %d&quot;, angle1, angle2, motor);
+  if (!udp.endPacket()) {
+    return;  // the WiFi dropped for a moment: try again next time round
+  }
+  if (changed) {
+    Serial.printf(&quot;angles %d %d  motor %d\n&quot;, angle1, angle2, motor);
+  }
+  sentAngles[0] = angle1;
+  sentAngles[1] = angle2;
+  sentMotor = motor;
+  lastSendMs = millis();
+}
+
+void updateLed(bool found, bool knobsOk) {
+  bool on;
+  if (WiFi.status() != WL_CONNECTED) {
+    on = false;
+  } else if (!found) {
+    on = millis() % 1000 &lt; 500;  // slow blink
+  } else if (!knobsOk) {
+    on = millis() % 200 &lt; 100;  // fast blink
+  } else {
+    on = true;
+  }
+  digitalWrite(LED_PIN, on ? LOW : HIGH);
+}
+
+void setup() {
+  Serial.begin(115200);
+  Serial.printf(&quot;\nSender board starting (reset reason: %s)\n&quot;,
+                ESP.getResetReason().c_str());
+  pinMode(LED_PIN, OUTPUT);
+  digitalWrite(LED_PIN, HIGH);  // off
+
+  leonardo.begin(LEONARDO_BAUD);
+
+  // Joins the saved WiFi, or opens &quot;ServoSender-Setup&quot; and waits until you pick one.
+  WiFiManager wifiManager;
+  wifiManager.autoConnect(&quot;ServoSender-Setup&quot;);
+
+  // Without this the WiFi chip naps between packets and the servos lag.
+  WiFi.setSleepMode(WIFI_NONE_SLEEP);
+
+  udp.begin(LOCAL_PORT);
+  Serial.printf(&quot;Connected to %s as %s. Looking for the servo board...\n&quot;,
+                WiFi.SSID().c_str(), WiFi.localIP().toString().c_str());
+}
+
+void loop() {
+  readLeonardo();
+  readAnswers();
+
+  bool found = boardFound();
+  bool knobsOk = knobsArriving();
+
+  if (millis() - lastSearchMs &gt;= (found ? RECHECK_MS : SEARCH_MS)) {
+    lastSearchMs = millis();
+    searchForBoard();
+  }
+
+  if (found &amp;&amp; knobsOk) {
+    sendAngles();
+  }
+
+  // Say what&#x27;s happening when it changes, and every few seconds what&#x27;s still
+  // missing.
+  static bool wasKnobsOk = false;
+  static bool wasFound = false;
+  if (knobsOk &amp;&amp; !wasKnobsOk) {
+    Serial.println(&quot;Knob readings arriving from the Leonardo&quot;);
+  }
+  if (wasFound &amp;&amp; !found) {
+    Serial.println(&quot;Lost the servo board: looking for it again&quot;);
+  }
+  wasKnobsOk = knobsOk;
+  wasFound = found;
+
+  static unsigned long lastStatusMs = millis();
+  if ((!found || !knobsOk) &amp;&amp; millis() - lastStatusMs &gt;= 3000) {
+    lastStatusMs = millis();
+    if (!found) {
+      Serial.println(&quot;Still looking for the servo board (is it on, and on the same WiFi?)&quot;);
+    }
+    if (!knobsOk) {
+      Serial.println(&quot;No knob readings from the Leonardo (check the wire to D5, &quot;
+                     &quot;the resistors and the G wire)&quot;);
+    }
+  }
+
+  updateLed(found, knobsOk);
+}
+</code></pre></details>
+<details><summary>Servo board D1 mini <span class="meta">d1-servo/src/main.cpp · 354 lines</span></summary><pre><code>#include &lt;Arduino.h&gt;
+#include &lt;ESP8266WiFi.h&gt;
+#include &lt;Servo.h&gt;
+#include &lt;WiFiManager.h&gt;
+#include &lt;WiFiUdp.h&gt;
+
+// WiFi servos and stepper motor for the Wemos D1 mini.
+//
+// Turns two SG90 servos to the angles sent over WiFi, and turns a 28BYJ-48
+// stepper motor at the speed sent with them, by the sender board
+// (src/sender.cpp, a second D1 mini wired to the Leonardo): the button on the
+// Leonardo controller moves servo 1 (between 90 degrees and an angle set in
+// the Leonardo&#x27;s code), knob 1 turns servo 2, and pushing the joystick left or
+// right turns the motor one way or the other, faster the further you push.
+//
+// Wiring. Both servos share the board&#x27;s 5V and G pins.
+//   Servo 1 brown  (ground) -&gt; G       Servo 2 brown  (ground) -&gt; G
+//   Servo 1 red    (power)  -&gt; 5V      Servo 2 red    (power)  -&gt; 5V
+//   Servo 1 yellow (signal) -&gt; D7      Servo 2 yellow (signal) -&gt; D6
+//   Capacitor (470 to 1000 uF, 10 V or more), recommended:
+//     leg on the striped side (-) -&gt; G, other leg (+) -&gt; 5V.
+//     It covers the short power spikes when the servos start moving.
+//
+// The stepper motor goes through its ULN2003 driver board (the small green
+// board with 4 LEDs). Never wire the motor straight to this board&#x27;s pins: a
+// pin can&#x27;t power it, and the motor can destroy the board.
+//   Motor&#x27;s white plug -&gt; the driver&#x27;s white socket (it only fits one way)
+//   Driver IN1 -&gt; D1        Driver IN3 -&gt; D5
+//   Driver IN2 -&gt; D2        Driver IN4 -&gt; D0
+//   Driver -  (the pin marked &quot;-&quot; by &quot;5-12V&quot;) -&gt; G
+//   Driver +  (the pin marked &quot;+&quot; by &quot;5-12V&quot;) -&gt; 5V from the power supply
+//     (see POWER below). 5 V only: the driver takes up to 12 V, but this
+//     motor is a 5 V one.
+//   Leave the black jumper on the driver&#x27;s other two pins: it&#x27;s the motor&#x27;s
+//   power switch.
+//   The driver&#x27;s 4 LEDs show which coils are on: they light in turn while the
+//   motor turns. If they do but the shaft doesn&#x27;t move, check the white plug
+//   and the + and - wires.
+//   If the motor turns the opposite way to the joystick, set MOTOR_REVERSED
+//   in sender.cpp.
+//
+// POWER. The board and servos run off the USB cable, which is enough for two
+// SG90s with the safety settings below. A phone charger (1 A or more) gives the
+// most headroom; a laptop&#x27;s USB port usually works. If the board restarts by
+// itself while the servos move (the blue LED goes out and the servos wiggle
+// again), they are drawing more than the USB port gives: add the capacitor,
+// use a charger, or lower MAX_STEP_DEG.
+// The motor draws about 200 mA more whenever it turns. Power the driver from
+// the 5V rail of the breadboard power supply, not from this board&#x27;s 5V pin
+// while the board runs off USB, and connect the driver&#x27;s - to G so the two
+// share a ground.
+//
+// FIRST START: the board doesn&#x27;t know your WiFi yet, so it makes its own
+// network called &quot;ServoBot-Setup&quot;. Connect to it with your phone; a page opens
+// (if not, browse to 192.168.4.1). Tap &quot;Configure WiFi&quot;, pick your home WiFi
+// (it must be 2.4 GHz) and type its password. The board remembers it and joins
+// by itself from then on. If it ever can&#x27;t connect, &quot;ServoBot-Setup&quot; comes
+// back so you can pick again.
+//
+// The blue LED turns on once the board is connected to your WiFi.
+
+const uint8_t LED_PIN = LED_BUILTIN;  // lit when LOW
+const uint16_t PORT = 4210;  // must match SERVO_PORT in sender.cpp
+
+// SG90 pulse widths for 0 and 180 degrees.
+const uint16_t PULSE_MIN_US = 500;
+const uint16_t PULSE_MAX_US = 2400;
+
+const int CENTER = 90;
+
+// SAFETY: range. The servos never go past these angles, which keeps them off
+// their hard stops. A servo pushed against its stop strains and draws the most
+// power it can (about 650 mA). If a servo still buzzes or strains at an end,
+// move that number a few degrees toward 90.
+const int ANGLE_MIN = 5;
+const int ANGLE_MAX = 175;
+
+// SAFETY: speed. Each servo moves at most MAX_STEP_DEG degrees every STEP_MS,
+// about 300 degrees a second (a full sweep in about half a second). A servo
+// draws the most power when it starts a big, fast move, so this keeps the
+// draw down. Raise it for snappier servos; lower it if the board restarts.
+const int MAX_STEP_DEG = 3;
+const unsigned long STEP_MS = 10;
+
+// SAFETY: signal lost. Both servos go back to the middle and the motor stops
+// if the angles stop arriving for this long (for example when the sender board
+// is switched off, or the controller is unplugged).
+const unsigned long TIMEOUT_MS = 1000;
+
+// The motor driver&#x27;s four inputs, IN1 to IN4. Avoid D3, D4 and D8 (see the
+// servo pins below).
+const uint8_t MOTOR_PINS[4] = {D1, D2, D5, D0};
+
+// The order the driver switches the motor&#x27;s four coils on in, half a step at
+// a time: one coil, then two, then the next one, and so on round. Going down
+// the list turns the motor one way; going up turns it the other way.
+const uint8_t HALF_STEPS[8][4] = {
+  {1, 0, 0, 0},
+  {1, 1, 0, 0},
+  {0, 1, 0, 0},
+  {0, 1, 1, 0},
+  {0, 0, 1, 0},
+  {0, 0, 1, 1},
+  {0, 0, 0, 1},
+  {1, 0, 0, 1},
+};
+
+// Half-steps for one turn of the motor&#x27;s shaft: 64 for a turn of the motor
+// inside, times its 64:1 gearbox.
+const long HALF_STEPS_PER_TURN = 4096;
+
+// SAFETY: motor speed. The joystick at full tilt turns the shaft this many
+// times a minute. Much above 15, a 28BYJ-48 loses steps or stalls: it buzzes
+// or shakes without turning. Lower this if it does that at full tilt.
+const long MOTOR_MAX_RPM = 12;
+const long MAX_HALF_STEPS_PER_SEC = MOTOR_MAX_RPM * HALF_STEPS_PER_TURN / 60;
+
+// SAFETY: motor speed-up. The motor&#x27;s speed changes by at most MAX_MOTOR_STEP
+// percent every STEP_MS: stopped to full speed in about half a second, and it
+// stops before reversing. A stepper told to jump to full speed at once stalls
+// instead. Lower this if the motor buzzes as it starts; raise it for a snappier
+// motor.
+const int MAX_MOTOR_STEP = 2;
+
+// How fast the start-up test turns the motor, in percent of full speed.
+const int TEST_SPEED_PERCENT = 40;
+
+struct ServoMotor {
+  uint8_t pin;
+  Servo servo;
+  int target;    // the angle the sender asked for
+  int position;  // the angle sent to the servo so far, on its way to target
+};
+
+// Signal pins. D0, D1, D2 and D5 are the motor&#x27;s. Avoid D3, D4 and D8: the
+// board checks those pins when it starts up, and a servo on them can stop it
+// booting.
+ServoMotor servos[] = {
+  {D7},  // servo 1, moved by the Leonardo&#x27;s button
+  {D6},  // servo 2, turned by the Leonardo&#x27;s knob 1
+};
+
+// The motor&#x27;s speed, from -100 (full speed one way) to 100 (full speed the
+// other way). 0 is stopped.
+int motorTarget = 0;  // the speed the joystick asked for
+int motorSpeed = 0;   // the speed the motor runs at so far, on its way to motorTarget
+
+int motorPhase = 0;               // which line of HALF_STEPS the coils are on
+bool coilsOn = false;
+unsigned long lastHalfStepUs = 0;  // when the motor last moved a half-step
+
+WiFiUDP udp;
+unsigned long lastAnglesMs = 0;
+
+// Moves a servo one step toward its target, by no more than MAX_STEP_DEG.
+void stepServo(ServoMotor &amp;s) {
+  int diff = s.target - s.position;
+  if (diff == 0) {
+    return;
+  }
+  s.position += constrain(diff, -MAX_STEP_DEG, MAX_STEP_DEG);
+  s.servo.write(s.position);
+}
+
+// Start-up only: moves one servo to an angle at the safe speed and waits until
+// it gets there.
+void moveAndWait(ServoMotor &amp;s, int angle) {
+  s.target = angle;
+  while (s.position != s.target) {
+    stepServo(s);
+    delay(STEP_MS);
+  }
+}
+
+// Moves the motor half a step: direction 1 turns it one way, -1 the other.
+void halfStep(int direction) {
+  motorPhase = (motorPhase + direction + 8) % 8;
+  for (int i = 0; i &lt; 4; i++) {
+    digitalWrite(MOTOR_PINS[i], HALF_STEPS[motorPhase][i] ? HIGH : LOW);
+  }
+  coilsOn = true;
+}
+
+// Switches all four coils off. The motor&#x27;s gearbox holds the shaft where it
+// stopped, so the coils needn&#x27;t stay on, where they&#x27;d only use power and get
+// warm.
+void releaseCoils() {
+  for (uint8_t pin : MOTOR_PINS) {
+    digitalWrite(pin, LOW);
+  }
+  coilsOn = false;
+}
+
+// The time between half-steps, in microseconds, at a speed from 1 to 100
+// percent.
+unsigned long halfStepUs(int percent) {
+  return 100000000UL / (percent * MAX_HALF_STEPS_PER_SEC);
+}
+
+// Called from every loop(): moves the motor half a step whenever the next one
+// is due at its current speed.
+void runMotor() {
+  if (motorSpeed == 0) {
+    if (coilsOn) {
+      releaseCoils();
+    }
+    return;
+  }
+  unsigned long interval = halfStepUs(abs(motorSpeed));
+  unsigned long since = micros() - lastHalfStepUs;
+  if (since &lt; interval) {
+    return;
+  }
+  // If the WiFi kept the chip busy past a whole step, carry on from now rather
+  // than rush the missed steps out at once, which could make the motor stall.
+  lastHalfStepUs = since &lt; 2 * interval ? lastHalfStepUs + interval : micros();
+  halfStep(motorSpeed &gt; 0 ? 1 : -1);
+}
+
+// Changes the motor&#x27;s speed one step toward its target, by no more than
+// MAX_MOTOR_STEP, stopping for a moment on the way when it reverses.
+void rampMotor() {
+  int diff = motorTarget - motorSpeed;
+  if (diff == 0) {
+    return;
+  }
+  int next = motorSpeed + constrain(diff, -MAX_MOTOR_STEP, MAX_MOTOR_STEP);
+  if ((motorSpeed &gt; 0 &amp;&amp; next &lt; 0) || (motorSpeed &lt; 0 &amp;&amp; next &gt; 0)) {
+    next = 0;
+  }
+  motorSpeed = next;
+}
+
+// Start-up only: turns the motor this many half-steps (negative: the other
+// way) at TEST_SPEED_PERCENT, then switches its coils off.
+void turnAndWait(long halfSteps) {
+  int direction = halfSteps &gt; 0 ? 1 : -1;
+  unsigned long interval = halfStepUs(TEST_SPEED_PERCENT);
+  for (long i = 0; i &lt; abs(halfSteps); i++) {
+    halfStep(direction);
+    delayMicroseconds(interval);
+    yield();  // lets the board&#x27;s housekeeping run during the long turn
+  }
+  releaseCoils();
+}
+
+// Sets where the servos should go and how fast the motor should turn; loop()
+// gets them there at the safe speed.
+void setTargets(int angle1, int angle2, int motor) {
+  angle1 = constrain(angle1, ANGLE_MIN, ANGLE_MAX);
+  angle2 = constrain(angle2, ANGLE_MIN, ANGLE_MAX);
+  motor = constrain(motor, -100, 100);
+  if (angle1 != servos[0].target || angle2 != servos[1].target || motor != motorTarget) {
+    servos[0].target = angle1;
+    servos[1].target = angle2;
+    motorTarget = motor;
+    Serial.printf(&quot;angles %d %d  motor %d\n&quot;, angle1, angle2, motor);
+  }
+}
+
+void setup() {
+  // The motor stays still, with its coils off, until told otherwise.
+  for (uint8_t pin : MOTOR_PINS) {
+    pinMode(pin, OUTPUT);
+  }
+  releaseCoils();
+
+  Serial.begin(115200);
+  // Printed at every start. If this shows up in the Serial Monitor while the
+  // servos or the motor are moving, the board restarted because they drew too
+  // much power.
+  Serial.printf(&quot;\nStarting (reset reason: %s)\n&quot;, ESP.getResetReason().c_str());
+  pinMode(LED_PIN, OUTPUT);
+  digitalWrite(LED_PIN, HIGH);  // off
+
+  // Wiggle each servo at power-up, so you can tell it&#x27;s wired right even
+  // before WiFi is involved. One servo at a time, so they
+  // never both draw power at once. Attaching makes a servo jump to the middle
+  // from wherever it was left, so it gets a moment to get there first.
+  int number = 1;
+  for (ServoMotor &amp;s : servos) {
+    Serial.printf(&quot;Servo %d test wiggle\n&quot;, number++);
+    s.position = s.target = CENTER;
+    s.servo.attach(s.pin, PULSE_MIN_US, PULSE_MAX_US, CENTER);
+    delay(300);
+    moveAndWait(s, CENTER - 30);
+    moveAndWait(s, CENTER + 30);
+    moveAndWait(s, CENTER);
+    delay(200);
+  }
+
+  // Then an eighth of a turn each way, so you can tell the motor is wired
+  // right too. Watch the shaft, or the driver&#x27;s LEDs.
+  Serial.println(&quot;Motor test turn&quot;);
+  turnAndWait(HALF_STEPS_PER_TURN / 8);
+  delay(300);
+  turnAndWait(-HALF_STEPS_PER_TURN / 8);
+
+  // Joins the saved WiFi, or opens &quot;ServoBot-Setup&quot; and waits until you pick one.
+  WiFiManager wifiManager;
+  wifiManager.autoConnect(&quot;ServoBot-Setup&quot;);
+
+  // Without this the WiFi chip naps between packets and the servos lag.
+  WiFi.setSleepMode(WIFI_NONE_SLEEP);
+
+  udp.begin(PORT);
+  digitalWrite(LED_PIN, LOW);  // on: connected
+  Serial.printf(&quot;\nConnected to %s. Servo board is at %s\n&quot;, WiFi.SSID().c_str(),
+                WiFi.localIP().toString().c_str());
+}
+
+void loop() {
+  if (udp.parsePacket() &gt; 0) {
+    char msg[32];
+    int len = udp.read(msg, sizeof(msg) - 1);
+    msg[len &gt; 0 ? len : 0] = &#x27;\0&#x27;;
+
+    // &quot;angles 90 45 -60&quot;: servo 1&#x27;s angle, servo 2&#x27;s angle, then the motor&#x27;s
+    // speed (-100 to 100). A line with only the two angles leaves the motor stopped.
+    int angle1, angle2;
+    int motor = 0;  // no speed sent: the motor stays stopped
+    if (strcmp(msg, &quot;servo?&quot;) == 0) {
+      // The sender board looking for this board: answer so it
+      // knows our address.
+      udp.beginPacket(udp.remoteIP(), udp.remotePort());
+      udp.print(&quot;servo!&quot;);
+      udp.endPacket();
+    } else if (sscanf(msg, &quot;angles %d %d %d&quot;, &amp;angle1, &amp;angle2, &amp;motor) &gt;= 2) {
+      if (lastAnglesMs == 0) {
+        Serial.printf(&quot;Receiving angles from %s\n&quot;, udp.remoteIP().toString().c_str());
+      }
+      setTargets(angle1, angle2, motor);
+      lastAnglesMs = millis();
+    }
+    // Anything else is ignored, so a garbled message can&#x27;t jerk the servos.
+  }
+
+  if (lastAnglesMs != 0 &amp;&amp; millis() - lastAnglesMs &gt; TIMEOUT_MS) {
+    Serial.println(&quot;No angles for a second: servos back to the middle, motor stopping&quot;);
+    setTargets(CENTER, CENTER, 0);
+    lastAnglesMs = 0;
+  }
+
+  static unsigned long lastStepMs = 0;
+  if (millis() - lastStepMs &gt;= STEP_MS) {
+    lastStepMs = millis();
+    for (ServoMotor &amp;s : servos) {
+      stepServo(s);
+    }
+    rampMotor();
+  }
+
+  runMotor();
+}
+</code></pre></details>
+<details><summary>Board test <span class="meta">d1-servo/src/board_test.cpp · 186 lines</span></summary><pre><code>#include &lt;Arduino.h&gt;
+#include &lt;ESP8266WiFi.h&gt;
+
+// Board test for the Wemos D1 mini.
+//
+// Checks the board itself; nothing needs to be wired to it. It tests:
+//   1. Serial: if you can read this in the Serial Monitor, it works.
+//   2. Chip and flash: prints what the chip reports and checks the flash
+//      memory is the size PlatformIO expects (cheap clones sometimes aren&#x27;t).
+//   3. Blue LED: blinks 3 times fast. Watch the board.
+//   4. WiFi radio: lists the networks it can hear.
+//   5. WiFi connection: joins the WiFi the servo program saved, if there is one.
+// Then the blue LED keeps blinking: slowly if everything passed, fast if
+// something failed. A status line, including the A0 pin reading, is printed
+// every 5 seconds.
+//
+// HOW TO RUN IT. In the blue bar at the bottom of VS Code, click &quot;env:d1_mini&quot;
+// and pick &quot;env:board_test&quot;. Then use &quot;Upload and Monitor&quot; (or the arrow, then
+// the plug icon). Switch back to &quot;env:d1_mini&quot; to upload the servo program again.
+//
+// The first line in the Serial Monitor is often garbage characters: that&#x27;s the
+// chip starting up at a different speed, and it&#x27;s normal.
+//
+// Press any key in the Serial Monitor (or the RST button on the board) to run
+// the tests again.
+//
+// This test doesn&#x27;t change the WiFi saved by the servo program, so you won&#x27;t
+// have to set it up again afterwards.
+
+const uint8_t LED_PIN = LED_BUILTIN;  // the blue LED, lit when LOW
+
+// How long to wait for the saved WiFi to connect.
+const unsigned long WIFI_WAIT_MS = 15000;
+
+int failures = 0;
+
+void check(bool ok, const char *what) {
+  Serial.printf(&quot;  [%s] %s\n&quot;, ok ? &quot;PASS&quot; : &quot;FAIL&quot;, what);
+  if (!ok) {
+    failures++;
+  }
+}
+
+void blink(int times, int ms) {
+  for (int i = 0; i &lt; times; i++) {
+    digitalWrite(LED_PIN, LOW);  // on
+    delay(ms);
+    digitalWrite(LED_PIN, HIGH);  // off
+    delay(ms);
+  }
+}
+
+void testChip() {
+  Serial.println(&quot;\nChip&quot;);
+  Serial.printf(&quot;  Chip ID:       %06X\n&quot;, ESP.getChipId());
+  Serial.printf(&quot;  CPU speed:     %u MHz\n&quot;, ESP.getCpuFreqMHz());
+  Serial.printf(&quot;  Core version:  %s\n&quot;, ESP.getCoreVersion().c_str());
+  Serial.printf(&quot;  SDK version:   %s\n&quot;, ESP.getSdkVersion());
+  Serial.printf(&quot;  MAC address:   %s\n&quot;, WiFi.macAddress().c_str());
+  Serial.printf(&quot;  Free memory:   %u bytes\n&quot;, ESP.getFreeHeap());
+  Serial.printf(&quot;  Last restart:  %s\n&quot;, ESP.getResetReason().c_str());
+}
+
+void testFlash() {
+  Serial.println(&quot;\nFlash memory&quot;);
+  uint32_t realSize = ESP.getFlashChipRealSize();
+  uint32_t expectedSize = ESP.getFlashChipSize();
+  Serial.printf(&quot;  Flash chip ID: %06X\n&quot;, ESP.getFlashChipId());
+  Serial.printf(&quot;  Real size:     %u KB\n&quot;, realSize / 1024);
+  Serial.printf(&quot;  Expected size: %u KB (a D1 mini has 4096)\n&quot;, expectedSize / 1024);
+  Serial.printf(&quot;  Flash speed:   %u MHz\n&quot;, ESP.getFlashChipSpeed() / 1000000);
+  Serial.printf(&quot;  This program:  %u KB\n&quot;, ESP.getSketchSize() / 1024);
+  check(realSize &gt;= expectedSize, &quot;flash is at least the expected size&quot;);
+  check(ESP.checkFlashCRC(), &quot;program in flash is not corrupted&quot;);
+}
+
+void testLed() {
+  Serial.println(&quot;\nBlue LED&quot;);
+  Serial.println(&quot;  Blinking 3 times now: watch the board.&quot;);
+  blink(3, 150);
+}
+
+void testWifiScan() {
+  Serial.println(&quot;\nWiFi radio&quot;);
+  Serial.println(&quot;  Scanning...&quot;);
+  int found = WiFi.scanNetworks();
+  if (found &lt; 0) {
+    found = 0;  // the scan itself failed
+  }
+  for (int i = 0; i &lt; found; i++) {
+    Serial.printf(&quot;  %2d. %-32s %4d dBm  channel %2d%s\n&quot;, i + 1, WiFi.SSID(i).c_str(),
+                  WiFi.RSSI(i), WiFi.channel(i),
+                  WiFi.encryptionType(i) == ENC_TYPE_NONE ? &quot;  (no password)&quot; : &quot;&quot;);
+  }
+  WiFi.scanDelete();
+  Serial.println(&quot;  (The D1 mini only hears 2.4 GHz networks, not 5 GHz ones.)&quot;);
+  check(found &gt; 0, &quot;WiFi radio hears at least one network&quot;);
+}
+
+void testWifiConnect() {
+  Serial.println(&quot;\nWiFi connection&quot;);
+  String saved = WiFi.SSID();  // the network the servo program saved, if any
+  if (saved.length() == 0) {
+    Serial.println(&quot;  No saved WiFi yet, so this is skipped. The servo program&quot;);
+    Serial.println(&quot;  saves one the first time you set it up.&quot;);
+    return;
+  }
+
+  Serial.printf(&quot;  Joining \&quot;%s\&quot;...\n&quot;, saved.c_str());
+  if (WiFi.status() != WL_CONNECTED) {
+    WiFi.begin();  // uses the saved network and password
+  }
+  unsigned long start = millis();
+  while (WiFi.status() != WL_CONNECTED &amp;&amp; millis() - start &lt; WIFI_WAIT_MS) {
+    delay(250);
+  }
+
+  bool connected = WiFi.status() == WL_CONNECTED;
+  if (connected) {
+    Serial.printf(&quot;  Address:       %s\n&quot;, WiFi.localIP().toString().c_str());
+    Serial.printf(&quot;  Signal:        %d dBm (-30 is great, -80 is weak)\n&quot;, WiFi.RSSI());
+  }
+  check(connected, &quot;joined the saved WiFi&quot;);
+}
+
+void runTests() {
+  failures = 0;
+  Serial.println(&quot;\n\n===== D1 mini board test =====&quot;);
+  Serial.println(&quot;\nSerial&quot;);
+  check(true, &quot;you can read this, so serial works&quot;);
+
+  testChip();
+  testFlash();
+  testLed();
+  testWifiScan();
+  testWifiConnect();
+
+  Serial.println(&quot;\n===============================&quot;);
+  if (failures == 0) {
+    Serial.println(&quot;ALL PASSED. The blue LED now blinks slowly.&quot;);
+  } else {
+    Serial.printf(&quot;%d CHECK(S) FAILED, see FAIL above. The blue LED now blinks fast.\n&quot;,
+                  failures);
+  }
+  Serial.println(&quot;Touch A0 to 3V3 and the A0 reading below should go to about 1023;&quot;);
+  Serial.println(&quot;touch it to G and it should go to about 0.&quot;);
+  Serial.println(&quot;Press any key here (or RST on the board) to run the tests again.&quot;);
+  Serial.println(&quot;===============================\n&quot;);
+}
+
+void setup() {
+  Serial.begin(115200);
+  pinMode(LED_PIN, OUTPUT);
+  digitalWrite(LED_PIN, HIGH);  // off
+
+  // Keeps every WiFi change in this test temporary, so the WiFi the servo
+  // program saved stays exactly as it was.
+  WiFi.persistent(false);
+  WiFi.mode(WIFI_STA);
+
+  // Gives the Serial Monitor a moment to open after uploading.
+  delay(2000);
+  runTests();
+}
+
+void loop() {
+  // Any key in the Serial Monitor runs the tests again.
+  if (Serial.available() &gt; 0) {
+    while (Serial.available() &gt; 0) {
+      Serial.read();
+    }
+    runTests();
+  }
+
+  // Heartbeat: slow blink when everything passed, fast when something failed.
+  unsigned long period = failures == 0 ? 1000 : 200;
+  digitalWrite(LED_PIN, (millis() % period) &lt; period / 2 ? LOW : HIGH);
+
+  static unsigned long lastStatusMs = 0;
+  if (millis() - lastStatusMs &gt;= 5000) {
+    lastStatusMs = millis();
+    Serial.printf(&quot;Running %lus | free memory %u bytes | A0 %d | WiFi %s\n&quot;,
+                  millis() / 1000, ESP.getFreeHeap(), analogRead(A0),
+                  WiFi.status() == WL_CONNECTED ? &quot;connected&quot; : &quot;not connected&quot;);
+  }
+}
+</code></pre></details>
+<!-- code:end -->
+</section>
+
+<nav class="pager" aria-label="Previous and next part"><a class="back" href="tryit.html">← 2 · Try it</a><a class="fwd" href="process.html">Next: 4 · Process →</a></nav>
+
+</main>
+
+<footer class="foot">
+<p>Text, diagrams and photos: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The code: <a href="https://opensource.org/license/mit">MIT</a>.</p>
+</footer>
+
+<script src="site.js?v=9"></script>
+</body>
+</html>

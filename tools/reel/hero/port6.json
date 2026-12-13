@@ -1,0 +1,143 @@
+{
+ "size": [
+  1080,
+  1920
+ ],
+ "fps": 24,
+ "s": 1.0,
+ "offset": [
+  -151,
+  533
+ ],
+ "spot": [
+  0.5,
+  0.42
+ ],
+ "range": [
+  0.0,
+  19.92
+ ],
+ "out": "armvid/port6_24.mp4",
+ "stills": [
+  {
+   "png": "armvid/stack2_clean.png",
+   "src_pos": [
+    480,
+    690
+   ],
+   "fade_bottom": 150
+  },
+  {
+   "png": "armvid/candy_cut.png",
+   "src_pos": [
+    910,
+    600
+   ],
+   "until_alpha": {
+    "box": [
+     625,
+     525,
+     670,
+     555
+    ],
+    "thresh": 120,
+    "until": 8.1,
+    "after": 7.0
+   }
+  }
+ ],
+ "video": {
+  "src": "armvid/arm_cut3.webm",
+  "src_size": [
+   852,
+   710
+  ],
+  "src_pos": [
+   330,
+   150
+  ],
+  "fade_left": 200,
+  "fade_bottom": 0,
+  "alpha_curve": [
+   50,
+   200
+  ],
+  "erase": [
+   [
+    0,
+    692,
+    360,
+    710
+   ]
+  ],
+  "mask_union": {
+   "src": "armvid/hf_cut3.mp4",
+   "rgb_src": "armvid/arm_crop3.mp4",
+   "key": [
+    8,
+    28
+   ],
+   "close": 5,
+   "erode": 1,
+   "feather": 1.5,
+   "region": [
+    230,
+    330,
+    560,
+    710
+   ]
+  },
+  "holds": [
+   {
+    "box": [
+     585,
+     465,
+     705,
+     580
+    ],
+    "thresh": 100,
+    "t0": 8.2,
+    "t1": 8.6
+   }
+  ],
+  "mask_cut": {
+   "region": [
+    350,
+    220,
+    580,
+    460
+   ],
+   "t0": 16.0,
+   "t1": 20.0,
+   "rb_max": 55,
+   "g_min": 140,
+   "bg_below": 12,
+   "feather": 1.5
+  },
+  "erase_t": [
+   [
+    60,
+    655,
+    228,
+    710,
+    1.56,
+    1.61
+   ],
+   [
+    20,
+    195,
+    290,
+    245,
+    17.7,
+    17.95
+   ]
+  ]
+ },
+ "shadow_at": [
+  600,
+  852,
+  270,
+  56
+ ],
+ "shadow_strength": 0.75
+}

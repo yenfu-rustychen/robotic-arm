@@ -1,0 +1,8 @@
+# Only the website goes to Vercel: no builder scripts, helpers or notes.
+tools/
+*.py
+*.cmd
+README.txt
+video-script.md
+xray_section.html
+xray_data.js

@@ -395,3 +395,9 @@ cut-out is checked against the frames before and after (the median of the three 
 what all three share for the streak). Only the real footage is used. tools\reel\hero\vidfilm7.py
 (dup_frames, flicker_fix), specs land8.json and port8.json, build9.sh; the four film files carry
 ?v=12.
+
+Changed 12 December 2026, late: the site is on the web at
+https://yenfu-rustychen.github.io/robotic-arm/ (GitHub Pages, from the main branch of the public
+repository github.com/yenfu-rustychen/robotic-arm). Every push to main updates it within a minute or
+two. .nojekyll makes GitHub serve the files as they are. The link-preview image (og:image) now uses
+its full address on that site.

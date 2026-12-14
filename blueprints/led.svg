@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Blueprint of the 5 Mm Led, sizes in millimetres">
+<rect width="800" height="600" fill="#1b6678"/>
+<g stroke="#eefafc" stroke-width="1"><path d="M20 10V590" stroke-opacity=".055"/><path d="M40 10V590" stroke-opacity=".055"/><path d="M60 10V590" stroke-opacity=".055"/><path d="M80 10V590" stroke-opacity=".055"/><path d="M100 10V590" stroke-opacity=".12"/><path d="M120 10V590" stroke-opacity=".055"/><path d="M140 10V590" stroke-opacity=".055"/><path d="M160 10V590" stroke-opacity=".055"/><path d="M180 10V590" stroke-opacity=".055"/><path d="M200 10V590" stroke-opacity=".12"/><path d="M220 10V590" stroke-opacity=".055"/><path d="M240 10V590" stroke-opacity=".055"/><path d="M260 10V590" stroke-opacity=".055"/><path d="M280 10V590" stroke-opacity=".055"/><path d="M300 10V590" stroke-opacity=".12"/><path d="M320 10V590" stroke-opacity=".055"/><path d="M340 10V590" stroke-opacity=".055"/><path d="M360 10V590" stroke-opacity=".055"/><path d="M380 10V590" stroke-opacity=".055"/><path d="M400 10V590" stroke-opacity=".12"/><path d="M420 10V590" stroke-opacity=".055"/><path d="M440 10V590" stroke-opacity=".055"/><path d="M460 10V590" stroke-opacity=".055"/><path d="M480 10V590" stroke-opacity=".055"/><path d="M500 10V590" stroke-opacity=".12"/><path d="M520 10V590" stroke-opacity=".055"/><path d="M540 10V590" stroke-opacity=".055"/><path d="M560 10V590" stroke-opacity=".055"/><path d="M580 10V590" stroke-opacity=".055"/><path d="M600 10V590" stroke-opacity=".12"/><path d="M620 10V590" stroke-opacity=".055"/><path d="M640 10V590" stroke-opacity=".055"/><path d="M660 10V590" stroke-opacity=".055"/><path d="M680 10V590" stroke-opacity=".055"/><path d="M700 10V590" stroke-opacity=".12"/><path d="M720 10V590" stroke-opacity=".055"/><path d="M740 10V590" stroke-opacity=".055"/><path d="M760 10V590" stroke-opacity=".055"/><path d="M780 10V590" stroke-opacity=".055"/><path d="M10 20H790" stroke-opacity=".055"/><path d="M10 40H790" stroke-opacity=".055"/><path d="M10 60H790" stroke-opacity=".055"/><path d="M10 80H790" stroke-opacity=".055"/><path d="M10 100H790" stroke-opacity=".12"/><path d="M10 120H790" stroke-opacity=".055"/><path d="M10 140H790" stroke-opacity=".055"/><path d="M10 160H790" stroke-opacity=".055"/><path d="M10 180H790" stroke-opacity=".055"/><path d="M10 200H790" stroke-opacity=".12"/><path d="M10 220H790" stroke-opacity=".055"/><path d="M10 240H790" stroke-opacity=".055"/><path d="M10 260H790" stroke-opacity=".055"/><path d="M10 280H790" stroke-opacity=".055"/><path d="M10 300H790" stroke-opacity=".12"/><path d="M10 320H790" stroke-opacity=".055"/><path d="M10 340H790" stroke-opacity=".055"/><path d="M10 360H790" stroke-opacity=".055"/><path d="M10 380H790" stroke-opacity=".055"/><path d="M10 400H790" stroke-opacity=".12"/><path d="M10 420H790" stroke-opacity=".055"/><path d="M10 440H790" stroke-opacity=".055"/><path d="M10 460H790" stroke-opacity=".055"/><path d="M10 480H790" stroke-opacity=".055"/><path d="M10 500H790" stroke-opacity=".12"/><path d="M10 520H790" stroke-opacity=".055"/><path d="M10 540H790" stroke-opacity=".055"/><path d="M10 560H790" stroke-opacity=".055"/><path d="M10 580H790" stroke-opacity=".055"/></g>
+<rect x="10.5" y="10.5" width="779" height="579" fill="none" stroke="#eefafc" stroke-opacity=".55"/>
+<g stroke="#eefafc" stroke-linejoin="round" stroke-linecap="round">
+<polyline points="423.2,203.3 423.2,379.3" fill="none" stroke-width="8.07"/><polyline points="423.2,203.3 423.2,379.3" fill="none" stroke="#397a8a" stroke-width="5.67"/>
+<polyline points="449.0,218.2 449.0,417.7" fill="none" stroke-width="8.07"/><polyline points="449.0,218.2 449.0,417.7" fill="none" stroke="#397a8a" stroke-width="5.67"/>
+<polygon points="394.4,199.0 394.6,196.9 395.0,194.8 395.8,192.8 396.1,192.2 424.2,176.0 425.3,175.8 428.8,175.3 432.4,175.1 436.1,175.0 439.7,175.1 443.3,175.3 446.9,175.8 450.3,176.4 453.7,177.2 456.9,178.2 460.0,179.3 462.9,180.6 465.5,182.0 468.0,183.6 470.2,185.2 472.2,187.0 473.8,188.9 475.2,190.8 476.3,192.8 477.1,194.8 477.6,196.9 477.7,199.0 477.7,210.8 477.6,212.9 477.1,214.9 476.3,217.0 475.2,219.0 473.8,220.9 472.2,222.8 470.2,224.6 468.0,226.2 465.5,227.8 462.9,229.2 460.0,230.5 456.9,231.6 453.7,232.6 450.3,233.4 446.9,234.0 443.3,234.4 439.7,234.7 436.1,234.8 432.4,234.7 428.8,234.4 425.3,234.0 421.8,233.4 418.5,232.6 415.2,231.6 412.2,230.5 409.3,229.2 406.6,227.8 404.1,226.2 401.9,224.6 400.0,222.8 398.3,220.9 396.9,219.0 395.8,217.0 395.0,214.9 394.6,212.9 394.4,210.8" fill="#528b98" stroke-width="1.20"/>
+<polygon points="424.2,176.0 425.3,175.8 428.8,175.3 432.4,175.1 436.1,175.0 439.7,175.1 443.3,175.3 446.9,175.8 450.3,176.4 453.7,177.2 456.9,178.2 460.0,179.3 462.9,180.6 465.5,182.0 468.0,183.6 470.2,185.2 472.2,187.0 473.8,188.9 475.2,190.8 476.3,192.8 477.1,194.8 477.6,196.9 477.7,199.0 477.6,201.1 477.1,203.2 476.3,205.3 475.2,207.3 473.8,209.2 472.2,211.1 470.2,212.8 468.0,214.5 465.5,216.0 462.9,217.5 460.0,218.7 456.9,219.9 453.7,220.8 450.3,221.6 446.9,222.3 443.3,222.7 439.7,223.0 436.1,223.1 432.4,223.0 428.8,222.7 425.3,222.3 421.8,221.6 418.5,220.8 415.2,219.9 412.2,218.7 409.3,217.5 406.6,216.0 404.1,214.5 401.9,212.8 400.0,211.1 398.3,209.2 396.9,207.3 395.8,205.3 395.0,203.2 394.6,201.1 394.4,199.0 394.6,196.9 395.0,194.8 395.8,192.8 396.1,192.2" fill="#699aa6" stroke-width="1.20"/>
+<polyline points="423.2,191.6 423.2,158.7" fill="none" stroke-width="8.07"/><polyline points="423.2,191.6 423.2,158.7" fill="none" stroke="#397a8a" stroke-width="5.67"/>
+<polygon points="412.7,156.2 429.0,165.6 429.0,148.0 412.7,138.6" fill="#397a8a" stroke-width="1.20"/>
+<polygon points="435.0,162.1 429.0,165.6 429.0,148.0 435.0,144.5" fill="#1a6273" stroke-width="1.20"/>
+<polygon points="418.8,135.1 435.0,144.5 429.0,148.0 412.7,138.6" fill="#528b98" stroke-width="1.20"/>
+<polyline points="449.0,206.5 449.0,157.2" fill="none" stroke-width="8.07"/><polyline points="449.0,206.5 449.0,157.2" fill="none" stroke="#397a8a" stroke-width="5.67"/>
+<polyline points="449.0,157.2 442.2,140.4 433.0,136.3 425.9,142.7" fill="none" stroke-width="0.80" stroke-opacity="0.90"/>
+<polygon points="400.1,139.2 400.3,137.4 401.4,128.0 401.8,126.3 402.5,124.6 405.5,116.9 406.4,115.3 407.4,113.9 408.7,112.5 410.2,111.1 414.9,107.2 416.3,106.1 417.8,105.2 419.4,104.3 421.2,103.5 423.1,102.8 425.1,102.2 427.2,101.7 429.4,101.3 431.6,101.0 433.8,100.8 436.1,100.8 438.3,100.8 440.6,101.0 442.8,101.3 444.9,101.7 447.0,102.2 449.0,102.8 450.9,103.5 452.7,104.3 454.4,105.2 455.9,106.1 457.3,107.2 462.0,111.1 463.4,112.5 464.7,113.9 465.8,115.3 466.6,116.9 469.7,124.6 470.3,126.3 470.7,128.0 471.9,137.4 472.0,139.2 472.0,199.0 471.9,200.8 471.4,202.6 470.8,204.4 469.8,206.1 468.6,207.8 467.2,209.4 465.5,210.9 463.6,212.4 461.5,213.7 459.2,214.9 456.7,216.0 454.0,217.0 451.2,217.8 448.4,218.5 445.4,219.1 442.3,219.4 439.2,219.7 436.1,219.8 432.9,219.7 429.8,219.4 426.8,219.1 423.8,218.5 420.9,217.8 418.1,217.0 415.5,216.0 413.0,214.9 410.7,213.7 408.5,212.4 406.6,210.9 405.0,209.4 403.5,207.8 402.3,206.1 401.4,204.4 400.7,202.6 400.3,200.8 400.1,199.0" fill="#528b98" stroke-width="1.20" fill-opacity="0.42"/>
+</g>
+<g stroke="#eefafc" stroke-width="1" fill="#eefafc">
+<path d="M400.1 136.2L400.1 72.0" stroke-opacity=".7"/>
+<path d="M472.0 136.2L472.0 72.0" stroke-opacity=".7"/>
+<path d="M400.1 77.0L472.0 77.0"/>
+<path d="M400.1 77.0L408.1 79.8L408.1 74.2Z" stroke="none"/>
+<path d="M472.0 77.0L464.0 79.8L464.0 74.2Z" stroke="none"/>
+<g transform="translate(436.1 77.0) rotate(0.0)"><rect x="-12.3" y="-8" width="24.6" height="16" fill="#1b6678" stroke="none"/><text y="4.3" font-family="IBM Plex Mono, Cascadia Mono, Consolas, monospace" font-size="12" text-anchor="middle" stroke="none">Ø5</text></g>
+<path d="M391.4 210.8L317.3 210.8" stroke-opacity=".7"/>
+<path d="M391.4 109.9L317.3 109.9" stroke-opacity=".7"/>
+<path d="M322.3 210.8L322.3 109.9"/>
+<path d="M322.3 210.8L325.1 202.8L319.5 202.8Z" stroke="none"/>
+<path d="M322.3 109.9L325.1 117.9L319.5 117.9Z" stroke="none"/>
+<g transform="translate(322.3 160.3) rotate(90.0)"><rect x="-15.9" y="-8" width="31.9" height="16" fill="#1b6678" stroke="none"/><text y="4.3" font-family="IBM Plex Mono, Cascadia Mono, Consolas, monospace" font-size="12" text-anchor="middle" stroke="none">8.6</text></g>
+<path d="M423.2 382.3L423.2 437.1" stroke-opacity=".7"/>
+<path d="M449.0 420.7L449.0 452.0" stroke-opacity=".7"/>
+<path d="M423.2 432.1L449.0 447.0"/>
+<path d="M423.2 432.1L428.7 438.5L431.5 433.7Z" stroke="none"/>
+<path d="M449.0 447.0L440.6 445.4L443.4 440.6Z" stroke="none"/>
+<g transform="translate(436.1 439.5) rotate(30.0)"><rect x="-19.6" y="-8" width="39.2" height="16" fill="#1b6678" stroke="none"/><text y="4.3" font-family="IBM Plex Mono, Cascadia Mono, Consolas, monospace" font-size="12" text-anchor="middle" stroke="none">2.54</text></g>
+</g>
+<g fill="#eefafc">
+<polyline points="436.1,109.9 206.0,109.9 189.0,109.9" fill="none" stroke="#eefafc" stroke-width="1" stroke-dasharray="4 3" stroke-opacity=".85"/>
+<circle cx="436.1" cy="109.9" r="2.6"/>
+<text x="182.0" y="114.4" font-family="IBM Plex Mono, Cascadia Mono, Consolas, monospace" font-size="13" font-weight="500" letter-spacing=".5" text-anchor="end">DOME LENS</text>
+<text x="182.0" y="129.4" font-family="IBM Plex Mono, Cascadia Mono, Consolas, monospace" font-size="11" fill-opacity=".72" text-anchor="end">SPREADS THE LIGHT</text>
+<polyline points="422.9,140.9 206.0,154.9 189.0,154.9" fill="none" stroke="#eefafc" stroke-width="1" stroke-dasharray="4 3" stroke-opacity=".85"/>
+<circle cx="422.9" cy="140.9" r="2.6"/>
+<text x="182.0" y="159.4" font-family="IBM Plex Mono, Cascadia Mono, Consolas, monospace" font-size="13" font-weight="500" letter-spacing=".5" text-anchor="end">ANVIL</text>
+<text x="182.0" y="174.4" font-family="IBM Plex Mono, Cascadia Mono, Consolas, monospace" font-size="11" fill-opacity=".72" text-anchor="end">CATHODE (−), INSIDE</text>
+<polyline points="401.0,189.3 206.0,199.9 189.0,199.9" fill="none" stroke="#eefafc" stroke-width="1" stroke-dasharray="4 3" stroke-opacity=".85"/>
+<circle cx="401.0" cy="189.3" r="2.6"/>
+<text x="182.0" y="204.4" font-family="IBM Plex Mono, Cascadia Mono, Consolas, monospace" font-size="13" font-weight="500" letter-spacing=".5" text-anchor="end">FLAT ON THE RIM</text>
+<text x="182.0" y="219.4" font-family="IBM Plex Mono, Cascadia Mono, Consolas, monospace" font-size="11" fill-opacity=".72" text-anchor="end">CATHODE SIDE</text>
+<polyline points="423.2,355.8 206.0,355.8 189.0,355.8" fill="none" stroke="#eefafc" stroke-width="1" stroke-dasharray="4 3" stroke-opacity=".85"/>
+<circle cx="423.2" cy="355.8" r="2.6"/>
+<text x="182.0" y="360.3" font-family="IBM Plex Mono, Cascadia Mono, Consolas, monospace" font-size="13" font-weight="500" letter-spacing=".5" text-anchor="end">SHORTER LEG</text>
+<text x="182.0" y="375.3" font-family="IBM Plex Mono, Cascadia Mono, Consolas, monospace" font-size="11" fill-opacity=".72" text-anchor="end">CATHODE (−), TO GND</text>
+<polyline points="449.0,166.6 594.0,166.6 611.0,166.6" fill="none" stroke="#eefafc" stroke-width="1" stroke-dasharray="4 3" stroke-opacity=".85"/>
+<circle cx="449.0" cy="166.6" r="2.6"/>
+<text x="618.0" y="171.1" font-family="IBM Plex Mono, Cascadia Mono, Consolas, monospace" font-size="13" font-weight="500" letter-spacing=".5" text-anchor="start">POST</text>
+<text x="618.0" y="186.1" font-family="IBM Plex Mono, Cascadia Mono, Consolas, monospace" font-size="11" fill-opacity=".72" text-anchor="start">ANODE (+), INSIDE</text>
+<polyline points="449.0,400.1 594.0,400.1 611.0,400.1" fill="none" stroke="#eefafc" stroke-width="1" stroke-dasharray="4 3" stroke-opacity=".85"/>
+<circle cx="449.0" cy="400.1" r="2.6"/>
+<text x="618.0" y="404.6" font-family="IBM Plex Mono, Cascadia Mono, Consolas, monospace" font-size="13" font-weight="500" letter-spacing=".5" text-anchor="start">LONGER LEG</text>
+<text x="618.0" y="419.6" font-family="IBM Plex Mono, Cascadia Mono, Consolas, monospace" font-size="11" fill-opacity=".72" text-anchor="start">ANODE (+), VIA 220 Ω</text>
+</g>
+<g fill="#eefafc">
+<rect x="496.5" y="506.5" width="284" height="74" fill="#1b6678" stroke="#eefafc" stroke-opacity=".7"/>
+<text x="508" y="531" font-family="Outfit, system-ui, Segoe UI, sans-serif" font-size="19" font-weight="600" letter-spacing=".3">5 MM LED</text>
+<text x="508" y="549" font-family="IBM Plex Mono, Cascadia Mono, Consolas, monospace" font-size="10.5" fill-opacity=".8">CLEAR LENS · 20 MA MAX · 220 Ω IN SERIES</text>
+<path d="M496 559.5H780" stroke="#eefafc" stroke-opacity=".5"/>
+<text x="508" y="573" font-family="IBM Plex Mono, Cascadia Mono, Consolas, monospace" font-size="9.5" fill-opacity=".65" letter-spacing=".4">ROBOTIC ARM · SIZES IN MM</text>
+<text x="768" y="573" font-family="IBM Plex Mono, Cascadia Mono, Consolas, monospace" font-size="9.5" fill-opacity=".65" letter-spacing=".4" text-anchor="end">SHEET 08 / 12</text>
+</g>
+</svg>

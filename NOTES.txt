@@ -441,3 +441,69 @@ time capture. parts/ and build/ hold square thumbnails of the site's photos. Non
 part of the website.
 
 Try it 2.2 on phones (2026-12-12): the chain drawing no longer scrolls sideways. On screens 720 px or narrower, site.js cuts it into three panels stacked top to bottom (controls + Leonardo; wire, sender and WiFi; servo board and motors) with a blue line between them saying how the message travels. The first panel is not moved, so its dials still work by touch; widening the window puts the one-row drawing back. Labels are 12 px in the drawing (11 px where they sit close to a part: the PC line, Servo 2, the WiFi label). style.css?v=23, site.js?v=12.
+
+Part blueprints (2026-12-13). Opening a part on the Parts page (components.html #parts) shows a
+blueprint of it to the right of the photo; on a phone the blueprint sits under the photo. Each
+part figure names its drawing with data-blueprint="blueprints/<part>.svg"; the lightbox in
+site.js fetches the SVG once and puts it in inline, so its labels use the page's own Outfit and
+IBM Plex Mono. The twelve drawings are isometric line art on blueprint teal, drawn by
+tools/blueprints/gen_blueprints.py (no drawing library: boxes, cylinders, prisms and rods in
+millimetres, projected and sorted back to front, then the labels, dimension lines and title
+block). They are drawn for this site, not copied from the web. Sizes come from:
+  Arduino Leonardo 68.6 x 53.3 mm, ATmega32U4 at 16 MHz, D0-D13 with 7 PWM, A0-A5: Arduino's
+    Leonardo page and distributor listings (Mouser, Pololu, Little Bird).
+  Wemos D1 mini 34.2 x 25.6 mm, ESP8266 (ESP-12F), 4 MB flash, A0 up to 3.2 V:
+    wemos-docs.readthedocs.io (d1_mini). The drawing has USB-C like the boards used here.
+  SG90 22.2 x 11.8 x 22.7 mm, tabs 32.2 mm, 9 g, 1.8 kg-cm at 4.8 V: the Tower Pro SG90 datasheet.
+  28BYJ-48 body 28 mm across, ears 35 mm apart, 5 mm flatted shaft 8 mm off centre, 64:1 gears;
+    ULN2003 board about 35 x 32 mm: Botland, ProtoSupplies and Olimex listings.
+  Potentiometer B10K, 16 mm body, M7 bushing, 6 mm split knurled shaft 15 mm, legs 5 mm apart.
+  Joystick HW-504 (KY-023) 34 x 26 mm board, pins GND +5V VRx VRy SW.
+  Push button: 12 x 12 mm tactile switch, legs 12.5 x 5 mm, round cap.
+  5 mm LED: 5 mm body, 5.8 mm rim with the flat on the cathode side, 8.6 mm tall, legs 2.54 mm
+    apart (Kingbright 5 mm LED drawings).
+  Resistor 1/4 W: body 6.3 mm long, 2.5 mm across; legs bent to 10.16 mm (4 holes).
+  Electrolytic capacitor 1000 uF 10 V: 10 x 16 mm can, legs 5 mm apart.
+  SunFounder BreadVolt 52 x 32 x 24 mm, USB-C in, USB-A 5 V out, 5 V 1.5 A and 3.3 V 1 A,
+    jumpers J2 and J3 pick 3V3, OFF or 5V per side, 14500 cell 3.7 V 500 mAh:
+    docs.sunfounder.com/projects/breadvolt.
+  Breadboard 830 points 165.1 x 54.6 x 8.5 mm, 63 rows, 2.54 mm pitch: BusBoard BB830 (DigiKey).
+To change a drawing, edit its function in gen_blueprints.py and run it again. style.css?v=24,
+site.js?v=14 (photo left, blueprint right since the same day).
+
+Changed 13 December 2026: the arm's cut-out in the opening film is cleaner, above all round the
+claw. The servo cable on the left is a solid wire again (the old build faded out the whole left edge
+of the picture, so the cable looked like a blurry smear); only the floor line still fades into the
+shadow. The cut-out is now checked against the empty wall: the phone did not move, so the wall
+behind the arm was rebuilt from the frames where the arm was not covering it, matched to each
+frame's light, and whatever still looks like that wall is cut away. Round the claw:
+- Inside the claw the AI cut-out is kept and only its outline is refined, so the metal fingers do
+  not get holes.
+- The wall seen through the loop of the claw is cut out only where it is plainly wall (8.4-11.36 s,
+  and 15.4 s to the end over the box), and also where the AI left no hole to start from (15.5-15.9 s).
+- Holes near the claw whose colour is far from the wall's are filled back in: the beige wrist tape
+  at 8.7 s, the candy wrapper at 8.9 s.
+- The edges of those cuts get the same edge pass as the rest, so no light outline is left.
+Only the real footage is used. tools\reel\hero\keyplate.py and vidfilm9.py (specs land9.json,
+port9.json, build10.sh, notes in PROGRESS.txt). The build inputs (the source clip, the AI cut-out,
+the empty-wall image) are kept outside the repository in C:\Users\marcc\servobot-site-work\hero,
+with the ?v=13 films in old_v13. Same four files and sizes as before, now asked for with ?v=14.
+
+Changed 13 December 2026, evening (user, three screenshots of the claw: "these 3 pls fix"): more wall cut out
+round the claw.
+- 4.1 s, the open claw reaching for the candy: the wedge of wall between the left finger and the middle rod
+  was kept as if it were metal. Up to 5.05 s, and from 11.7 to 15.4 s, the wall seen through the jaw is now
+  cut too, but only the soft cut round the jaw and the enclosed wall pieces in its box (protect.allow_linked):
+  the white servo horn and the polished face of the left finger mirror the wall, and a wider cut punched holes
+  in them (and in the candy at 8.3 s), so everywhere else the claw stays as the matte had it.
+- 14.3 s, the claw carrying the candy over the box: the whitish wall seen through the claw beside the candy is
+  cut. The pinkish patch left of the claw is the beige masking tape on the forearm (it moves with the arm), so
+  it stays.
+- 17.9 s to the end, the claw over the box: the strip of wall under the ring, just above the box's top edge,
+  is cut. The empty-wall picture has no wall there (the turning base box covered it earlier), so the wall is
+  taken from round about; the thinnest part of the strip is cut by how far it rises above the darker ring and
+  box just above and below it.
+keyplate.py: soft_grow takes a list of settings, each with its own times and box; new thin_gap step; new
+protect.allow_linked windows.
+vidfilm9.py: DBG_FRAME takes a list ("99,343,454") and DBG_OUT a pattern with %d, so test frames come out in one
+quick pass. Specs land9.json and port9.json. The four film files are asked for with ?v=15.

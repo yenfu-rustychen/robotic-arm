@@ -72,14 +72,33 @@
   box.hidden = true;
   box.setAttribute("role", "dialog");
   box.setAttribute("aria-label", "Photo");
-  box.innerHTML = '<figure><img alt=""><figcaption></figcaption></figure>' +
+  box.innerHTML = '<figure><img alt=""><div class="bp"></div><figcaption></figcaption></figure>' +
     '<button type="button" class="step prev" aria-label="Previous photo">\u2039</button>' +
     '<button type="button" class="step next" aria-label="Next photo">\u203a</button>' +
     '<button type="button" class="close" aria-label="Close">\u00d7</button>';
   document.body.appendChild(box);
   box.classList.toggle("single", links.length < 2);
   var img = box.querySelector("img"), cap = box.querySelector("figcaption"), closeBtn = box.querySelector(".close"), figEl = box.querySelector("figure");
+  var bpEl = box.querySelector(".bp"), bpCache = {};
   var opener = null, closing = 0, cur = -1, sliding = 0;
+  // A part's figure names its blueprint (data-blueprint): it opens on the right of the photo. The drawing goes in
+  // as inline SVG so its labels use the page's own fonts; each file is fetched once.
+  function bpUrl(a) { var f = a && a.closest("figure"); return f ? f.getAttribute("data-blueprint") : null; }
+  function getBp(url, done) {
+    if (bpCache[url]) return done(bpCache[url]);
+    fetch(url).then(function (r) { return r.ok ? r.text() : Promise.reject(r.status); })
+      .then(function (t) { bpCache[url] = t; done(t); }, function () { done('<img src="' + url + '" alt="">'); });
+  }
+  function blueprint(a) {
+    var url = bpUrl(a);
+    figEl.classList.toggle("has-bp", !!url);
+    bpEl.innerHTML = url && bpCache[url] ? bpCache[url] : "";
+    if (url && !bpCache[url]) getBp(url, function (t) { if (opener === a) bpEl.innerHTML = t; });
+    [links[(cur + 1) % links.length], links[(cur - 1 + links.length) % links.length]].forEach(function (n) {   // the neighbours, ready for a step
+      var u = bpUrl(n);
+      if (u && !bpCache[u]) getBp(u, function () {});
+    });
+  }
   function fill(a) {
     var fig = a.closest("figure"), c = fig && fig.querySelector("figcaption"), thumb = a.querySelector("img");
     img.src = a.href;
@@ -87,6 +106,7 @@
     var body = c && c.querySelector(".eyebrow") ? c.querySelector("p:not(.eyebrow)") : c;   // a tile caption: the sentence, not the eyebrow
     cap.innerHTML = body ? body.innerHTML : "";   // the page's own caption, parts and all: name, price, count, what it does, credit
     opener = a; cur = links.indexOf(a);
+    blueprint(a);
     // The photo grows out of (and shrinks back into) the thumbnail it belongs to.
     var tr = a.getBoundingClientRect(), fr = figEl.getBoundingClientRect();
     figEl.style.transformOrigin = (tr.left + tr.width / 2 - fr.left) + "px " + (tr.top + tr.height / 2 - fr.top) + "px";

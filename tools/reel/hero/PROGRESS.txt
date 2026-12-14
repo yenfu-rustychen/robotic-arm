@@ -1,0 +1,78 @@
+HERO FILM CLAW CLEAN-UP: FINISHED 2026-12-13
+============================================
+
+Installed 2026-12-13: pass "i" renders, looped by SKIP_RENDER=1 bash build10.sh, copied to
+video/arm-film*.mp4/.jpg; index.html asks for them with ?v=14. Checked on contact sheets
+(review_i), on the encoded files and headless over localhost:8080 (desktop and phone both play).
+The ?v=13 films are backed up in C:\Users\marcc\servobot-site-work\hero\old_v13.
+Step 2 (light line at 15.8 s) was fixed by giving the soft cut the edge pass (hard2 in keyplate.py).
+Left as they are: the pale strip under the claw's curve at 17.5-19.8 s (inside of the box),
+tiny flecks under the gripper block at 10.3-10.8 s, the green LED glow.
+
+Second round, 2026-12-13 evening (user sent three screenshots: 4.1 s open claw, 14.3 s carrying the candy,
+18.9 s over the box). Installed as ?v=15. What changed:
+- protect.allow stays [[8.4, 11.36], [15.4, 19.92]]. New protect.allow_linked [[0, 5.05], [11.7, 15.4]]: there only the
+  soft cut and the enclosed pieces it touches or that lie in a soft_grow box lift the protection. A first render
+  with plain allow over [0, 11.36] and [11.7, 19.92] holed the white servo horn (2.0 s, 11.8-13.5 s), the candy
+  (8.3 s) and the polished left finger (5.2-5.4 s).
+- soft_grow is a list:
+  A: the loop over the box, 15.4 s on, as before.
+  B: the open jaw, 0-5.05 s, box [-180, -20, 40, 150]. Past 5.05 s the finger's polished face turns to the camera.
+  C: the carry, 11.7-15.4 s, box [-270, -40, 60, 150].
+  D: the gap under the ring, 17.8 s on, box [-75, 67, 15, 95]. No texture limit; self_seed area 40, dd 30.
+- New thin_gap step (17.8 s on, box [-68, 67, 15, 95]): it cuts the thinnest part of the strip under the ring by
+  how far it rises above the ring and box (a vertical opening, 11 px).
+- Tested on 21 frames dumped in one pass (DBG_FRAME list). Tools: the scratchpad's fix3/bench.py (old vs new spec),
+  sgdebug.py (what soft_grow sees), plate_look.py.
+- A wider D box cut the right side of the polished ring at 16.7-18.9 s. Keep D tight and starting at 17.8 s.
+- The pinkish patch left of the claw at 14.3 s is beige tape on the forearm (it moves with the arm); leave it.
+
+The notes below are the record from the pause.
+
+Where it stands
+- The site still plays the old film (index.html loads video/arm-film*.mp4 at ?v=13). Nothing new is installed yet.
+- Code: keyplate.py and vidfilm9.py in this folder hold all the work so far.
+  * The claw is protected: the cut-out keeps the AI matte inside the claw, so only its outline gets refined.
+  * Loop cuts are allowed only in set windows: 8.4-11.36 s, and 15.4-19.92 s over the box.
+  * soft_grow uses a local wall estimate where the plate never saw the wall, plus a "self_seed" option.
+    It cuts the loop at 15.5-15.9 s, where the AI matte left no hole to start from.
+  * New fill_holes option refills holes near the claw whose colour is far from the wall's:
+    the beige wrist tape at 8.7 s, the candy wrapper at 8.9 s, the blurred finger at 11.5 s.
+- Specs land9.json / port9.json carry these settings. They were tested on single frames only and not yet rendered.
+- Last full render ("pass g", before the three fixes above) is saved as
+  C:\Users\marcc\servobot-site-work\hero\armvid\land9_24_passg.mp4 and port9_24_passg.mp4.
+
+Inputs (copied out of the temp build folder)
+- C:\Users\marcc\servobot-site-work\hero\armvid holds:
+  * arm_crop3.mp4 (the source)
+  * arm_cut3.webm (the AI matte)
+  * hf_cut3.mp4
+  * the stills: candy_cut.png, stack2_clean.png
+  * plate\plate.npy and plate_n.npy
+  * the specs
+- The Python packages are listed in requirements.txt.
+- The scripts run from a folder that contains armvid\ and copies of keyplate.py, vidfilm9.py and their imports.
+  build10.sh cds into the old temp folder. If that folder is gone, change its path to the work folder.
+- scripts\zoom.py <frame> <out.jpg> X0 Y0 X1 Y1: six-panel close-up of one frame.
+  It needs armvid\dbg_<frame>.npz first:
+  DBG_FRAME=<f> DBG_OUT=armvid/dbg_<f>.npz python vidfilm9.py armvid/dbg_land.json
+- scripts\holes.py <frames...> lists the holes left near the claw, with their colour stats.
+
+Next steps
+1. DONE 2026-12-13 (resumed): fill_holes now runs after the grow limit and uses "solid": 0.9 with "max_area": 1200.
+   The tape (f208) and candy (f213) are clean with no hairlines. Frames 128, 252 and 444 show no regressions.
+   Full renders "pass h" (both films) are logged in armvid/audit/land9h.log and port9h.log.
+2. 15.8 s: a faint light line along the top edge of the new loop cut (under the gripper block). Check it at film size.
+3. Leave alone:
+   * The pale strip under the claw's curve at 17.5-19.8 s does not match the wall (drgb high).
+     It is likely the inside of the open box, so it stays.
+   * The tiny wall flecks under the gripper block at 10.3-10.8 s are below the enclosed-cut size. Minor.
+4. Render both films. Then run claw_review.py with CLAW_ZOOM=2 over 8-11.8 s and 15.4-20 s, every 4th frame,
+   plus 11.2-11.7 s every frame.
+5. SKIP_RENDER=1 bash build10.sh, then install the out11 files.
+   Bump index.html to ?v=14. Check over localhost:8080. Add a NOTES.txt entry.
+
+Install note (19:22): the final render changed three source frames on their own (286, 326; the phone film also 305),
+one of them a hole in the right finger at 11.9 s. Those frames were copied back from the ?v=14 render (land9_24_passi /
+port9_24_passi) before the loop encode, so nothing blinks. Unspliced pass k renders: armvid/land9_24_passk.mp4, port9_24_passk.mp4.
+If you re-render, splice the same frames again or check them. ?v=14 films backed up in servobot-site-work/hero/old_v14.

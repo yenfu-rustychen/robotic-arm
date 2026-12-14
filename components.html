@@ -14,7 +14,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <script>try{var t=localStorage.getItem("servobot-theme-2");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="style.css?v=23">
+<link rel="stylesheet" href="style.css?v=24">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 </head>
 <body>
@@ -47,53 +47,53 @@
 <section id="parts">
 <p class="eyebrow">3.1 · Parts</p>
 <h2>Parts list</h2>
-<p class="prose">Everything on the bench, one photo each. Click a photo to see it full size.</p>
+<p class="prose">Everything on the bench, one photo each. Click a photo to see it full size, next to a blueprint of the part.</p>
 <div class="gallery parts">
-<figure>
+<figure data-blueprint="blueprints/leonardo.svg">
 <a href="photos/2026-12-06-leonardo.jpg"><img src="photos/2026-12-06-leonardo.jpg" srcset="photos/2026-12-06-leonardo.jpg 1050w, photos/small/2026-12-06-leonardo.jpg 700w" sizes="(max-width: 600px) 100vw, 260px" width="1050" height="1400" alt="The Arduino Leonardo with jumper wires in its pin headers, a D1 mini below it" loading="lazy" style="object-position:50% 40%"></a>
 <figcaption><b>Arduino Leonardo</b> <span class="price">about $25</span> <span class="qty">×1</span> <span class="what">The controller. Reads the controls and writes one text line per update.</span></figcaption>
 </figure>
-<figure>
+<figure data-blueprint="blueprints/d1-mini.svg">
 <a href="photos/2026-12-06-d1-mini.jpg?v=2"><img src="photos/2026-12-06-d1-mini.jpg?v=2" srcset="photos/2026-12-06-d1-mini.jpg?v=2 1400w, photos/small/2026-12-06-d1-mini.jpg?v=2 700w" sizes="(max-width: 600px) 100vw, 260px" width="1400" height="1050" alt="A Wemos D1 mini board, its ESP8266 can and antenna on top" loading="lazy"></a>
 <figcaption><b>Wemos D1 mini</b> <span class="price">about $5 each</span> <span class="qty">×2</span> <span class="what">Small ESP8266 WiFi boards that run at 3.3 V. One is the sender, one is the servo board.</span></figcaption>
 </figure>
-<figure>
+<figure data-blueprint="blueprints/sg90.svg">
 <a href="photos/2026-11-08-sg90-servo.jpg"><img src="photos/2026-11-08-sg90-servo.jpg" srcset="photos/2026-11-08-sg90-servo.jpg 1050w, photos/small/2026-11-08-sg90-servo.jpg 700w" sizes="(max-width: 600px) 100vw, 260px" width="1050" height="1400" alt="A blue Tower Pro SG90 micro servo with a white horn fitted" loading="lazy" style="object-position:50% 45%"></a>
 <figcaption><b>Tower Pro SG90 micro servo</b> <span class="price">about $3 each</span> <span class="qty">×2</span> <span class="what">9 g servos, 0° to 180°, set by the width of a pulse.</span></figcaption>
 </figure>
-<figure>
+<figure data-blueprint="blueprints/28byj-48.svg">
 <a href="photos/2026-12-06-stepper-and-driver.jpg?v=2"><img src="photos/2026-12-06-stepper-and-driver.jpg?v=2" srcset="photos/2026-12-06-stepper-and-driver.jpg?v=2 1400w, photos/small/2026-12-06-stepper-and-driver.jpg?v=2 700w" sizes="(max-width: 600px) 100vw, 260px" width="1400" height="1050" alt="The 28BYJ-48 stepper motor plugged into its ULN2003 driver board" loading="lazy"></a>
 <figcaption><b>28BYJ-48 stepper with ULN2003 driver</b> <span class="price">about $4 the pair</span> <span class="qty">×1</span> <span class="what">5 V geared stepper, 4096 half-steps per turn. The driver switches its four coils.</span></figcaption>
 </figure>
-<figure>
+<figure data-blueprint="blueprints/potentiometer.svg">
 <a href="photos/2026-12-06-potentiometer.jpg?v=2"><img src="photos/2026-12-06-potentiometer.jpg?v=2" srcset="photos/2026-12-06-potentiometer.jpg?v=2 1400w, photos/small/2026-12-06-potentiometer.jpg?v=2 700w" sizes="(max-width: 600px) 100vw, 260px" width="1400" height="1050" alt="A rotary potentiometer with a splined shaft and three legs" loading="lazy"></a>
 <figcaption><b>Potentiometer (knob)</b> <span class="price">about $1 each</span> <span class="qty">×2</span> <span class="what">The middle leg gives 0 to 5 V, read as 0 to 1023.</span></figcaption>
 </figure>
-<figure>
+<figure data-blueprint="blueprints/joystick.svg">
 <a href="photos/2026-12-06-joystick.jpg?v=2"><img src="photos/2026-12-06-joystick.jpg?v=2" srcset="photos/2026-12-06-joystick.jpg?v=2 1400w, photos/small/2026-12-06-joystick.jpg?v=2 700w" sizes="(max-width: 600px) 100vw, 260px" width="1400" height="1050" alt="An HW-504 joystick module with its five-pin header" loading="lazy"></a>
 <figcaption><b>Joystick module</b> <span class="price">about $3</span> <span class="qty">×1</span> <span class="what">Two potentiometers with return springs. The click switch isn’t used.</span></figcaption>
 </figure>
-<figure>
+<figure data-blueprint="blueprints/push-button.svg">
 <a href="photos/2026-12-06-push-button.jpg?v=2"><img src="photos/2026-12-06-push-button.jpg?v=2" srcset="photos/2026-12-06-push-button.jpg?v=2 1400w, photos/small/2026-12-06-push-button.jpg?v=2 700w" sizes="(max-width: 600px) 100vw, 260px" width="1400" height="1050" alt="A yellow-capped push button" loading="lazy"></a>
 <figcaption><b>Push button</b> <span class="price">under $1</span> <span class="qty">×1</span> <span class="what">Moves servo 1 while held.</span></figcaption>
 </figure>
-<figure>
+<figure data-blueprint="blueprints/led.svg">
 <a href="photos/2026-12-06-led.jpg?v=2"><img src="photos/2026-12-06-led.jpg?v=2" srcset="photos/2026-12-06-led.jpg?v=2 1400w, photos/small/2026-12-06-led.jpg?v=2 700w" sizes="(max-width: 600px) 100vw, 260px" width="1400" height="1050" alt="A clear 5 mm LED" loading="lazy"></a>
 <figcaption><b>LEDs with 220 Ω resistors</b> <span class="price">about $1 for all four</span> <span class="qty">×4</span> <span class="what">One per control. The resistor limits the current.</span></figcaption>
 </figure>
-<figure>
+<figure data-blueprint="blueprints/resistor.svg">
 <a href="photos/2026-12-06-resistor.jpg?v=2"><img src="photos/2026-12-06-resistor.jpg?v=2" srcset="photos/2026-12-06-resistor.jpg?v=2 1400w, photos/small/2026-12-06-resistor.jpg?v=2 700w" sizes="(max-width: 600px) 100vw, 260px" width="1400" height="1050" alt="An axial resistor with colour bands" loading="lazy"></a>
 <figcaption><b>Resistors, all the same value (220 Ω to 10 kΩ)</b> <span class="price">under $1</span> <span class="qty">×3</span> <span class="what">The divider that drops 5 V to 3.3 V for the sender.</span></figcaption>
 </figure>
-<figure>
+<figure data-blueprint="blueprints/capacitor.svg">
 <a href="photos/commons-capacitors.jpg"><img src="photos/commons-capacitors.jpg" srcset="photos/commons-capacitors.jpg 1158w, photos/small/commons-capacitors.jpg 700w" sizes="(max-width: 600px) 100vw, 260px" width="1158" height="674" alt="Electrolytic capacitors of different sizes, including blue 1000 µF radial ones" loading="lazy" style="object-position:55% 50%"></a>
 <figcaption><b>Capacitor, 470 to 1000 µF, 10 V or more</b> <span class="price">about $1</span> <span class="qty">×1 or 2</span> <span class="what">Across a board’s 5V and G to cover current spikes.</span> <span class="credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Electrolytic_capacitors-P1090328.JPG">Elcap</a>, Wikimedia Commons, CC0</span></figcaption>
 </figure>
-<figure>
+<figure data-blueprint="blueprints/breadvolt.svg">
 <a href="photos/2026-12-06-breadvolt-jumpers.jpg"><img src="photos/2026-12-06-breadvolt-jumpers.jpg" srcset="photos/2026-12-06-breadvolt-jumpers.jpg 1050w, photos/small/2026-12-06-breadvolt-jumpers.jpg 700w" sizes="(max-width: 600px) 100vw, 260px" width="1050" height="1400" alt="The BreadVolt module clipped on the breadboard, with its OFF/ON switch and the two yellow rail jumpers" loading="lazy" style="object-position:50% 42%"></a>
 <figcaption><b>SunFounder BreadVolt power supply</b> <span class="price">$10</span> <span class="qty">×1</span> <span class="what">Clips onto the breadboard. Its 5 V rail powers the stepper driver.</span></figcaption>
 </figure>
-<figure>
+<figure data-blueprint="blueprints/breadboard.svg">
 <a href="photos/2026-12-06-breadboard.jpg?v=2"><img src="photos/2026-12-06-breadboard.jpg?v=2" srcset="photos/2026-12-06-breadboard.jpg?v=2 1400w, photos/small/2026-12-06-breadboard.jpg?v=2 700w" sizes="(max-width: 600px) 100vw, 260px" width="1400" height="1050" alt="The breadboard, with the Leonardo clipped beside it" loading="lazy"></a>
 <figcaption><b>Breadboard, jumper wires, USB-A to C cables, a phone charger</b> <span class="price">about $15</span> <span class="what">The charger runs the Leonardo and, through it, the sender.</span></figcaption>
 </figure>
@@ -1331,6 +1331,6 @@ void loop() {
 <p>Text, diagrams and photos: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The code: <a href="https://opensource.org/license/mit">MIT</a>.</p>
 </footer>
 
-<script src="site.js?v=12"></script>
+<script src="site.js?v=14"></script>
 </body>
 </html>

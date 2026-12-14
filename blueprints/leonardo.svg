@@ -1,0 +1,162 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Blueprint of the Arduino Leonardo, sizes in millimetres">
+<rect width="800" height="600" fill="#1b6678"/>
+<g stroke="#eefafc" stroke-width="1"><path d="M20 10V590" stroke-opacity=".055"/><path d="M40 10V590" stroke-opacity=".055"/><path d="M60 10V590" stroke-opacity=".055"/><path d="M80 10V590" stroke-opacity=".055"/><path d="M100 10V590" stroke-opacity=".12"/><path d="M120 10V590" stroke-opacity=".055"/><path d="M140 10V590" stroke-opacity=".055"/><path d="M160 10V590" stroke-opacity=".055"/><path d="M180 10V590" stroke-opacity=".055"/><path d="M200 10V590" stroke-opacity=".12"/><path d="M220 10V590" stroke-opacity=".055"/><path d="M240 10V590" stroke-opacity=".055"/><path d="M260 10V590" stroke-opacity=".055"/><path d="M280 10V590" stroke-opacity=".055"/><path d="M300 10V590" stroke-opacity=".12"/><path d="M320 10V590" stroke-opacity=".055"/><path d="M340 10V590" stroke-opacity=".055"/><path d="M360 10V590" stroke-opacity=".055"/><path d="M380 10V590" stroke-opacity=".055"/><path d="M400 10V590" stroke-opacity=".12"/><path d="M420 10V590" stroke-opacity=".055"/><path d="M440 10V590" stroke-opacity=".055"/><path d="M460 10V590" stroke-opacity=".055"/><path d="M480 10V590" stroke-opacity=".055"/><path d="M500 10V590" stroke-opacity=".12"/><path d="M520 10V590" stroke-opacity=".055"/><path d="M540 10V590" stroke-opacity=".055"/><path d="M560 10V590" stroke-opacity=".055"/><path d="M580 10V590" stroke-opacity=".055"/><path d="M600 10V590" stroke-opacity=".12"/><path d="M620 10V590" stroke-opacity=".055"/><path d="M640 10V590" stroke-opacity=".055"/><path d="M660 10V590" stroke-opacity=".055"/><path d="M680 10V590" stroke-opacity=".055"/><path d="M700 10V590" stroke-opacity=".12"/><path d="M720 10V590" stroke-opacity=".055"/><path d="M740 10V590" stroke-opacity=".055"/><path d="M760 10V590" stroke-opacity=".055"/><path d="M780 10V590" stroke-opacity=".055"/><path d="M10 20H790" stroke-opacity=".055"/><path d="M10 40H790" stroke-opacity=".055"/><path d="M10 60H790" stroke-opacity=".055"/><path d="M10 80H790" stroke-opacity=".055"/><path d="M10 100H790" stroke-opacity=".12"/><path d="M10 120H790" stroke-opacity=".055"/><path d="M10 140H790" stroke-opacity=".055"/><path d="M10 160H790" stroke-opacity=".055"/><path d="M10 180H790" stroke-opacity=".055"/><path d="M10 200H790" stroke-opacity=".12"/><path d="M10 220H790" stroke-opacity=".055"/><path d="M10 240H790" stroke-opacity=".055"/><path d="M10 260H790" stroke-opacity=".055"/><path d="M10 280H790" stroke-opacity=".055"/><path d="M10 300H790" stroke-opacity=".12"/><path d="M10 320H790" stroke-opacity=".055"/><path d="M10 340H790" stroke-opacity=".055"/><path d="M10 360H790" stroke-opacity=".055"/><path d="M10 380H790" stroke-opacity=".055"/><path d="M10 400H790" stroke-opacity=".12"/><path d="M10 420H790" stroke-opacity=".055"/><path d="M10 440H790" stroke-opacity=".055"/><path d="M10 460H790" stroke-opacity=".055"/><path d="M10 480H790" stroke-opacity=".055"/><path d="M10 500H790" stroke-opacity=".12"/><path d="M10 520H790" stroke-opacity=".055"/><path d="M10 540H790" stroke-opacity=".055"/><path d="M10 560H790" stroke-opacity=".055"/><path d="M10 580H790" stroke-opacity=".055"/></g>
+<rect x="10.5" y="10.5" width="779" height="579" fill="none" stroke="#eefafc" stroke-opacity=".55"/>
+<g stroke="#eefafc" stroke-linejoin="round" stroke-linecap="round">
+<polygon points="210.3,253.5 440.8,386.6 440.8,380.4 210.3,247.3" fill="#296f80" stroke-width="1.20"/>
+<polygon points="620.0,283.2 440.8,386.6 440.8,380.4 620.0,276.9" fill="#175867" stroke-width="1.20"/>
+<polygon points="389.4,143.8 620.0,276.9 440.8,380.4 210.3,247.3" fill="#3d7d8c" stroke-width="1.20"/>
+<ellipse cx="402.2" cy="348.4" rx="9.03" ry="5.21" fill="#3d7d8c" stroke-width="0.80"/>
+<ellipse cx="402.2" cy="348.4" rx="7.61" ry="4.39" fill="#0e333c" stroke-width="0.80"/>
+<ellipse cx="560.2" cy="252.1" rx="9.03" ry="5.21" fill="#3d7d8c" stroke-width="0.80"/>
+<ellipse cx="560.2" cy="252.1" rx="7.61" ry="4.39" fill="#0e333c" stroke-width="0.80"/>
+<ellipse cx="244.2" cy="237.4" rx="9.03" ry="5.21" fill="#3d7d8c" stroke-width="0.80"/>
+<ellipse cx="244.2" cy="237.4" rx="7.61" ry="4.39" fill="#0e333c" stroke-width="0.80"/>
+<ellipse cx="338.0" cy="183.2" rx="9.03" ry="5.21" fill="#3d7d8c" stroke-width="0.80"/>
+<ellipse cx="338.0" cy="183.2" rx="7.61" ry="4.39" fill="#0e333c" stroke-width="0.80"/>
+<polygon points="390.6,157.9 458.9,197.3 458.9,164.3 390.6,124.9" fill="#15505e" stroke-width="1.20"/>
+<polygon points="467.5,192.4 458.9,197.3 458.9,164.3 467.5,159.4" fill="#124552" stroke-width="1.20"/>
+<polygon points="399.2,119.9 467.5,159.4 458.9,164.3 390.6,124.9" fill="#185a6a" stroke-width="1.20"/>
+<polygon points="399.2,123.1 402.2,124.9 399.2,126.6 396.1,124.9" fill="#0e333c" stroke-width="0.60"/>
+<polygon points="407.7,128.1 410.7,129.8 407.7,131.5 404.7,129.8" fill="#0e333c" stroke-width="0.60"/>
+<polygon points="416.2,133.0 419.3,134.7 416.2,136.5 413.2,134.7" fill="#0e333c" stroke-width="0.60"/>
+<polygon points="424.8,137.9 427.8,139.7 424.8,141.4 421.7,139.7" fill="#0e333c" stroke-width="0.60"/>
+<polygon points="433.3,142.8 436.3,144.6 433.3,146.3 430.3,144.6" fill="#0e333c" stroke-width="0.60"/>
+<polygon points="441.8,147.8 444.9,149.5 441.8,151.3 438.8,149.5" fill="#0e333c" stroke-width="0.60"/>
+<polygon points="450.4,152.7 453.4,154.4 450.4,156.2 447.4,154.4" fill="#0e333c" stroke-width="0.60"/>
+<polygon points="458.9,157.6 461.9,159.4 458.9,161.1 455.9,159.4" fill="#0e333c" stroke-width="0.60"/>
+<polygon points="464.9,200.8 550.3,250.0 550.3,217.1 464.9,167.8" fill="#15505e" stroke-width="1.20"/>
+<polygon points="558.8,245.1 550.3,250.0 550.3,217.1 558.8,212.1" fill="#124552" stroke-width="1.20"/>
+<polygon points="473.4,162.8 558.8,212.1 550.3,217.1 464.9,167.8" fill="#185a6a" stroke-width="1.20"/>
+<polygon points="473.4,166.0 476.5,167.8 473.4,169.5 470.4,167.8" fill="#0e333c" stroke-width="0.60"/>
+<polygon points="482.0,170.9 485.0,172.7 482.0,174.4 479.0,172.7" fill="#0e333c" stroke-width="0.60"/>
+<polygon points="490.5,175.9 493.5,177.6 490.5,179.4 487.5,177.6" fill="#0e333c" stroke-width="0.60"/>
+<polygon points="499.1,180.8 502.1,182.5 499.1,184.3 496.0,182.5" fill="#0e333c" stroke-width="0.60"/>
+<polygon points="507.6,185.7 510.6,187.5 507.6,189.2 504.6,187.5" fill="#0e333c" stroke-width="0.60"/>
+<polygon points="516.1,190.7 519.2,192.4 516.1,194.2 513.1,192.4" fill="#0e333c" stroke-width="0.60"/>
+<polygon points="524.7,195.6 527.7,197.3 524.7,199.1 521.6,197.3" fill="#0e333c" stroke-width="0.60"/>
+<polygon points="533.2,200.5 536.2,202.3 533.2,204.0 530.2,202.3" fill="#0e333c" stroke-width="0.60"/>
+<polygon points="541.7,205.4 544.8,207.2 541.7,208.9 538.7,207.2" fill="#0e333c" stroke-width="0.60"/>
+<polygon points="550.3,210.4 553.3,212.1 550.3,213.9 547.3,212.1" fill="#0e333c" stroke-width="0.60"/>
+<polygon points="295.9,205.6 313.0,215.4 313.0,205.7 295.9,195.9" fill="#15505e" stroke-width="1.20"/>
+<polygon points="338.6,200.6 313.0,215.4 313.0,205.7 338.6,190.9" fill="#124552" stroke-width="1.20"/>
+<polygon points="321.5,181.1 338.6,190.9 313.0,205.7 295.9,195.9" fill="#185a6a" stroke-width="1.20"/>
+<polyline points="321.5,186.0 321.5,163.5" fill="none" stroke-width="4.68"/><polyline points="321.5,186.0 321.5,163.5" fill="none" stroke="#397a8a" stroke-width="2.28"/>
+<polyline points="313.0,190.9 313.0,168.4" fill="none" stroke-width="4.68"/><polyline points="313.0,190.9 313.0,168.4" fill="none" stroke="#397a8a" stroke-width="2.28"/>
+<polyline points="304.4,195.9 304.4,173.4" fill="none" stroke-width="4.68"/><polyline points="304.4,195.9 304.4,173.4" fill="none" stroke="#397a8a" stroke-width="2.28"/>
+<polyline points="330.1,190.9 330.1,168.4" fill="none" stroke-width="4.68"/><polyline points="330.1,190.9 330.1,168.4" fill="none" stroke="#397a8a" stroke-width="2.28"/>
+<polyline points="321.5,195.9 321.5,173.4" fill="none" stroke-width="4.68"/><polyline points="321.5,195.9 321.5,173.4" fill="none" stroke="#397a8a" stroke-width="2.28"/>
+<polyline points="313.0,200.8 313.0,178.3" fill="none" stroke-width="4.68"/><polyline points="313.0,200.8 313.0,178.3" fill="none" stroke="#397a8a" stroke-width="2.28"/>
+<polygon points="225.2,252.6 276.5,282.1 276.5,249.2 225.2,219.6" fill="#15505e" stroke-width="1.20"/>
+<polygon points="285.0,277.2 276.5,282.1 276.5,249.2 285.0,244.2" fill="#124552" stroke-width="1.20"/>
+<polygon points="233.8,214.6 285.0,244.2 276.5,249.2 225.2,219.6" fill="#185a6a" stroke-width="1.20"/>
+<polygon points="233.8,217.8 236.8,219.6 233.8,221.3 230.8,219.6" fill="#0e333c" stroke-width="0.60"/>
+<polygon points="242.3,222.8 245.3,224.5 242.3,226.3 239.3,224.5" fill="#0e333c" stroke-width="0.60"/>
+<polygon points="250.9,227.7 253.9,229.4 250.9,231.2 247.8,229.4" fill="#0e333c" stroke-width="0.60"/>
+<polygon points="259.4,232.6 262.4,234.4 259.4,236.1 256.4,234.4" fill="#0e333c" stroke-width="0.60"/>
+<polygon points="267.9,237.5 271.0,239.3 267.9,241.0 264.9,239.3" fill="#0e333c" stroke-width="0.60"/>
+<polygon points="276.5,242.5 279.5,244.2 276.5,246.0 273.4,244.2" fill="#0e333c" stroke-width="0.60"/>
+<polygon points="382.7,260.3 416.3,279.7 416.3,275.0 382.7,255.6" fill="#15505e" stroke-width="1.20"/>
+<polygon points="449.9,260.3 416.3,279.7 416.3,275.0 449.9,255.6" fill="#124552" stroke-width="1.20"/>
+<polygon points="416.3,236.2 449.9,255.6 416.3,275.0 382.7,255.6" fill="#185a6a" stroke-width="1.20"/>
+<text transform="matrix(3.3613 1.9407 -3.3613 1.9407 415.0 256.4)" font-family="IBM Plex Mono, Cascadia Mono, Consolas, monospace" font-size="1.30" font-weight="500" text-anchor="middle" fill="#eefafc" fill-opacity="0.80" stroke="none">ATMEGA32U4</text>
+<polyline points="386.6,260.2 383.2,264.4" fill="none" stroke-width="0.80"/>
+<polyline points="446.1,260.2 449.4,264.4" fill="none" stroke-width="0.80"/>
+<polyline points="389.2,261.7 385.9,266.0" fill="none" stroke-width="0.80"/>
+<polyline points="443.4,261.7 446.7,266.0" fill="none" stroke-width="0.80"/>
+<polyline points="391.9,263.3 388.6,267.5" fill="none" stroke-width="0.80"/>
+<polyline points="440.7,263.3 444.0,267.5" fill="none" stroke-width="0.80"/>
+<polyline points="394.6,264.8 391.3,269.1" fill="none" stroke-width="0.80"/>
+<polyline points="438.0,264.8 441.3,269.1" fill="none" stroke-width="0.80"/>
+<polyline points="397.3,266.4 393.9,270.6" fill="none" stroke-width="0.80"/>
+<polyline points="435.3,266.4 438.7,270.6" fill="none" stroke-width="0.80"/>
+<polyline points="400.0,267.9 396.6,272.2" fill="none" stroke-width="0.80"/>
+<polyline points="432.6,267.9 436.0,272.2" fill="none" stroke-width="0.80"/>
+<polyline points="402.7,269.5 399.3,273.7" fill="none" stroke-width="0.80"/>
+<polyline points="429.9,269.5 433.3,273.7" fill="none" stroke-width="0.80"/>
+<polyline points="405.4,271.0 402.0,275.3" fill="none" stroke-width="0.80"/>
+<polyline points="427.2,271.0 430.6,275.3" fill="none" stroke-width="0.80"/>
+<polyline points="408.1,272.6 404.7,276.8" fill="none" stroke-width="0.80"/>
+<polyline points="424.5,272.6 427.9,276.8" fill="none" stroke-width="0.80"/>
+<polyline points="410.8,274.1 407.4,278.4" fill="none" stroke-width="0.80"/>
+<polyline points="421.8,274.1 425.2,278.4" fill="none" stroke-width="0.80"/>
+<polyline points="413.4,275.7 410.1,280.0" fill="none" stroke-width="0.80"/>
+<polyline points="419.2,275.7 422.5,280.0" fill="none" stroke-width="0.80"/>
+<polygon points="285.7,287.5 354.1,326.9 354.1,293.9 285.7,254.5" fill="#15505e" stroke-width="1.20"/>
+<polygon points="362.6,322.0 354.1,326.9 354.1,293.9 362.6,289.0" fill="#124552" stroke-width="1.20"/>
+<polygon points="294.3,249.6 362.6,289.0 354.1,293.9 285.7,254.5" fill="#185a6a" stroke-width="1.20"/>
+<polygon points="294.3,252.8 297.3,254.5 294.3,256.3 291.3,254.5" fill="#0e333c" stroke-width="0.60"/>
+<polygon points="302.8,257.7 305.8,259.4 302.8,261.2 299.8,259.4" fill="#0e333c" stroke-width="0.60"/>
+<polygon points="311.4,262.6 314.4,264.4 311.4,266.1 308.3,264.4" fill="#0e333c" stroke-width="0.60"/>
+<polygon points="319.9,267.6 322.9,269.3 319.9,271.0 316.9,269.3" fill="#0e333c" stroke-width="0.60"/>
+<polygon points="328.4,272.5 331.5,274.2 328.4,276.0 325.4,274.2" fill="#0e333c" stroke-width="0.60"/>
+<polygon points="337.0,277.4 340.0,279.2 337.0,280.9 333.9,279.2" fill="#0e333c" stroke-width="0.60"/>
+<polygon points="345.5,282.3 348.5,284.1 345.5,285.8 342.5,284.1" fill="#0e333c" stroke-width="0.60"/>
+<polygon points="354.1,287.3 357.1,289.0 354.1,290.8 351.0,289.0" fill="#0e333c" stroke-width="0.60"/>
+<polygon points="557.5,273.8 577.6,285.5 577.6,279.7 557.5,268.0" fill="#397a8a" stroke-width="1.20"/>
+<polygon points="591.1,277.7 577.6,285.5 577.6,279.7 591.1,271.9" fill="#1a6273" stroke-width="1.20"/>
+<polygon points="570.9,260.3 591.1,271.9 577.6,279.7 557.5,268.0" fill="#528b98" stroke-width="1.20"/>
+<polygon points="568.1,266.5 568.1,266.2 568.2,265.8 568.3,265.5 568.5,265.2 568.7,265.0 568.9,264.7 569.2,264.4 569.6,264.2 569.9,263.9 570.3,263.7 570.7,263.5 571.2,263.4 571.7,263.2 572.2,263.1 572.7,263.0 573.2,262.9 573.7,262.9 574.3,262.9 574.8,262.9 575.4,262.9 575.9,263.0 576.4,263.1 576.9,263.2 577.4,263.4 577.8,263.5 578.3,263.7 578.7,263.9 579.0,264.2 579.3,264.4 579.6,264.7 579.9,265.0 580.1,265.2 580.3,265.5 580.4,265.8 580.4,266.2 580.5,266.5 580.5,270.0 580.4,270.3 580.4,270.6 580.3,270.9 580.1,271.2 579.9,271.5 579.6,271.7 579.3,272.0 579.0,272.3 578.7,272.5 578.3,272.7 577.8,272.9 577.4,273.0 576.9,273.2 576.4,273.3 575.9,273.4 575.4,273.5 574.8,273.5 574.3,273.5 573.7,273.5 573.2,273.5 572.7,273.4 572.2,273.3 571.7,273.2 571.2,273.0 570.7,272.9 570.3,272.7 569.9,272.5 569.6,272.3 569.2,272.0 568.9,271.7 568.7,271.5 568.5,271.2 568.3,270.9 568.2,270.6 568.1,270.3 568.1,270.0" fill="#15505e" stroke-width="1.20"/>
+<polygon points="578.7,269.0 578.3,269.2 577.8,269.4 577.4,269.6 576.9,269.7 576.4,269.8 575.9,269.9 575.4,270.0 574.8,270.0 574.3,270.0 573.7,270.0 573.2,270.0 572.7,269.9 572.2,269.8 571.7,269.7 571.2,269.6 570.7,269.4 570.3,269.2 569.9,269.0 569.6,268.8 569.2,268.5 568.9,268.2 568.7,268.0 568.5,267.7 568.3,267.4 568.2,267.1 568.1,266.8 568.1,266.5 568.1,266.2 568.2,265.8 568.3,265.5 568.5,265.2 568.7,265.0 568.9,264.7 569.2,264.4 569.6,264.2 569.9,263.9 570.3,263.7 570.7,263.5 571.2,263.4 571.7,263.2 572.2,263.1 572.7,263.0 573.2,262.9 573.7,262.9 574.3,262.9 574.8,262.9 575.4,262.9 575.9,263.0 576.4,263.1 576.9,263.2 577.4,263.4 577.8,263.5 578.3,263.7 578.7,263.9 579.0,264.2 579.3,264.4 579.6,264.7 579.9,265.0 580.1,265.2 580.3,265.5 580.4,265.8 580.4,266.2 580.5,266.5 580.4,266.8 580.4,267.1 580.3,267.4 580.1,267.7 579.9,268.0 579.6,268.2 579.3,268.5 579.0,268.8" fill="#185a6a" stroke-width="1.20"/>
+<polygon points="531.9,312.3 548.7,322.0 548.7,311.9 531.9,302.2" fill="#397a8a" stroke-width="1.20"/>
+<polygon points="574.3,307.2 548.7,322.0 548.7,311.9 574.3,297.1" fill="#1a6273" stroke-width="1.20"/>
+<polygon points="557.5,287.4 574.3,297.1 548.7,311.9 531.9,302.2" fill="#528b98" stroke-width="1.20"/>
+<polygon points="570.9,306.8 552.1,317.7 552.1,312.3 570.9,301.4" fill="#0e333c" stroke-width="0.80"/>
+<polygon points="414.3,348.4 461.3,375.5 461.3,332.8 414.3,305.7" fill="#15505e" stroke-width="1.20"/>
+<polygon points="491.6,358.1 461.3,375.5 461.3,332.8 491.6,315.4" fill="#124552" stroke-width="1.20"/>
+<polygon points="444.5,288.2 491.6,315.4 461.3,332.8 414.3,305.7" fill="#185a6a" stroke-width="1.20"/>
+<polygon points="466.1,351.5 466.1,350.4 466.2,349.3 466.4,348.1 466.7,347.0 467.0,345.8 467.4,344.6 467.9,343.5 468.5,342.3 469.1,341.2 469.8,340.1 470.5,339.0 471.3,338.0 472.1,337.1 472.9,336.2 473.8,335.4 474.7,334.6 475.6,334.0 476.5,333.4 477.4,332.9 478.3,332.6 479.2,332.3 480.0,332.1 480.9,332.0 481.7,332.0 482.4,332.1 483.2,332.4 483.8,332.7 484.5,333.1 485.0,333.6 485.5,334.2 485.9,334.9 486.3,335.7 486.5,336.5 486.7,337.4 486.9,338.4 486.9,339.4 486.9,340.5 486.7,341.6 486.5,342.8 486.3,343.9 485.9,345.1 485.5,346.3 485.0,347.4 484.5,348.6 483.8,349.7 483.2,350.8 482.4,351.9 481.7,352.9 480.9,353.8 480.0,354.7 479.2,355.5 478.3,356.3 477.4,356.9 476.5,357.5 475.6,358.0 474.7,358.3 473.8,358.6 472.9,358.8 472.1,358.9 471.3,358.9 470.5,358.8 469.8,358.5 469.1,358.2 468.5,357.8 467.9,357.3 467.4,356.7 467.0,356.0 466.7,355.2 466.4,354.4 466.2,353.5 466.1,352.5" fill="#0e333c" stroke-width="0.90"/>
+<polygon points="473.1,347.4 473.1,347.0 473.2,346.7 473.2,346.3 473.3,345.9 473.4,345.6 473.6,345.2 473.7,344.8 473.9,344.4 474.1,344.1 474.3,343.7 474.5,343.4 474.8,343.1 475.1,342.8 475.3,342.5 475.6,342.2 475.9,342.0 476.2,341.8 476.5,341.6 476.8,341.4 477.1,341.3 477.3,341.2 477.6,341.1 477.9,341.1 478.2,341.1 478.4,341.2 478.6,341.2 478.8,341.3 479.0,341.5 479.2,341.6 479.4,341.8 479.5,342.0 479.6,342.3 479.7,342.6 479.8,342.9 479.8,343.2 479.8,343.5 479.8,343.9 479.8,344.2 479.7,344.6 479.6,345.0 479.5,345.3 479.4,345.7 479.2,346.1 479.0,346.5 478.8,346.8 478.6,347.2 478.4,347.5 478.2,347.8 477.9,348.1 477.6,348.4 477.3,348.7 477.1,348.9 476.8,349.1 476.5,349.3 476.2,349.5 475.9,349.6 475.6,349.7 475.3,349.8 475.1,349.8 474.8,349.8 474.5,349.7 474.3,349.7 474.1,349.6 473.9,349.4 473.7,349.3 473.6,349.1 473.4,348.8 473.3,348.6 473.2,348.3 473.2,348.0 473.1,347.7" fill="#528b98" stroke-width="0.80"/>
+</g>
+<g stroke="#eefafc" stroke-width="1" fill="#eefafc">
+<path d="M207.7 255.0L175.7 273.4" stroke-opacity=".7"/>
+<path d="M438.2 388.1L406.3 406.6" stroke-opacity=".7"/>
+<path d="M180.0 270.9L410.6 404.1"/>
+<path d="M180.0 270.9L185.5 277.4L188.3 272.5Z" stroke="none"/>
+<path d="M410.6 404.1L402.3 402.5L405.1 397.6Z" stroke="none"/>
+<g transform="translate(295.3 337.5) rotate(30.0)"><rect x="-19.6" y="-8" width="39.2" height="16" fill="#1b6678" stroke="none"/><text y="4.3" font-family="IBM Plex Mono, Cascadia Mono, Consolas, monospace" font-size="12" text-anchor="middle" stroke="none">68.6</text></g>
+<path d="M386.8 148.5L354.8 130.1" stroke-opacity=".7"/>
+<path d="M207.7 252.0L175.7 233.5" stroke-opacity=".7"/>
+<path d="M359.2 132.6L180.0 236.0"/>
+<path d="M359.2 132.6L350.8 134.1L353.6 139.0Z" stroke="none"/>
+<path d="M180.0 236.0L185.5 229.6L188.3 234.4Z" stroke="none"/>
+<g transform="translate(269.6 184.3) rotate(-30.0)"><rect x="-19.6" y="-8" width="39.2" height="16" fill="#1b6678" stroke="none"/><text y="4.3" font-family="IBM Plex Mono, Cascadia Mono, Consolas, monospace" font-size="12" text-anchor="middle" stroke="none">53.3</text></g>
+</g>
+<g fill="#eefafc">
+<polyline points="429.1,142.3 206.0,142.3 189.0,142.3" fill="none" stroke="#eefafc" stroke-width="1" stroke-dasharray="4 3" stroke-opacity=".85"/>
+<circle cx="429.1" cy="142.3" r="2.6"/>
+<text x="182.0" y="146.8" font-family="IBM Plex Mono, Cascadia Mono, Consolas, monospace" font-size="13" font-weight="500" letter-spacing=".5" text-anchor="end">DIGITAL PINS</text>
+<text x="182.0" y="161.8" font-family="IBM Plex Mono, Cascadia Mono, Consolas, monospace" font-size="11" fill-opacity=".72" text-anchor="end">D0–D13, 7 WITH PWM</text>
+<polyline points="254.3,231.5 206.0,231.5 189.0,231.5" fill="none" stroke="#eefafc" stroke-width="1" stroke-dasharray="4 3" stroke-opacity=".85"/>
+<circle cx="254.3" cy="231.5" r="2.6"/>
+<text x="182.0" y="236.0" font-family="IBM Plex Mono, Cascadia Mono, Consolas, monospace" font-size="13" font-weight="500" letter-spacing=".5" text-anchor="end">ANALOG IN</text>
+<text x="182.0" y="251.0" font-family="IBM Plex Mono, Cascadia Mono, Consolas, monospace" font-size="11" fill-opacity=".72" text-anchor="end">A0–A5</text>
+<polyline points="324.2,271.9 206.0,276.5 189.0,276.5" fill="none" stroke="#eefafc" stroke-width="1" stroke-dasharray="4 3" stroke-opacity=".85"/>
+<circle cx="324.2" cy="271.9" r="2.6"/>
+<text x="182.0" y="281.0" font-family="IBM Plex Mono, Cascadia Mono, Consolas, monospace" font-size="13" font-weight="500" letter-spacing=".5" text-anchor="end">POWER PINS</text>
+<text x="182.0" y="296.0" font-family="IBM Plex Mono, Cascadia Mono, Consolas, monospace" font-size="11" fill-opacity=".72" text-anchor="end">5V · 3.3V · GND · VIN</text>
+<polyline points="416.3,255.6 594.0,255.6 611.0,255.6" fill="none" stroke="#eefafc" stroke-width="1" stroke-dasharray="4 3" stroke-opacity=".85"/>
+<circle cx="416.3" cy="255.6" r="2.6"/>
+<text x="618.0" y="260.1" font-family="IBM Plex Mono, Cascadia Mono, Consolas, monospace" font-size="13" font-weight="500" letter-spacing=".5" text-anchor="start">ATMEGA32U4</text>
+<text x="618.0" y="275.1" font-family="IBM Plex Mono, Cascadia Mono, Consolas, monospace" font-size="11" fill-opacity=".72" text-anchor="start">16 MHZ, USB BUILT IN</text>
+<polyline points="574.3,266.5 594.0,300.6 611.0,300.6" fill="none" stroke="#eefafc" stroke-width="1" stroke-dasharray="4 3" stroke-opacity=".85"/>
+<circle cx="574.3" cy="266.5" r="2.6"/>
+<text x="618.0" y="305.1" font-family="IBM Plex Mono, Cascadia Mono, Consolas, monospace" font-size="13" font-weight="500" letter-spacing=".5" text-anchor="start">RESET</text>
+<polyline points="552.8,299.5 594.0,331.6 611.0,331.6" fill="none" stroke="#eefafc" stroke-width="1" stroke-dasharray="4 3" stroke-opacity=".85"/>
+<circle cx="552.8" cy="299.5" r="2.6"/>
+<text x="618.0" y="336.1" font-family="IBM Plex Mono, Cascadia Mono, Consolas, monospace" font-size="13" font-weight="500" letter-spacing=".5" text-anchor="start">MICRO-USB</text>
+<text x="618.0" y="351.1" font-family="IBM Plex Mono, Cascadia Mono, Consolas, monospace" font-size="11" fill-opacity=".72" text-anchor="start">POWER AND CODE</text>
+<polyline points="476.5,329.9 594.0,376.6 611.0,376.6" fill="none" stroke="#eefafc" stroke-width="1" stroke-dasharray="4 3" stroke-opacity=".85"/>
+<circle cx="476.5" cy="329.9" r="2.6"/>
+<text x="618.0" y="381.1" font-family="IBM Plex Mono, Cascadia Mono, Consolas, monospace" font-size="13" font-weight="500" letter-spacing=".5" text-anchor="start">DC JACK</text>
+<text x="618.0" y="396.1" font-family="IBM Plex Mono, Cascadia Mono, Consolas, monospace" font-size="11" fill-opacity=".72" text-anchor="start">7–12 V, NOT USED</text>
+</g>
+<g fill="#eefafc">
+<rect x="496.5" y="506.5" width="284" height="74" fill="#1b6678" stroke="#eefafc" stroke-opacity=".7"/>
+<text x="508" y="531" font-family="Outfit, system-ui, Segoe UI, sans-serif" font-size="19" font-weight="600" letter-spacing=".3">ARDUINO LEONARDO</text>
+<text x="508" y="549" font-family="IBM Plex Mono, Cascadia Mono, Consolas, monospace" font-size="10.5" fill-opacity=".8">ATMEGA32U4 · 16 MHZ · 5 V LOGIC</text>
+<path d="M496 559.5H780" stroke="#eefafc" stroke-opacity=".5"/>
+<text x="508" y="573" font-family="IBM Plex Mono, Cascadia Mono, Consolas, monospace" font-size="9.5" fill-opacity=".65" letter-spacing=".4">ROBOTIC ARM · SIZES IN MM</text>
+<text x="768" y="573" font-family="IBM Plex Mono, Cascadia Mono, Consolas, monospace" font-size="9.5" fill-opacity=".65" letter-spacing=".4" text-anchor="end">SHEET 01 / 12</text>
+</g>
+</svg>

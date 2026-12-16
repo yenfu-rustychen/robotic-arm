@@ -7,6 +7,8 @@
 
 ### [Open the website →](https://yenfu-rustychen.github.io/robotic-arm/)
 
+**Made by Mike and Marc**, the two people behind everything here.
+
 [The 3D arm](https://yenfu-rustychen.github.io/robotic-arm/tryit.html) · [The parts](https://yenfu-rustychen.github.io/robotic-arm/components.html) · [How it was built](https://yenfu-rustychen.github.io/robotic-arm/process.html) · [Results and the video](https://yenfu-rustychen.github.io/robotic-arm/conclusion.html)
 
 <br>
@@ -148,5 +150,6 @@ This repository is the website. It is plain HTML, CSS and JavaScript, with no bu
 <br>
 
 <div align="center">
+<b>Made by Mike and Marc.</b><br>
 <sub>Text, diagrams and photos: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The code: MIT.</sub>
 </div>
